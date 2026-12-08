@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
@@ -26,6 +26,13 @@ import {
   Workflow,
 } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import {
+  ParallaxScrollStage,
+  ParallaxLayer,
+  ParallaxHeroLayer,
+  ParallaxTiltCard,
+  DepthHorizonDivider,
+} from "@/components/Parallax3D";
 import { portfolioConfig, ProjectItem } from "@/config/portfolio.config";
 
 interface ToastItem {
@@ -304,6 +311,7 @@ function ProjectSchematicFrame({ proj }: ProjectSchematicProps) {
 }
 
 export default function Home() {
+  const prefersReducedMotion = useReducedMotion();
   // Project category filter state (Mirelle Cyber-Editorial)
   const [projectFilter, setProjectFilter] = useState<"all" | "company" | "personal">("all");
 
@@ -493,110 +501,122 @@ export default function Home() {
       </div>
 
       {/* ================= MAIN CONTENT CONTAINER ================= */}
-      <main className="relative z-20 max-w-7xl mx-auto px-5 sm:px-6 md:px-12 pt-28 sm:pt-36 pb-36 space-y-28 sm:space-y-40">
+      <main className="relative z-20 max-w-7xl mx-auto px-5 sm:px-6 md:px-12 pt-28 sm:pt-36 pb-36 space-y-20 sm:space-y-28">
         {/* =========================================================================
-             SECTION 01: HERO & IDENTITY (#hero)
+             SECTION 01: HERO & IDENTITY (#hero) - 3D PARALLAX DUAL-PLANE DESCENT
              ========================================================================= */}
-        <section id="hero" className="min-h-[80vh] flex flex-col justify-center scroll-mt-28">
+        <section id="hero" className="min-h-[82vh] flex flex-col justify-center scroll-mt-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Hero Identity & Bio */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* System Status Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-500/35 bg-black/80 text-amber-300 text-[11px] sm:text-xs font-mono-code tracking-wider backdrop-blur-md shadow-[0_0_20px_rgba(245,158,11,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-amber-400 beacon-active" />
-                <span className="truncate">NOCTURNAL RUNTIME ONLINE {"//"} SDE &amp; SYSTEMS ARCHITECT</span>
-              </div>
-
-              {/* Main Name Title */}
-              <div className="space-y-1">
-                <div className="text-xs font-mono-code text-amber-400/90 flex items-center gap-2">
-                  <span>&gt;_</span> SOFTWARE_ENGINEER {"//"} NEO_NOIR_SYSTEMS
+            {/* Left Hero Identity & Bio (Foreground Parallax Plane) */}
+            <ParallaxHeroLayer speed="foreground" className="lg:col-span-7">
+              <div className="space-y-6">
+                {/* System Status Badge */}
+                <div className="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-full border border-amber-500/35 bg-black/75 text-amber-300 text-[11px] sm:text-xs font-mono-code tracking-wider backdrop-blur-md">
+                  <span className="w-2 h-2 shrink-0 rounded-full bg-amber-400 beacon-active" />
+                  <span className="truncate">NOCTURNAL RUNTIME ONLINE {"//"} SDE &amp; SYSTEMS ARCHITECT</span>
                 </div>
-                <h1 className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-none font-heading drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
-                  .Ishwar<br />
-                  <span className="text-slate-100">Patro</span>
-                  <span className="inline-block w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-red-500 ml-1.5 shadow-[0_0_15px_#ff5038]" />
-                </h1>
-                <div className="w-24 sm:w-28 h-1.5 bg-gradient-to-r from-red-500 via-orange-500 to-transparent rounded-full my-3" />
-              </div>
 
-              {/* Headline with Dynamic Role Rotator */}
-              <div className="text-lg xs:text-xl sm:text-2xl md:text-3xl font-medium text-slate-100 flex flex-wrap items-center gap-2 drop-shadow-md min-h-[36px]">
-                <span>Engineering</span>
-                <span className="text-red-400 font-bold glow-coral transition-all duration-300">
-                  {roles[currentRoleIdx]}
-                </span>
-              </div>
+                {/* Main Name Title */}
+                <div className="space-y-1.5">
+                  <div className="text-xs font-mono-code text-amber-400/90 flex items-center gap-2 tracking-widest">
+                    <span>&gt;_</span> SOFTWARE_ENGINEER {"//"} 3D_SPATIAL_SYSTEMS
+                  </div>
+                  <h1 className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-[-0.035em] text-white leading-[0.96] font-heading drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]">
+                    .Ishwar<br />
+                    <span className="text-slate-100">Patro</span>
+                    <span className="inline-block w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-red-500 ml-1.5 shadow-[0_0_14px_#ff5038]" />
+                  </h1>
+                  <div className="w-24 sm:w-28 h-1 bg-gradient-to-r from-red-500 via-orange-500 to-transparent rounded-full my-3" />
+                </div>
 
-              {/* Biography Description inside Dark Glass Panel (Guarantees Mobile Readability) */}
-              <p className="text-slate-200 text-sm sm:text-base leading-relaxed bg-black/60 p-4 sm:p-5 rounded-xl border border-white/10 backdrop-blur-md shadow-lg max-w-xl">
-                Software Engineer with 3+ years of experience engineering production-ready applications,
-                cross-platform Flutter systems, scalable Node.js backend services, and high-scale enterprise integrations.
-              </p>
+                {/* Headline with Dynamic Role Rotator (Emil-style crisp transition) */}
+                <div className="text-lg xs:text-xl sm:text-2xl md:text-3xl font-medium text-slate-100 flex flex-wrap items-center gap-2 drop-shadow-md min-h-[40px]">
+                  <span>Engineering</span>
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={roles[currentRoleIdx]}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="text-red-400 font-bold glow-coral inline-block"
+                    >
+                      {roles[currentRoleIdx]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
 
-              {/* Core Specializations Pills (Balanced Full-Stack, Mobile, Backend & AI) */}
-              <div className="flex flex-wrap gap-2 pt-1">
-                <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                  <span>Full-Stack &amp; Flutter Mobile</span>
-                </div>
-                <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
-                  <Server className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span>Backend &amp; System Design</span>
-                </div>
-                <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
-                  <Network className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Distributed Systems &amp; Reliability</span>
-                </div>
-                <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>AI &amp; Agentic Workflows</span>
-                </div>
-              </div>
+                {/* Biography Description (Impeccable: clean left-accented editorial copy, no boxy card-in-card) */}
+                <p className="text-slate-200 text-sm sm:text-base leading-relaxed pl-4 border-l-2 border-red-500/60 max-w-xl">
+                  Software Engineer with 3+ years of experience shipping production mobile apps,
+                  cross-platform Flutter systems, scalable Node.js backend services, and autonomous AI workflows.
+                </p>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
-                <a
-                  href="#projects"
-                  className="w-full sm:w-auto min-h-[44px] justify-center px-5 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-medium text-xs sm:text-sm shadow-[0_0_25px_rgba(255,80,56,0.4)] transition-all flex items-center gap-2"
-                >
-                  <span>Explore 15 Engineering Projects</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <button
-                  onClick={handleResumeDownload}
-                  type="button"
-                  className="w-full sm:w-auto min-h-[44px] justify-center px-4 sm:px-5 py-3 rounded-xl border border-white/15 hover:border-white/35 bg-white/5 hover:bg-white/10 text-slate-200 font-mono-code text-xs sm:text-sm transition-all flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4 text-cyan-400" />
-                  <span>Download Resume</span>
-                </button>
-                <div className="flex items-center gap-2 justify-center sm:justify-start">
+                {/* Core Specializations Pills */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
+                    <Layers className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                    <span>Full-Stack &amp; Flutter Mobile</span>
+                  </div>
+                  <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
+                    <Server className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <span>Backend &amp; System Design</span>
+                  </div>
+                  <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
+                    <Network className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>Distributed Systems &amp; Reliability</span>
+                  </div>
+                  <div className="cyber-badge px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono-code text-slate-200 flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span>AI &amp; Agentic Workflows</span>
+                  </div>
+                </div>
+
+                {/* CTA Buttons (Snappy 180ms Emil micro-interaction) */}
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
                   <a
-                    href="https://github.com/IshwarPatro"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all flex-1 sm:flex-none flex items-center justify-center"
-                    title="GitHub Profile"
+                    href="#projects"
+                    className="w-full sm:w-auto min-h-[44px] justify-center px-5 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 active:scale-[0.98] text-white font-medium text-xs sm:text-sm shadow-[0_0_24px_rgba(255,80,56,0.35)] transition-[transform,background-color] duration-150 flex items-center gap-2"
                   >
-                    <Github className="w-4 h-4" />
+                    <span>Explore 15 Engineering Projects</span>
+                    <ArrowRight className="w-4 h-4" />
                   </a>
-                  <a
-                    href="https://www.linkedin.com/in/ishwar-patro-0b3a8b210/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all flex-1 sm:flex-none flex items-center justify-center"
-                    title="LinkedIn Profile"
+                  <button
+                    onClick={handleResumeDownload}
+                    type="button"
+                    className="w-full sm:w-auto min-h-[44px] justify-center px-4 sm:px-5 py-3 rounded-xl border border-white/15 hover:border-white/35 bg-white/5 hover:bg-white/10 active:scale-[0.98] text-slate-200 font-mono-code text-xs sm:text-sm transition-[transform,border-color,background-color] duration-150 flex items-center gap-2"
                   >
-                    <Linkedin className="w-4 h-4 text-sky-400" />
-                  </a>
+                    <Download className="w-4 h-4 text-cyan-400" />
+                    <span>Download Resume</span>
+                  </button>
+                  <div className="flex items-center gap-2 justify-center sm:justify-start">
+                    <a
+                      href="https://github.com/IshwarPatro"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 active:scale-95 text-slate-300 hover:text-white transition-[transform,border-color,background-color] duration-150 flex-1 sm:flex-none flex items-center justify-center"
+                      title="GitHub Profile"
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/ishwar-patro-0b3a8b210/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 active:scale-95 text-slate-300 hover:text-white transition-[transform,border-color,background-color] duration-150 flex-1 sm:flex-none flex items-center justify-center"
+                      title="LinkedIn Profile"
+                    >
+                      <Linkedin className="w-4 h-4 text-sky-400" />
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ParallaxHeroLayer>
 
-            {/* Right: Telemetry Console Node Window */}
-            <div className="lg:col-span-5 w-full">
-              <div className="cyber-panel cyber-panel-accent rounded-2xl overflow-hidden shadow-2xl">
+            {/* Right: Telemetry Console Node Window (Deep 3D Parallax Plane + Pointer Tilt) */}
+            <ParallaxHeroLayer speed="console" className="lg:col-span-5 w-full">
+              <ParallaxTiltCard maxTilt={4.5} glowColor="coral" className="rounded-2xl">
+                <div className="cyber-panel cyber-panel-accent rounded-2xl overflow-hidden shadow-2xl">
                 {/* Titlebar */}
                 <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-900/95 border-b border-white/10 font-mono-code text-xs">
                   <div className="flex items-center gap-1.5 sm:gap-2">
@@ -723,109 +743,124 @@ export default function Home() {
                   <span className="text-slate-400">SYS_ID: IP-7F9B2</span>
                 </div>
               </div>
-            </div>
+              </ParallaxTiltCard>
+            </ParallaxHeroLayer>
           </div>
 
           {/* Scroll Descent Prompt */}
-          <div className="flex flex-col items-center justify-center pt-16 sm:pt-20 text-center">
+          <div className="flex flex-col items-center justify-center pt-14 sm:pt-18 text-center">
             <a
               href="#stack"
               className="inline-flex flex-col items-center gap-2 text-slate-400 hover:text-red-400 text-xs font-mono-code transition-colors group"
             >
               <span className="tracking-widest uppercase text-[9px] sm:text-[10px] text-slate-400 group-hover:text-red-400 transition-colors">
-                DESCENT INTO RUNTIME MATRIX &amp; CAPABILITIES
+                DESCEND INTO RUNTIME MATRIX &amp; CAPABILITIES
               </span>
-              <div className="w-6 h-10 rounded-full border border-white/20 group-hover:border-red-500/60 flex items-start justify-center p-1 transition-all">
+              <div className="w-6 h-10 rounded-full border border-white/20 group-hover:border-red-500/60 flex items-start justify-center p-1 transition-colors">
                 <div className="w-1.5 h-2 bg-red-400 rounded-full animate-bounce" />
               </div>
             </a>
           </div>
         </section>
 
+        <DepthHorizonDivider stratum="STRATUM 01 // ALT 680M" label="RUNTIME MATRIX" />
+
         {/* =========================================================================
-             SECTION 02: STACK / TECH MATRIX (#stack)
+             SECTION 02: STACK / TECH MATRIX (#stack) - 3D PERSPECTIVE SCROLL STAGE
              ========================================================================= */}
-        <section id="stack" className="min-h-[80vh] flex flex-col justify-center scroll-mt-28">
-          <div className="max-w-3xl mb-10">
+        <ParallaxScrollStage id="stack" intensity="medium" className="min-h-[80vh] flex flex-col justify-center scroll-mt-28">
+          <ParallaxLayer offsetY={26} className="max-w-3xl mb-10">
             <div className="text-xs font-mono-code text-cyan-400 tracking-widest uppercase mb-2">
               {"// 01. NAVIGATION SECTOR: CORE COMPETENCIES & RUNTIME MATRIX"}
             </div>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-4 font-heading">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-white mb-4 font-heading">
               Full-Stack, Mobile (Flutter), Backend &amp; System Design
             </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed bg-black/50 p-4 rounded-xl border border-white/10 backdrop-blur-md">
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed pl-4 border-l-2 border-cyan-500/50">
               Bridging high-availability cloud microservices, reactive cross-platform Flutter runtimes,
               high-throughput API bridges, and deterministic AI systems. Built with architectural rigor and end-to-end telemetry.
             </p>
-          </div>
+          </ParallaxLayer>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {/* Module 1: Full-Stack & Mobile (Flutter Specialist) */}
-            <div className="cyber-panel p-6 sm:p-7 rounded-2xl relative overflow-hidden group hover:border-cyan-500/50 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all">
-                <Boxes className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-heading">
-                Mobile &amp; Full-Stack (Flutter)
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-                Production Flutter mobile apps, Next.js / React web frontends, GraphQL integrations, state management,
-                and Microsoft Store WACK-certified desktop packaging (MSIX).
-              </p>
-              <div className="flex flex-wrap gap-1.5 text-xs font-mono-code text-slate-300 pt-4 border-t border-white/10">
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Flutter</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Dart</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Next.js</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">React</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">GraphQL</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">MSIX / WACK</span>
-              </div>
-            </div>
+            <ParallaxLayer offsetY={34}>
+              <ParallaxTiltCard maxTilt={4} glowColor="cyan" className="rounded-2xl">
+                <div className="cyber-panel h-full p-6 sm:p-7 rounded-2xl relative overflow-hidden group hover:border-cyan-500/50 transition-colors duration-200">
+                  <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-105 group-hover:bg-cyan-500/20 transition-transform duration-200">
+                    <Boxes className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-heading">
+                    Mobile &amp; Full-Stack (Flutter)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                    Production Flutter mobile apps, Next.js / React web frontends, GraphQL integrations, state management,
+                    and Microsoft Store WACK-certified desktop packaging (MSIX).
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 text-xs font-mono-code text-slate-300 pt-4 border-t border-white/10">
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Flutter</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Dart</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Next.js</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">React</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">GraphQL</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">MSIX / WACK</span>
+                  </div>
+                </div>
+              </ParallaxTiltCard>
+            </ParallaxLayer>
 
             {/* Module 2: Backend & System Design */}
-            <div className="cyber-panel p-6 sm:p-7 rounded-2xl relative overflow-hidden group hover:border-red-500/50 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 mb-5 group-hover:scale-110 group-hover:bg-red-500/20 transition-all">
-                <Server className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-heading">
-                Backend Architecture &amp; System Design
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-                Constructing event-driven microservices, high-throughput database topologies (PostgreSQL, Redis, MySQL),
-                idempotency layers, and zero-packet-drop Shopify HMAC webhook pipelines.
-              </p>
-              <div className="flex flex-wrap gap-1.5 text-xs font-mono-code text-slate-300 pt-4 border-t border-white/10">
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Node.js</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Python</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">SQL</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">C</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">PostgreSQL</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Redis</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Docker</span>
-              </div>
-            </div>
+            <ParallaxLayer offsetY={18}>
+              <ParallaxTiltCard maxTilt={4} glowColor="coral" className="rounded-2xl">
+                <div className="cyber-panel h-full p-6 sm:p-7 rounded-2xl relative overflow-hidden group hover:border-red-500/50 transition-colors duration-200">
+                  <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 mb-5 group-hover:scale-105 group-hover:bg-red-500/20 transition-transform duration-200">
+                    <Server className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-heading">
+                    Backend Architecture &amp; System Design
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                    Constructing event-driven microservices, high-throughput database topologies (PostgreSQL, Redis, MySQL),
+                    idempotency layers, and zero-packet-drop Shopify HMAC webhook pipelines.
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 text-xs font-mono-code text-slate-300 pt-4 border-t border-white/10">
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Node.js</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Python</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">SQL</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">C</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">PostgreSQL</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Redis</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Docker</span>
+                  </div>
+                </div>
+              </ParallaxTiltCard>
+            </ParallaxLayer>
 
             {/* Module 3: Distributed Systems, Cloud & AI */}
-            <div className="cyber-panel p-6 sm:p-7 rounded-2xl relative overflow-hidden group hover:border-amber-500/50 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-110 group-hover:bg-amber-500/20 transition-all">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-heading">
-                Distributed Systems &amp; AI
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-                Fault-tolerant cloud topologies (GCP, Firebase), autonomous AI developer agents, NLP conversational routing,
-                vector search retrieval (RAG), and OpenCV computer vision prototypes.
-              </p>
-              <div className="flex flex-wrap gap-1.5 text-xs font-mono-code text-slate-300 pt-4 border-t border-white/10">
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Distributed Systems</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">GCP / Firebase</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">LangChain</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">FastAPI</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">OpenCV</span>
-                <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">RAG</span>
-              </div>
-            </div>
+            <ParallaxLayer offsetY={42}>
+              <ParallaxTiltCard maxTilt={4} glowColor="amber" className="rounded-2xl">
+                <div className="cyber-panel h-full p-6 sm:p-7 rounded-2xl relative overflow-hidden group hover:border-amber-500/50 transition-colors duration-200">
+                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-105 group-hover:bg-amber-500/20 transition-transform duration-200">
+                    <Sparkles className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-heading">
+                    Distributed Systems &amp; AI
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                    Fault-tolerant cloud topologies (GCP, Firebase), autonomous AI developer agents, NLP conversational routing,
+                    vector search retrieval (RAG), and OpenCV computer vision prototypes.
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 text-xs font-mono-code text-slate-300 pt-4 border-t border-white/10">
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">Distributed Systems</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">GCP / Firebase</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">LangChain</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">FastAPI</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">OpenCV</span>
+                    <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">RAG</span>
+                  </div>
+                </div>
+              </ParallaxTiltCard>
+            </ParallaxLayer>
           </div>
 
           {/* Visual Verified Skills Table */}
@@ -885,20 +920,22 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </ParallaxScrollStage>
+
+        <DepthHorizonDivider stratum="STRATUM 02 // ALT 420M" label="PRODUCTION ARCHIVES" />
 
         {/* =========================================================================
              SECTION 03: ENGINEERING PROJECTS & DEPLOYMENTS (#projects)
              ========================================================================= */}
-        <section id="projects" className="min-h-[80vh] flex flex-col justify-center scroll-mt-28 space-y-12">
+        <section id="projects" data-parallax-stage="projects" className="min-h-[80vh] flex flex-col justify-center scroll-mt-28 space-y-12 perspective-stage">
           {/* Header & Mirelle-Style Cyber-Editorial Controls */}
-          <div className="space-y-6">
+          <ParallaxLayer offsetY={24} className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <div className="text-xs font-mono-code text-red-400 tracking-widest uppercase mb-2">
                   {"// 02. FLIGHT WAYPOINT: PRODUCTION ARCHIVES & LABS"}
                 </div>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white font-heading">
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-white font-heading">
                   Engineering Projects &amp; Deployments
                 </h2>
               </div>
@@ -907,7 +944,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Mirelle-Style Category Filter Tabs */}
+            {/* Mirelle-Style Category Filter Tabs with Emil Spring Pill */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
               {[
                 { id: "all", label: "All Works", count: portfolioConfig.projects.length },
@@ -928,12 +965,23 @@ export default function Home() {
                     key={tab.id}
                     type="button"
                     onClick={() => setProjectFilter(tab.id as "all" | "company" | "personal")}
-                    className={`min-h-[44px] min-w-[44px] px-5 py-2.5 rounded-full inline-flex items-center gap-2.5 text-xs sm:text-sm font-mono-code transition-all duration-200 border cursor-pointer ${
+                    className={`relative min-h-[44px] min-w-[44px] px-5 py-2.5 rounded-full inline-flex items-center gap-2.5 text-xs sm:text-sm font-mono-code transition-colors duration-150 border cursor-pointer ${
                       isActive
-                        ? "bg-white text-slate-950 font-bold border-white shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                        ? "text-slate-950 font-bold border-white"
                         : "bg-white/5 text-slate-300 border-white/10 hover:border-white/30 hover:text-white hover:bg-white/10"
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="project-filter-pill"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 400, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.2)] -z-10"
+                      />
+                    )}
                     {tab.id === "company" && (
                       <span className={`w-2 h-2 rounded-full ${isActive ? "bg-red-600" : "bg-red-400"}`} />
                     )}
@@ -952,7 +1000,7 @@ export default function Home() {
                 );
               })}
             </div>
-          </div>
+          </ParallaxLayer>
 
           {/* ================= SUBSECTION A: COMPANY & ENTERPRISE DEPLOYMENTS ================= */}
           {(projectFilter === "all" || projectFilter === "company") && (
@@ -980,10 +1028,13 @@ export default function Home() {
                   .map((proj, idx) => {
                     const formattedIndex = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
                     return (
-                      <div
+                      <ParallaxTiltCard
                         key={proj.id}
-                        className="cyber-panel rounded-2xl transition-all duration-300 group flex flex-col justify-between relative overflow-hidden p-6 sm:p-8 border border-white/15 hover:border-red-500/50 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)]"
+                        maxTilt={3.5}
+                        glowColor="coral"
+                        className="rounded-2xl"
                       >
+                        <div className="cyber-panel h-full rounded-2xl transition-colors duration-200 group flex flex-col justify-between relative overflow-hidden p-6 sm:p-8 border border-white/15 hover:border-red-500/50 hover:shadow-[0_0_30px_rgba(239,68,68,0.14)]">
                         <div>
                           {/* Mirelle-Style Top Metadata Row */}
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10 text-xs font-mono-code">
@@ -1069,7 +1120,8 @@ export default function Home() {
                             </div>
                           )}
                         </div>
-                      </div>
+                        </div>
+                      </ParallaxTiltCard>
                     );
                   })}
               </div>
@@ -1110,12 +1162,20 @@ export default function Home() {
                     return (
                       <div
                         key={proj.id}
-                        className={`cyber-panel rounded-2xl transition-all duration-300 group flex flex-col justify-between relative overflow-hidden ${
-                          isFeatured
-                            ? "lg:col-span-2 p-6 sm:p-8 md:p-10 border-2 border-amber-500/70 hover:border-amber-400/90 shadow-[0_0_50px_rgba(245,158,11,0.22)] bg-gradient-to-br from-[#12101c] via-[#090b14] to-[#0c1422]"
-                            : "p-6 sm:p-8 border border-amber-500/35 hover:border-amber-400/70 hover:shadow-[0_0_30px_rgba(245,158,11,0.15)] bg-[#090c16]/90"
-                        }`}
+                        className={isFeatured ? "lg:col-span-2" : ""}
                       >
+                        <ParallaxTiltCard
+                          maxTilt={isFeatured ? 2.5 : 3.5}
+                          glowColor="amber"
+                          className="rounded-2xl"
+                        >
+                          <div
+                            className={`cyber-panel h-full rounded-2xl transition-colors duration-200 group flex flex-col justify-between relative overflow-hidden ${
+                              isFeatured
+                                ? "p-6 sm:p-8 md:p-10 border-2 border-amber-500/70 hover:border-amber-400/90 shadow-[0_0_50px_rgba(245,158,11,0.2)] bg-gradient-to-br from-[#12101c] via-[#090b14] to-[#0c1422]"
+                                : "p-6 sm:p-8 border border-amber-500/35 hover:border-amber-400/70 hover:shadow-[0_0_30px_rgba(245,158,11,0.14)] bg-[#090c16]/90"
+                            }`}
+                          >
                         {/* Featured Personal Project Corner Ribbon / Watermark */}
                         {isFeatured && (
                           <div className="absolute top-0 right-0 px-4 py-1.5 bg-gradient-to-l from-amber-500/35 via-amber-500/20 to-transparent border-b border-l border-amber-500/40 text-[10px] sm:text-xs font-mono-code text-amber-300 font-bold flex items-center gap-2 rounded-bl-xl shadow-lg">
@@ -1244,6 +1304,8 @@ export default function Home() {
                             )}
                           </div>
                         </div>
+                          </div>
+                        </ParallaxTiltCard>
                       </div>
                     );
                   })}
@@ -1252,11 +1314,13 @@ export default function Home() {
           )}
         </section>
 
+        <DepthHorizonDivider stratum="STRATUM 03 // ALT 210M" label="UNDERCITY SHELL" />
+
         {/* =========================================================================
-             SECTION 04: INTERACTIVE CYBER CLI TERMINAL (#cli)
+             SECTION 04: INTERACTIVE CYBER CLI TERMINAL (#cli) - 3D SCROLL STAGE
              ========================================================================= */}
-        <section id="cli" className="min-h-[70vh] flex flex-col justify-center scroll-mt-28">
-          <div className="max-w-4xl mx-auto w-full">
+        <ParallaxScrollStage id="cli" intensity="medium" className="min-h-[70vh] flex flex-col justify-center scroll-mt-28">
+          <ParallaxLayer offsetY={24} className="max-w-4xl mx-auto w-full">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -1340,14 +1404,17 @@ export default function Home() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
+          </ParallaxLayer>
+        </ParallaxScrollStage>
+
+        <DepthHorizonDivider stratum="STRATUM 04 // ALT 80M" label="ORBITAL LINK" />
 
         {/* =========================================================================
-             SECTION 05: TRANSMISSION FREQUENCY (#contact)
+             SECTION 05: TRANSMISSION FREQUENCY (#contact) - 3D SCROLL STAGE
              ========================================================================= */}
-        <section id="contact" className="min-h-[70vh] flex flex-col justify-center scroll-mt-28">
-          <div className="cyber-panel cyber-panel-accent rounded-3xl p-6 sm:p-12 max-w-4xl mx-auto w-full relative overflow-hidden">
+        <ParallaxScrollStage id="contact" intensity="subtle" className="min-h-[70vh] flex flex-col justify-center scroll-mt-28">
+          <ParallaxTiltCard maxTilt={2.5} glowColor="coral" className="max-w-4xl mx-auto w-full rounded-3xl">
+            <div className="cyber-panel cyber-panel-accent rounded-3xl p-6 sm:p-12 w-full relative overflow-hidden">
             <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-red-500/10 blur-3xl pointer-events-none" />
 
             <div className="text-xs font-mono-code text-red-400 tracking-widest uppercase mb-2">
@@ -1411,7 +1478,8 @@ export default function Home() {
               <span className="text-slate-300">© 2026 ISHWAR PATRO {"//"} NEO-NOIR ARCHITECTURE NODE</span>
             </div>
           </div>
-        </section>
+          </ParallaxTiltCard>
+        </ParallaxScrollStage>
       </main>
     </>
   );

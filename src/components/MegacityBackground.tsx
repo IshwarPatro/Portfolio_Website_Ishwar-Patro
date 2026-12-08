@@ -13,7 +13,7 @@ export default function MegacityBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId: number;
+    let animId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -499,7 +499,14 @@ export default function MegacityBackground() {
       animId = requestAnimationFrame(renderScene);
     }
 
-    animId = requestAnimationFrame(renderScene);
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotionQuery.matches) {
+      // Render a single crisp static frame for reduced-motion accessibility
+      renderScene();
+      cancelAnimationFrame(animId);
+    } else {
+      animId = requestAnimationFrame(renderScene);
+    }
 
     return () => {
       cancelAnimationFrame(animId);
@@ -524,21 +531,27 @@ export default function MegacityBackground() {
       {/* 3. CRT Scanlines Overlay */}
       <div className="crt-scanlines" />
 
-      {/* 4. Telemetry Descent Bar (Desktop Only) */}
-      <aside className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-4 py-4 px-2 rounded-2xl cyber-panel border border-white/10 text-[10px] font-mono-code text-slate-400">
+      {/* 4. Telemetry Descent Bar (Desktop Only - GPU scaleY composited) */}
+      <aside
+        aria-label="Scroll depth telemetry"
+        className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3.5 py-4 px-2 rounded-2xl cyber-panel border border-white/10 text-[10px] font-mono-code text-slate-400"
+      >
         <div
-          className="uppercase tracking-widest text-[9px] text-cyan-400 font-semibold mb-2"
+          className="uppercase tracking-widest text-[9px] text-cyan-400 font-semibold mb-1"
           style={{ writingMode: "vertical-rl" }}
         >
-          CANYON_DESCENT
+          Z_DEPTH_RAIL
         </div>
-        <div className="w-1.5 h-36 bg-slate-800 rounded-full relative overflow-hidden">
+        <div className="w-1.5 h-36 bg-slate-800/90 rounded-full relative overflow-hidden">
           <div
-            className="absolute top-0 left-0 w-full bg-gradient-to-b from-red-500 via-amber-400 to-cyan-400 rounded-full transition-all duration-75"
-            style={{ height: `${canyonDepthPct}%` }}
+            className="absolute inset-0 bg-gradient-to-b from-red-500 via-amber-400 to-cyan-400 rounded-full origin-top transition-transform duration-100 ease-out will-change-transform"
+            style={{ transform: `scaleY(${Math.max(0.05, canyonDepthPct / 100)})` }}
           />
         </div>
-        <span className="text-white font-bold">{canyonDepthPct < 10 ? `0${canyonDepthPct}` : canyonDepthPct}%</span>
+        <span className="text-white font-bold tabular-nums">{canyonDepthPct < 10 ? `0${canyonDepthPct}` : canyonDepthPct}%</span>
+        <span className="text-[8px] text-slate-400 tracking-wider uppercase" title={altitudeStr}>
+          {altitudeStr.split(" ")[1]}
+        </span>
         <div className="w-2 h-2 rounded-full bg-emerald-400 beacon-active" />
       </aside>
     </>

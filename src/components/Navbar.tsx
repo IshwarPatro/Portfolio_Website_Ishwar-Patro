@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import {
   Compass,
   Cpu,
@@ -16,6 +17,13 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
   const [altitude, setAltitude] = useState("ALT: 840m // SKY STRATUM");
   const [isSynthPlaying, setIsSynthPlaying] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    mass: 0.4,
+  });
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const synthOsc1Ref = useRef<OscillatorNode | null>(null);
@@ -134,7 +142,13 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-2.5 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[96%] sm:w-[95%] max-w-5xl">
-      <div className="cyber-panel px-2 sm:px-4 py-1 sm:py-2 rounded-full flex items-center justify-between shadow-2xl border border-white/15 backdrop-blur-xl">
+      <div className="cyber-panel relative overflow-hidden px-2 sm:px-4 py-1 sm:py-2 rounded-full flex items-center justify-between shadow-2xl border border-white/15 backdrop-blur-xl">
+        {/* GPU-Composited 3D Descent Progress Hairline */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-red-500 via-amber-400 to-cyan-400 origin-left"
+          style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
+        />
         {/* Left: Callsign & Sector Altitude */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a
@@ -146,7 +160,7 @@ export default function Navbar() {
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
             </div>
             <span className="hidden md:inline text-slate-400">NODE://</span>
-            <span className="text-white group-hover:text-red-400 transition-colors text-[10px] xs:text-[11px] sm:text-xs truncate max-w-[85px] xs:max-w-none">
+            <span className="text-white group-hover:text-red-400 transition-colors text-[10px] sm:text-xs truncate max-w-[68px] sm:max-w-none">
               ISHWAR_PATRO
             </span>
           </a>
@@ -165,13 +179,24 @@ export default function Navbar() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
-                className={`min-h-[44px] min-w-[44px] justify-center p-1.5 xs:p-2 sm:px-3 sm:py-2 rounded-full text-xs font-mono-code transition-all flex items-center gap-1.5 ${
+                className={`relative min-h-[44px] min-w-[44px] justify-center p-1.5 xs:p-2 sm:px-3 sm:py-2 rounded-full text-xs font-mono-code transition-colors duration-200 flex items-center gap-1.5 ${
                   isActive
-                    ? "text-red-400 bg-red-500/15 border border-red-500/30 font-semibold shadow-[0_0_12px_rgba(255,80,56,0.25)]"
-                    : "text-slate-300 hover:text-white hover:bg-white/10"
+                    ? "text-red-300 font-semibold"
+                    : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
                 }`}
                 title={item.label}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-full bg-red-500/15 border border-red-500/35 shadow-[0_0_12px_rgba(255,80,56,0.2)] -z-10"
+                  />
+                )}
                 {item.icon}
                 <span className="hidden sm:inline text-[11px]">{item.label}</span>
               </a>
