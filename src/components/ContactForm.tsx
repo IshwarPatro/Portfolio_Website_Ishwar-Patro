@@ -1,18 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Button } from "./ui/button";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, Radio } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 const ContactForm = () => {
@@ -36,75 +25,98 @@ const ContactForm = () => {
   };
 
   return (
-    <Card className="w-full max-w-lg bg-[#231c28]/90 border border-[#315B8C]/50 text-[#F5EBDD] backdrop-blur-md shadow-[0_8px_32px_rgba(49,91,140,0.35)] rounded-xl">
-      <form onSubmit={handleSubmit}>
-        <CardHeader className="border-b border-[#315B8C]/25 pb-4">
-          <CardTitle className="text-xl font-rubik text-[#F5EBDD] flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F2765E]" />
-            Direct Transmission
-          </CardTitle>
-          <CardDescription className="text-xs font-mono text-[#F5EBDD]/70">
-            Send an engineering inquiry or direct transmission to Ishwar Patro.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-4 space-y-4">
-          {submitted && (
-            <div className="p-3 bg-[#16121b] border border-[#2EB88A]/60 rounded-lg flex items-center gap-2 text-xs font-mono text-[#2EB88A]">
-              <CheckCircle2 className="w-4 h-4 text-[#2EB88A] shrink-0" />
-              <span>Mail client opened. Transmission initiated directly to {portfolioConfig.email || "ishwarpatro000@gmail.com"}.</span>
-            </div>
-          )}
+    <form
+      onSubmit={handleSubmit}
+      className="pixel-box w-full bg-[#060914] border-2 border-[#a855f7]/60 text-slate-100 font-mono-code"
+    >
+      {/* Console Header */}
+      <div className="px-4 sm:px-5 py-3.5 bg-[#0b0f1f] border-b-2 border-[#a855f7]/40 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <Radio className="w-4 h-4 text-[#a855f7]" />
+          <h3 className="font-pixel text-[11px] sm:text-xs text-white tracking-wider">
+            DIRECT TRANSMISSION CONSOLE
+          </h3>
+        </div>
+        <span className="text-[10px] px-2 py-0.5 bg-[#39ff14]/15 border border-[#39ff14]/50 text-[#39ff14] font-bold">
+          CHANNEL OPEN
+        </span>
+      </div>
+
+      {/* Form Body */}
+      <div className="p-4 sm:p-6 space-y-4">
+        <p className="text-xs text-slate-300 leading-relaxed">
+          Send a hiring inquiry, freelance brief, or engineering collaboration packet directly to{" "}
+          <span className="text-[#00f0ff] font-semibold">{portfolioConfig.email}</span>.
+        </p>
+
+        {submitted && (
+          <div className="p-3 bg-[#061812] border-2 border-[#39ff14]/70 flex items-center gap-2.5 text-xs text-[#39ff14]">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>
+              TRANSMISSION INITIATED // Mail client opened for {portfolioConfig.email}.
+            </span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="name" className="text-xs font-mono text-[#F5EBDD]/80">
-              Your Name
-            </Label>
-            <Input
+            <label htmlFor="name" className="text-[11px] uppercase tracking-wider text-slate-300 font-bold">
+              YOUR NAME / ORGANIZATION *
+            </label>
+            <input
               id="name"
               type="text"
               name="name"
               required
               placeholder="e.g. Hiring Manager / Engineering Lead"
-              className="bg-[#16121b] border-[#315B8C]/40 text-[#F5EBDD] placeholder:text-slate-400 text-xs font-mono focus:border-[#F2765E]"
+              className="min-h-[44px] w-full bg-[#04060d] border-2 border-white/20 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#00f0ff] focus:outline-none transition-colors"
             />
           </div>
+
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="email" className="text-xs font-mono text-[#F5EBDD]/80">
-              Your Email Address
-            </Label>
-            <Input
+            <label htmlFor="email" className="text-[11px] uppercase tracking-wider text-slate-300 font-bold">
+              YOUR EMAIL ADDRESS *
+            </label>
+            <input
               id="email"
               type="email"
               name="SenderEmail"
               required
               placeholder="name@company.com"
-              className="bg-[#16121b] border-[#315B8C]/40 text-[#F5EBDD] placeholder:text-slate-400 text-xs font-mono focus:border-[#F2765E]"
+              className="min-h-[44px] w-full bg-[#04060d] border-2 border-white/20 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#00f0ff] focus:outline-none transition-colors"
             />
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="message" className="text-xs font-mono text-[#F5EBDD]/80">
-              Transmission Message
-            </Label>
-            <textarea
-              id="message"
-              placeholder="Discuss project requirements, role openings, or engineering collaborations..."
-              name="message"
-              required
-              rows={4}
-              className="resize-none flex min-h-[90px] w-full rounded-md border border-[#315B8C]/40 bg-[#16121b] px-3 py-2 text-xs font-mono text-[#F5EBDD] placeholder:text-slate-400 focus:border-[#F2765E] focus-visible:outline-none focus:ring-1 focus:ring-[#F2765E]"
-            />
-          </div>
-        </CardContent>
-        <CardFooter className="border-t border-[#315B8C]/25 pt-4">
-          <Button
-            type="submit"
-            className="w-full bg-[#F2765E] hover:bg-[#F2765E]/90 text-[#121014] font-rubik font-semibold text-xs py-2.5 flex items-center justify-center gap-2 shadow-md transition-all"
-          >
-            <Send className="w-4 h-4" />
-            <span>Transmit Message</span>
-          </Button>
-        </CardFooter>
-      </form>
-    </Card>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="message" className="text-[11px] uppercase tracking-wider text-slate-300 font-bold">
+            TRANSMISSION MESSAGE *
+          </label>
+          <textarea
+            id="message"
+            placeholder="Share role details, project requirements, or collaboration ideas..."
+            name="message"
+            required
+            rows={4}
+            className="resize-none w-full min-h-[110px] bg-[#04060d] border-2 border-white/20 px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#00f0ff] focus:outline-none transition-colors"
+          />
+        </div>
+      </div>
+
+      {/* Console Footer */}
+      <div className="px-4 sm:px-6 py-4 bg-[#080c18] border-t-2 border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[10px] text-slate-400">
+          LAT 12.9716° N / LON 77.5946° E · BANGALORE, INDIA
+        </span>
+        <button
+          type="submit"
+          className="min-h-[44px] px-5 py-2.5 bg-[#ffb000] hover:bg-[#ffc933] border-2 border-[#fff7ed] text-black font-pixel text-[10px] inline-flex items-center justify-center gap-2 shadow-[4px_4px_0px_#000] active:translate-y-0.5 transition-transform cursor-pointer w-full sm:w-auto"
+        >
+          <Send className="w-3.5 h-3.5" />
+          <span>TRANSMIT MESSAGE</span>
+        </button>
+      </div>
+    </form>
   );
 };
 

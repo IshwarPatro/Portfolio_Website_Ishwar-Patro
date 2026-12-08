@@ -38,6 +38,7 @@ export default function Home() {
   const [telemetry, setTelemetry] = useState<TelemetrySnapshot>({
     phase: "BLACK_HOLE",
     scrollProgress: 0,
+    focusedBody: null,
     nearbyBody: null,
     hoveredBody: null,
     shipSpeed: 0,
@@ -147,19 +148,15 @@ export default function Home() {
 
   const enterSolarSystem = () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: Math.round(maxScroll * 0.55), behavior: "smooth" });
+    window.scrollTo({ top: Math.round(maxScroll * CELESTIAL_BODIES[0].scrollAnchor), behavior: "smooth" });
   };
 
   const handleWarpFromHud = (id: CelestialId) => {
-    if (scrollProgressRef.current < 0.36) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo({ top: Math.round(maxScroll * 0.55), behavior: "smooth" });
-      setTimeout(() => handleSelectPlanet(id), 380);
-    } else {
-      warpTargetRef.current = id;
-      const body = CELESTIAL_BODIES.find((b) => b.id === id);
-      if (body) showToast(`AUTOPILOT ENGAGED -> ${body.name}`);
-    }
+    const body = CELESTIAL_BODIES.find((b) => b.id === id);
+    if (!body) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: Math.round(maxScroll * body.scrollAnchor), behavior: "smooth" });
+    showToast(`SCROLLING TO ${body.sectionLabel} (${body.name})`);
   };
 
   const handleResumeDownload = () => {
@@ -263,8 +260,8 @@ export default function Home() {
       {/* Subtle Retro CRT Scanlines */}
       <div className="crt-scanlines z-20 opacity-35" />
 
-      {/* 2. SCROLL TRACK (440vh drives the Black Hole -> White Hole -> Dyson Solar System 3D journey) */}
-      <div className="relative z-0 h-[440vh] w-full pointer-events-none" aria-hidden="true" />
+      {/* 2. SCROLL TRACK (560vh vertical corridor: Black Hole -> 6 Spacious Vertical Planet Stages) */}
+      <div className="relative z-0 h-[560vh] w-full pointer-events-none" aria-hidden="true" />
 
       {/* 3. TOP RETRO COCKPIT HUD BAR */}
       <header className="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-6xl pointer-events-auto">
@@ -327,13 +324,13 @@ export default function Home() {
         </div>
       </header>
 
-      {/* 4. PHASE 1 OVERLAY: BLACK HOLE SINGULARITY INTRO (Visible when scrollProgress < 0.28) */}
+      {/* 4. PHASE 1 OVERLAY: BLACK HOLE SINGULARITY INTRO (Visible when scrollProgress < 0.14) */}
       <AnimatePresence>
         {isBlackHolePhase && !activePlanet && !quickTerminalOpen && (
           <motion.div
             key="black-hole-overlay"
             initial={{ opacity: 0 }}
-            animate={{ opacity: Math.max(0, 1 - telemetry.scrollProgress / 0.26) }}
+            animate={{ opacity: Math.max(0, 1 - telemetry.scrollProgress / 0.12) }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-between py-24 sm:py-28 px-5 text-center"
@@ -378,92 +375,94 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* 5. PHASE 3 OVERLAY: SOLAR SYSTEM NAVIGATION DOCK, PROXIMITY PROMPT & SHIP CONTROLS */}
+      {/* 5. PHASE 2 OVERLAY: VERTICAL CORRIDOR RECRUITER BRIEFING CARD, D-PAD & SECTION DOCK */}
       {!isBlackHolePhase && !activePlanet && (
         <>
-          {/* Proximity Landing Prompt when Ship Flies Near a Planet */}
-          {telemetry.nearbyBody && (
-            <div className="fixed top-20 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
-              <button
-                type="button"
-                onClick={() => handleSelectPlanet(telemetry.nearbyBody!.id)}
-                className="pixel-box px-4 py-2 bg-[#060913]/95 border-2 border-[#00f0ff] text-white font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
+          {/* Recruiter-Friendly Briefing Card positioned opposite the active planet! */}
+          {telemetry.focusedBody && !quickTerminalOpen && (
+            <div
+              className={`fixed z-30 pointer-events-auto transition-all duration-200 ${
+                telemetry.focusedBody.horizontalLane < 0
+                  ? "left-1/2 -translate-x-1/2 bottom-[92px] w-[92%] max-w-md md:translate-x-0 md:left-auto md:right-8 lg:right-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:w-[390px]"
+                  : "left-1/2 -translate-x-1/2 bottom-[92px] w-[92%] max-w-md md:translate-x-0 md:left-8 lg:left-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:w-[390px]"
+              }`}
+            >
+              <div
+                className="pixel-box bg-[#060914]/92 backdrop-blur-md border-2 p-4 sm:p-5 space-y-3"
+                style={{
+                  borderColor: telemetry.focusedBody.primaryColor,
+                  boxShadow: `5px 5px 0px ${telemetry.focusedBody.primaryColor}55`,
+                }}
               >
-                <Compass className="w-4 h-4 text-[#00f0ff]" />
-                <span>
-                  PRESS [E] OR CLICK TO LAND ON {telemetry.nearbyBody.name}
-                </span>
-              </button>
+                <div className="flex items-center justify-between gap-2 font-mono-code text-[10px]">
+                  <span
+                    className="font-bold uppercase tracking-wider px-2 py-0.5 border"
+                    style={{
+                      color: telemetry.focusedBody.primaryColor,
+                      borderColor: `${telemetry.focusedBody.primaryColor}66`,
+                      backgroundColor: `${telemetry.focusedBody.primaryColor}18`,
+                    }}
+                  >
+                    {telemetry.focusedBody.isNemesis
+                      ? `↺ ${telemetry.focusedBody.name} · RETROGRADE`
+                      : `${telemetry.focusedBody.code} · ${telemetry.focusedBody.name}`}
+                  </span>
+                  <span className="text-slate-400">
+                    {exploredIds.has(telemetry.focusedBody.id) ? "✓ EXPLORED" : "CLICK TO LAND"}
+                  </span>
+                </div>
+
+                <h2 className="font-pixel text-sm sm:text-base text-white leading-snug">
+                  {telemetry.focusedBody.sectionLabel}
+                </h2>
+
+                <ul className="hidden sm:block space-y-1.5 font-mono-code text-xs text-slate-300">
+                  {telemetry.focusedBody.recruiterHighlights.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span style={{ color: telemetry.focusedBody!.primaryColor }} className="font-bold">
+                        ▸
+                      </span>
+                      <span className="leading-snug">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="sm:hidden font-mono-code text-[11px] text-slate-300 line-clamp-2">
+                  {telemetry.focusedBody.subtitle}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectPlanet(telemetry.focusedBody!.id)}
+                  className="w-full min-h-[42px] px-4 py-2 font-pixel text-[10px] text-black inline-flex items-center justify-center gap-2 border-2 border-white shadow-[3px_3px_0px_#000] cursor-pointer transition-transform active:translate-y-0.5"
+                  style={{ backgroundColor: telemetry.focusedBody.primaryColor }}
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>EXPLORE {telemetry.focusedBody.shortNavLabel} ▸</span>
+                </button>
+              </div>
             </div>
           )}
 
-          {/* Mobile Touch D-Pad (Visible on Small Screens) */}
-          <div className="fixed bottom-24 right-4 z-30 flex md:hidden flex-col items-center gap-1 pointer-events-auto select-none">
-            <button
-              type="button"
-              aria-label="Thrust Up"
-              onTouchStart={() => (mobileThrustRef.current.y = -1)}
-              onTouchEnd={() => (mobileThrustRef.current.y = 0)}
-              className="w-11 h-11 bg-[#060913]/90 border-2 border-[#00f0ff]/60 text-[#00f0ff] flex items-center justify-center active:bg-[#00f0ff]/30"
-            >
-              <ChevronUp className="w-5 h-5" />
-            </button>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                aria-label="Thrust Left"
-                onTouchStart={() => (mobileThrustRef.current.x = -1)}
-                onTouchEnd={() => (mobileThrustRef.current.x = 0)}
-                className="w-11 h-11 bg-[#060913]/90 border-2 border-[#00f0ff]/60 text-[#00f0ff] flex items-center justify-center active:bg-[#00f0ff]/30"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Boost"
-                onTouchStart={() => (mobileThrustRef.current.boost = true)}
-                onTouchEnd={() => (mobileThrustRef.current.boost = false)}
-                className="w-11 h-11 bg-[#ffb000]/20 border-2 border-[#ffb000] text-[#ffb000] flex items-center justify-center active:bg-[#ffb000]/40"
-              >
-                <Zap className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                aria-label="Thrust Right"
-                onTouchStart={() => (mobileThrustRef.current.x = 1)}
-                onTouchEnd={() => (mobileThrustRef.current.x = 0)}
-                className="w-11 h-11 bg-[#060913]/90 border-2 border-[#00f0ff]/60 text-[#00f0ff] flex items-center justify-center active:bg-[#00f0ff]/30"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-            <button
-              type="button"
-              aria-label="Thrust Down"
-              onTouchStart={() => (mobileThrustRef.current.y = 1)}
-              onTouchEnd={() => (mobileThrustRef.current.y = 0)}
-              className="w-11 h-11 bg-[#060913]/90 border-2 border-[#00f0ff]/60 text-[#00f0ff] flex items-center justify-center active:bg-[#00f0ff]/30"
-            >
-              <ChevronDown className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Bottom Planetary Quick-Warp Bar & Flight Controls */}
+          {/* Bottom Section Quick-Jump Bar & Flight Controls */}
           <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-6xl pointer-events-auto">
             <div className="pixel-box bg-[#060913]/92 border-2 border-white/20 p-2 sm:p-2.5 space-y-2 backdrop-blur-md">
               <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                 <span className="font-pixel text-[8px] text-slate-400 shrink-0 px-1.5">
-                  LAND ON:
+                  SECTIONS:
                 </span>
                 {CELESTIAL_BODIES.map((b) => {
                   const visited = exploredIds.has(b.id);
+                  const isFocused = telemetry.focusedBody?.id === b.id;
                   return (
                     <button
                       key={b.id}
                       type="button"
                       onClick={() => handleWarpFromHud(b.id)}
                       className={`min-h-[38px] px-2.5 sm:px-3 py-1 border-2 font-mono-code text-[11px] shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                        b.isNemesis
+                        isFocused
+                          ? "bg-white text-black border-white font-bold"
+                          : b.isNemesis
                           ? "bg-[#ff1e56]/15 hover:bg-[#ff1e56]/30 border-[#ff1e56]/70 text-rose-200"
                           : b.isDyson
                           ? "bg-[#ffb000]/15 hover:bg-[#ffb000]/30 border-[#ffb000]/70 text-amber-200"
@@ -472,16 +471,14 @@ export default function Home() {
                     >
                       <span
                         className="w-2 h-2 shrink-0"
-                        style={{ backgroundColor: b.primaryColor }}
+                        style={{ backgroundColor: isFocused ? "#000" : b.primaryColor }}
                       />
-                      <span className="font-bold">
-                        {b.isNemesis ? "↺ " : ""}
-                        {b.name}
-                      </span>
-                      <span className="hidden lg:inline text-[10px] text-slate-400">
-                        · {b.sectionLabel}
-                      </span>
-                      {visited && <span className="text-[#39ff14] font-bold">✓</span>}
+                      <span className="font-bold">{b.shortNavLabel}</span>
+                      {visited && (
+                        <span className={isFocused ? "text-emerald-700 font-bold" : "text-[#39ff14] font-bold"}>
+                          ✓
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -489,13 +486,13 @@ export default function Home() {
 
               <div className="hidden sm:flex items-center justify-between text-[10px] font-mono-code text-slate-400 px-1.5 pt-1 border-t border-white/10">
                 <span>
-                  CONTROLS: <strong className="text-white">WASD / ARROWS</strong> FLY SHIP ·{" "}
-                  <strong className="text-[#00f0ff]">SHIFT / SPACE</strong> BOOST ·{" "}
-                  <strong className="text-[#ffb000]">CLICK ANY PLANET</strong> AUTOPILOT &amp; LAND
+                  <strong className="text-white">SCROLL</strong> MOVE BETWEEN PLANETS ·{" "}
+                  <strong className="text-[#00f0ff]">WASD / ARROWS</strong> FLY SHIP ·{" "}
+                  <strong className="text-[#ffb000]">CLICK PLANET / [E]</strong> LAND &amp; EXPLORE
                 </span>
                 <span>
                   SPEED: <strong className="text-[#39ff14]">{telemetry.shipSpeed} m/s</strong> ·{" "}
-                  ZOOM: <strong className="text-white">{Math.round(telemetry.scrollProgress * 100)}%</strong>
+                  DEPTH: <strong className="text-white">{Math.round(telemetry.scrollProgress * 100)}%</strong>
                 </span>
               </div>
             </div>
