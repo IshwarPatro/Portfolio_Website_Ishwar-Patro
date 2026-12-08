@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -206,7 +206,21 @@
 }
 
 .font-display {
-  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', 'Silkscreen', ui-monospace, monospace;
+}
+
+.pixel-box {
+  border-radius: 0px;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.85);
+}
+
+#pixel-space-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 /* Cinematic Film Vignette & Gritty CRT Scanlines */

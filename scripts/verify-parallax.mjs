@@ -50,10 +50,10 @@ async function run() {
   }
 
   const errors = [];
-  const results = { desktop: {}, mobile: {}, reducedMotion: {} };
+  const results = { desktop: {}, mobile: {} };
 
   try {
-    // 1. DESKTOP (1440x900) - 3D Parallax Scroll & Interaction Verification
+    // 1. DESKTOP (1440x900) - Black Hole -> Dyson Solar System -> Landing -> Search Terminal
     const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await desktopCtx.newPage();
     page.on("pageerror", (e) => errors.push(`Desktop PageError: ${e.message}`));
@@ -62,59 +62,42 @@ async function run() {
     });
 
     await page.goto(url, { waitUntil: "networkidle" });
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(500);
 
-    // Check horizontal overflow
-    const desktopOverflow = await page.evaluate(
+    results.desktop.horizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth
     );
-    results.desktop.horizontalOverflow = desktopOverflow;
+    results.desktop.blackHolePhaseVisible = await page.getByText(/GARGANTUA GATEWAY/i).isVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01-blackhole-desktop.png") });
 
-    // Capture top Hero 3D state
-    const heroInitialTransform = await page.evaluate(() => {
-      const el = document.querySelector('[data-parallax-hero="console"]');
-      return el ? getComputedStyle(el).transform : "none";
-    });
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "desktop-hero.png") });
-
-    // Scroll down to trigger 3D parallax descent
-    await page.evaluate(() => window.scrollTo(0, 420));
-    await page.waitForTimeout(600);
-    const heroScrolledTransform = await page.evaluate(() => {
-      const el = document.querySelector('[data-parallax-hero="console"]');
-      return el ? getComputedStyle(el).transform : "none";
-    });
-    results.desktop.heroParallaxActive = heroInitialTransform !== heroScrolledTransform;
-
-    // Scroll to Stack 3D Stage
+    // Scroll into the Dyson Solar System (55% depth)
     await page.evaluate(() => {
-      document.getElementById("stack")?.scrollIntoView({ behavior: "instant" });
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.round(max * 0.55));
     });
-    await page.waitForTimeout(600);
-    const stackStageTransform = await page.evaluate(() => {
-      const el = document.querySelector('[data-parallax-plane="stack"]');
-      return el ? getComputedStyle(el).transform : "none";
-    });
-    results.desktop.stackStage3D = stackStageTransform !== "none";
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "desktop-stack.png") });
+    await page.waitForTimeout(700);
+    results.desktop.solarSystemVisible = await page.getByText(/DYSON PRIME BINARY SYSTEM/i).isVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "02-dyson-system-desktop.png") });
 
-    // Scroll to Projects & test Mirelle filter tabs
-    await page.evaluate(() => {
-      document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
-    });
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "desktop-projects.png") });
+    // Click NEMESIS (Retrograde) in HUD to trigger autopilot & landing
+    await page.getByRole("button", { name: /NEMESIS/i }).click();
+    await page.waitForTimeout(1600);
+    results.desktop.nemesisLandingWorks = await page.getByText(/IP FORGE/i).first().isVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "03-nemesis-landing-desktop.png") });
 
-    await page.getByRole("button", { name: /Personal & AI Labs/i }).click();
+    // Return to orbit & open Universal Search Terminal
+    await page.getByRole("button", { name: /RETURN TO ORBIT/i }).click();
     await page.waitForTimeout(350);
-    const mementoVisible = await page.getByText(/Memento/i).first().isVisible();
-    results.desktop.personalFilterWorks = mementoVisible;
+    await page.getByRole("button", { name: /TERMINAL/i }).first().click();
+    await page.waitForTimeout(350);
+    await page.getByPlaceholder(/Instant search/i).fill("memento");
+    await page.waitForTimeout(250);
+    results.desktop.terminalSearchWorks = await page.getByText(/Memento/i).first().isVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "04-terminal-search-desktop.png") });
 
-    await page.getByRole("button", { name: /All Works/i }).click();
-    await page.waitForTimeout(300);
     await desktopCtx.close();
 
-    // 2. MOBILE (390x844) - Responsive & Overflow Check
+    // 2. MOBILE (390x844) - Overflow & Layout Check
     const mobileCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
@@ -127,24 +110,15 @@ async function run() {
     results.mobile.horizontalOverflow = await mPage.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth
     );
-    await mPage.screenshot({ path: path.join(SCREENSHOT_DIR, "mobile-hero.png") });
-    await mobileCtx.close();
+    await mPage.screenshot({ path: path.join(SCREENSHOT_DIR, "05-blackhole-mobile.png") });
 
-    // 3. REDUCED MOTION ACCESSIBILITY CHECK
-    const rmCtx = await browser.newContext({
-      viewport: { width: 1440, height: 900 },
-      reducedMotion: "reduce",
+    await mPage.evaluate(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.round(max * 0.55));
     });
-    const rmPage = await rmCtx.newPage();
-    await rmPage.goto(url, { waitUntil: "networkidle" });
-    await rmPage.evaluate(() => window.scrollTo(0, 420));
-    await rmPage.waitForTimeout(400);
-    const rmTransform = await rmPage.evaluate(() => {
-      const el = document.querySelector('[data-parallax-hero="console"]');
-      return el ? getComputedStyle(el).transform : "none";
-    });
-    results.reducedMotion.parallaxDisabled = rmTransform === "none";
-    await rmCtx.close();
+    await mPage.waitForTimeout(600);
+    await mPage.screenshot({ path: path.join(SCREENSHOT_DIR, "06-dyson-mobile.png") });
+    await mobileCtx.close();
 
     console.log("PLAYWRIGHT_VERIFICATION_RESULTS:", JSON.stringify({ results, errors }, null, 2));
 
@@ -152,9 +126,10 @@ async function run() {
       errors.length > 0 ||
       results.desktop.horizontalOverflow ||
       results.mobile.horizontalOverflow ||
-      !results.desktop.heroParallaxActive ||
-      !results.desktop.personalFilterWorks ||
-      !results.reducedMotion.parallaxDisabled
+      !results.desktop.blackHolePhaseVisible ||
+      !results.desktop.solarSystemVisible ||
+      !results.desktop.nemesisLandingWorks ||
+      !results.desktop.terminalSearchWorks
     ) {
       process.exitCode = 1;
     }
