@@ -1,166 +1,102 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Terminal as TerminalIcon,
-  Volume2,
-  VolumeX,
-  Compass,
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
-  ChevronRight,
-  Zap,
+  ArrowUpRight,
+  Copy,
+  Download,
+  Github,
+  Linkedin,
+  Search,
   X,
 } from "lucide-react";
-import PixelSpaceCanvas, { TelemetrySnapshot } from "@/components/PixelSpaceCanvas";
-import PlanetaryDeck from "@/components/PlanetaryDeck";
-import RetroTerminal from "@/components/RetroTerminal";
-import { CELESTIAL_BODIES, CelestialId } from "@/config/celestial.config";
-import { portfolioConfig } from "@/config/portfolio.config";
+import OceanDescentCanvas from "@/components/OceanDescentCanvas";
+import ContactForm from "@/components/ContactForm";
+import SunkenSubTerminal from "@/components/SunkenSubTerminal";
+import { portfolioConfig, ProjectItem } from "@/config/portfolio.config";
 
-interface ToastItem {
-  id: number;
-  message: string;
-}
+const SKILL_GROUPS = [
+  {
+    title: "Languages",
+    items: [
+      { name: "Dart", level: 95 },
+      { name: "JavaScript / TypeScript", level: 92 },
+      { name: "Python", level: 88 },
+      { name: "SQL", level: 86 },
+      { name: "C", level: 78 },
+    ],
+  },
+  {
+    title: "Frameworks & Architecture",
+    items: [
+      { name: "Flutter & BLoC", level: 96 },
+      { name: "Node.js & Express", level: 90 },
+      { name: "Next.js & React", level: 88 },
+      { name: "FastAPI", level: 84 },
+      { name: "GraphQL & REST APIs", level: 88 },
+    ],
+  },
+  {
+    title: "Cloud, Data & Delivery",
+    items: [
+      { name: "GCP & Firebase", level: 90 },
+      { name: "PostgreSQL & MongoDB", level: 86 },
+      { name: "Redis & MySQL / MSSQL", level: 82 },
+      { name: "Docker, Nginx & Jenkins", level: 84 },
+      { name: "AWS & MSIX Store Packaging", level: 85 },
+    ],
+  },
+  {
+    title: "AI & Autonomous Systems",
+    items: [
+      { name: "Multi-Agent SDLC & MCP", level: 90 },
+      { name: "AST Code RAG & ChromaDB", level: 88 },
+      { name: "LiteRT-LM On-Device AI", level: 86 },
+      { name: "Firebase AI Logic (Gemini)", level: 90 },
+      { name: "Shopify HMAC Webhooks", level: 92 },
+    ],
+  },
+];
 
 export default function Home() {
-  const scrollProgressRef = useRef<number>(0);
-  const mobileThrustRef = useRef<{ x: number; y: number; boost: boolean }>({
-    x: 0,
-    y: 0,
-    boost: false,
-  });
-  const warpTargetRef = useRef<CelestialId | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const depthRef = useRef<number>(0);
 
-  const [telemetry, setTelemetry] = useState<TelemetrySnapshot>({
-    phase: "BLACK_HOLE",
-    scrollProgress: 0,
-    focusedBody: null,
-    nearbyBody: null,
-    hoveredBody: null,
-    shipSpeed: 0,
-  });
+  const [depthMeters, setDepthMeters] = useState(0);
+  const [filter, setFilter] = useState<"all" | "company" | "personal">("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  const [activePlanet, setActivePlanet] = useState<CelestialId | null>(null);
-  const [quickTerminalOpen, setQuickTerminalOpen] = useState(false);
-  const [exploredIds, setExploredIds] = useState<Set<CelestialId>>(new Set());
-  const [shardsCollected, setShardsCollected] = useState(0);
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const toastIdRef = useRef(0);
-
-  // Retro WebAudio Ambient Chiptune Drone
-  const [isAudioOn, setIsAudioOn] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const osc1Ref = useRef<OscillatorNode | null>(null);
-  const osc2Ref = useRef<OscillatorNode | null>(null);
-  const gainRef = useRef<GainNode | null>(null);
-
-  const showToast = useCallback((message: string) => {
-    const id = ++toastIdRef.current;
-    setToasts((prev) => [...prev.slice(-2), { id, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3200);
-  }, []);
-
-  // Track scroll progress across the 440vh cosmic descent track
   useEffect(() => {
-    const handleScroll = () => {
+    const onScroll = () => {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const prog = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
-      scrollProgressRef.current = prog;
+      depthRef.current = prog;
+      setDepthMeters(Math.round(prog * 2400));
     };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Support backtick (`) shortcut to toggle universal search terminal
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "`") {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setQuickTerminalOpen((v) => !v);
+        setSearchOpen((v) => !v);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Support hash deep links (e.g. /#projects -> AETHEL-IX, /#stack -> FORGE-IV)
-  useEffect(() => {
-    const hash = window.location.hash.replace("#", "").toLowerCase();
-    if (!hash) return;
-    const map: Record<string, CelestialId> = {
-      hero: "dyson",
-      dyson: "dyson",
-      stack: "stack",
-      projects: "enterprise",
-      enterprise: "enterprise",
-      nemesis: "nemesis",
-      personal: "nemesis",
-      cli: "terminal",
-      terminal: "terminal",
-      contact: "contact",
-    };
-    if (map[hash]) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo({ top: Math.round(maxScroll * 0.55), behavior: "instant" as ScrollBehavior });
-      scrollProgressRef.current = 0.55;
-      setActivePlanet(map[hash]);
-      setExploredIds((prev) => new Set(prev).add(map[hash]));
-    }
-  }, []);
-
-  const handleSelectPlanet = useCallback(
-    (id: CelestialId) => {
-      setQuickTerminalOpen(false);
-      setActivePlanet(id);
-      setExploredIds((prev) => {
-        const next = new Set(prev);
-        if (!next.has(id)) {
-          next.add(id);
-          const body = CELESTIAL_BODIES.find((b) => b.id === id);
-          if (body) showToast(`SECTOR DISCOVERED: ${body.name} (+250 XP)`);
-        }
-        return next;
-      });
-    },
-    [showToast]
-  );
-
-  const handleCollectShard = useCallback(
-    (total: number) => {
-      setShardsCollected(total);
-      showToast(`STAR SHARD COLLECTED (${total}/8) +100 XP`);
-    },
-    [showToast]
-  );
-
-  const handleTelemetryUpdate = useCallback((snap: TelemetrySnapshot) => {
-    setTelemetry(snap);
-  }, []);
-
-  const enterSolarSystem = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: Math.round(maxScroll * CELESTIAL_BODIES[0].scrollAnchor), behavior: "smooth" });
-  };
-
-  const handleWarpFromHud = (id: CelestialId) => {
-    const body = CELESTIAL_BODIES.find((b) => b.id === id);
-    if (!body) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: Math.round(maxScroll * body.scrollAnchor), behavior: "smooth" });
-    showToast(`SCROLLING TO ${body.sectionLabel} (${body.name})`);
-  };
-
   const handleResumeDownload = () => {
-    showToast("DOWNLOADING RESUME PACKET...");
     const link = document.createElement("a");
     link.href = "/Ishwar_Patro_Resume.pdf";
     link.download = "Ishwar_Patro_Software_Engineer_Resume.pdf";
@@ -169,409 +105,483 @@ export default function Home() {
     document.body.removeChild(link);
   };
 
-  const copyEmail = () => {
+  const handleCopyEmail = () => {
     navigator.clipboard.writeText(portfolioConfig.email);
-    showToast("COPIED: " + portfolioConfig.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
   };
 
-  const toggleRetroAudio = () => {
-    try {
-      if (!audioCtxRef.current) {
-        const AudioCtx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === "suspended") ctx.resume();
+  const filteredProjects = useMemo(() => {
+    if (filter === "company") return portfolioConfig.projects.filter((p) => !p.isPersonal);
+    if (filter === "personal") return portfolioConfig.projects.filter((p) => p.isPersonal);
+    return portfolioConfig.projects;
+  }, [filter]);
 
-      if (!isAudioOn) {
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 1.2);
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return portfolioConfig.projects
+      .filter((p) =>
+        `${p.title} ${p.description} ${p.tags.join(" ")} ${p.clientOrOrg || ""}`
+          .toLowerCase()
+          .includes(q)
+      )
+      .slice(0, 8);
+  }, [searchQuery]);
 
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(220, ctx.currentTime);
-
-        const osc1 = ctx.createOscillator();
-        osc1.type = "square";
-        osc1.frequency.setValueAtTime(55, ctx.currentTime);
-
-        const osc2 = ctx.createOscillator();
-        osc2.type = "triangle";
-        osc2.frequency.setValueAtTime(82.41, ctx.currentTime);
-
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc1.start();
-        osc2.start();
-
-        gainRef.current = gain;
-        osc1Ref.current = osc1;
-        osc2Ref.current = osc2;
-        setIsAudioOn(true);
-      } else {
-        if (gainRef.current) {
-          gainRef.current.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
-          setTimeout(() => {
-            osc1Ref.current?.stop();
-            osc2Ref.current?.stop();
-            osc1Ref.current = null;
-            osc2Ref.current = null;
-          }, 420);
-        }
-        setIsAudioOn(false);
-      }
-    } catch {
-      // Ignore audio errors on restricted environments
-    }
-  };
-
-  const totalXp = exploredIds.size * 250 + shardsCollected * 100;
-  const pilotRank =
-    totalXp >= 1600
-      ? "SYSTEM ARCHITECT"
-      : totalXp >= 900
-      ? "STAR COMMANDER"
-      : totalXp >= 350
-      ? "NAVIGATOR"
-      : "CADET";
-
-  const isBlackHolePhase = telemetry.phase === "BLACK_HOLE" || telemetry.phase === "WORMHOLE";
+  const depthZone =
+    depthMeters < 200
+      ? "Shoreline"
+      : depthMeters < 850
+      ? "Coral Reef"
+      : depthMeters < 1700
+      ? "Open Sea"
+      : "Abyss";
 
   return (
-    <div className="relative bg-[#04050a] text-slate-100">
-      {/* 1. FULL-VIEWPORT RETRO PIXEL BLACK HOLE & DYSON SOLAR SYSTEM CANVAS */}
-      <PixelSpaceCanvas
-        scrollProgressRef={scrollProgressRef}
-        activePlanet={activePlanet}
-        exploredIds={exploredIds}
-        onSelectPlanet={handleSelectPlanet}
-        onCollectShard={handleCollectShard}
-        onTelemetryUpdate={handleTelemetryUpdate}
-        mobileThrustRef={mobileThrustRef}
-        warpTargetRef={warpTargetRef}
-      />
+    <div className="relative min-h-screen text-[#F0EFE0] font-ui">
+      <OceanDescentCanvas depthRef={depthRef} />
 
-      {/* Subtle Retro CRT Scanlines */}
-      <div className="crt-scanlines z-20 opacity-35" />
+      {/* Minimal Frosted Glass Top Navigation */}
+      <header className="fixed top-0 inset-x-0 z-40 ocean-glass">
+        <nav className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <a href="#top" className="font-heading font-semibold text-base text-[#F0EFE0] tracking-tight">
+            Ishwar Patro
+          </a>
 
-      {/* 2. SCROLL TRACK (560vh vertical corridor: Black Hole -> 6 Spacious Vertical Planet Stages) */}
-      <div className="relative z-0 h-[560vh] w-full pointer-events-none" aria-hidden="true" />
-
-      {/* 3. TOP RETRO COCKPIT HUD BAR (Brushed Gunmetal Chassis + Sunken CRT Gauges) */}
-      <header className="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-6xl pointer-events-auto">
-        <div className="skeuo-chassis px-3 sm:px-4 py-2 flex items-center justify-between gap-2 backdrop-blur-md">
-          {/* Left: Pilot Identity & Phase */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="skeuo-led skeuo-led-amber w-3 h-3 shrink-0 beacon-active" />
-            <div className="flex flex-col min-w-0">
-              <span className="font-pixel text-[9px] sm:text-[11px] text-white truncate">
-                ISHWAR_PATRO
-              </span>
-              <span className="font-mono-code text-[9px] sm:text-[10px] text-[#00f0ff] truncate">
-                {isBlackHolePhase ? "EVENT HORIZON // SINGULARITY" : "DYSON PRIME BINARY SYSTEM"}
-              </span>
-            </div>
+          <div className="hidden sm:flex items-center gap-7 text-sm text-[#CFEAE0]/80">
+            <a href="#experience" className="hover:text-[#F0EFE0] transition-colors">Experience</a>
+            <a href="#skills" className="hover:text-[#F0EFE0] transition-colors">Skills</a>
+            <a href="#work" className="hover:text-[#F0EFE0] transition-colors">Work</a>
+            <a href="#contact" className="hover:text-[#F0EFE0] transition-colors">Contact</a>
+            <a href="#terminal" className="hover:text-[#F0EFE0] transition-colors">Terminal</a>
           </div>
 
-          {/* Center: Gamified Pilot Instrument Readouts (Desktop) */}
-          <div className="hidden md:flex items-center gap-2.5 font-mono-code text-[11px]">
-            <div className="skeuo-screen px-3 py-1">
-              <span className="text-slate-400">RANK: </span>
-              <span className="text-[#ffb000] font-bold">{pilotRank}</span>
-            </div>
-            <div className="skeuo-screen px-3 py-1">
-              <span className="text-slate-400">WORLDS: </span>
-              <span className="text-[#00f0ff] font-bold">
-                {exploredIds.size}/{CELESTIAL_BODIES.length}
-              </span>
-            </div>
-            <div className="skeuo-screen px-3 py-1">
-              <span className="text-slate-400">SHARDS: </span>
-              <span className="text-[#39ff14] font-bold">{shardsCollected}/8</span>
-            </div>
-          </div>
-
-          {/* Right: Universal Search Terminal & Retro Audio Hardware Keys */}
-          <div className="flex items-center gap-2.5 shrink-0 pb-0.5">
+          <div className="flex items-center gap-4">
+            <span className="hidden md:inline font-mono-code text-xs text-[#CFEAE0]/70 tabular-nums">
+              {depthMeters}m · {depthZone}
+            </span>
             <button
               type="button"
-              onClick={() => setQuickTerminalOpen((v) => !v)}
-              className="skeuo-btn skeuo-btn-green min-h-[38px] px-2.5 sm:px-3.5 py-1.5 font-pixel text-[9px] inline-flex items-center gap-1.5 cursor-pointer"
-              title="Open Universal Search Terminal (Shortcut: `)"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search portfolio"
+              className="min-h-[40px] min-w-[40px] px-2.5 text-sm text-[#F0EFE0]/85 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <TerminalIcon className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">TERMINAL</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleRetroAudio}
-              className="skeuo-btn skeuo-btn-dark min-h-[38px] min-w-[40px] px-2.5 py-1.5 inline-flex items-center justify-center cursor-pointer"
-              title="Toggle Retro Space Synth"
-            >
-              {isAudioOn ? (
-                <Volume2 className="w-4 h-4 text-[#39ff14]" />
-              ) : (
-                <VolumeX className="w-4 h-4 text-slate-400" />
-              )}
+              <Search className="w-4 h-4" />
+              <span className="hidden sm:inline text-xs font-mono-code text-[#CFEAE0]/65">⌘K</span>
             </button>
           </div>
-        </div>
+        </nav>
       </header>
 
-      {/* 4. PHASE 1 OVERLAY: BLACK HOLE SINGULARITY INTRO (Visible when scrollProgress < 0.14) */}
-      <AnimatePresence>
-        {isBlackHolePhase && !activePlanet && !quickTerminalOpen && (
-          <motion.div
-            key="black-hole-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: Math.max(0, 1 - telemetry.scrollProgress / 0.12) }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-between py-24 sm:py-28 px-5 text-center"
-          >
-            {/* Top Tag */}
-            <div className="skeuo-chassis inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 text-[#ffb000] font-mono-code text-[10px] sm:text-xs">
-              <span className="skeuo-led skeuo-led-amber w-2.5 h-2.5 shrink-0" />
-              <span className="truncate">GARGANTUA GATEWAY // SCROLL TO DIVE INTO THE PORTFOLIO</span>
-            </div>
+      <main id="top" className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+        {/* ================= HERO (Sunlit Beach & Surface) ================= */}
+        <section className="min-h-[92vh] flex flex-col justify-center pt-24 pb-16">
+          <div className="max-w-3xl space-y-7">
+            <h1 className="font-heading font-semibold text-5xl sm:text-7xl md:text-[5.25rem] text-[#F0EFE0] tracking-[-0.035em] leading-[1.02]">
+              Ishwar Patro
+            </h1>
 
-            {/* Bottom Title & CTA */}
-            <div className="space-y-4 pointer-events-auto max-w-2xl">
-              <h1 className="font-pixel text-2xl sm:text-4xl md:text-5xl text-white leading-tight drop-shadow-[4px_4px_0px_#000]">
-                ISHWAR PATRO
-              </h1>
-              <p className="skeuo-screen font-mono-code text-xs sm:text-sm text-slate-200 px-4 py-2.5">
-                Software Engineer · Full-Stack, Flutter, Backend &amp; Autonomous AI Systems
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
-                <button
-                  type="button"
-                  onClick={enterSolarSystem}
-                  className="skeuo-btn skeuo-btn-amber min-h-[46px] px-5 py-2.5 font-pixel text-[10px] sm:text-[11px] inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>ENTER DYSON SYSTEM</span>
-                  <ChevronDown className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQuickTerminalOpen(true)}
-                  className="skeuo-btn skeuo-btn-green min-h-[46px] px-4 py-2.5 font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <TerminalIcon className="w-4 h-4" />
-                  <span>SEARCH CLI</span>
-                </button>
-              </div>
-              <div className="font-mono-code text-[10px] text-slate-400 tracking-widest uppercase animate-bounce pt-1">
-                ▼ SCROLL DOWN TO PASS THE EVENT HORIZON ▼
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <p className="text-lg sm:text-2xl text-[#F0EFE0]/90 font-normal leading-relaxed max-w-2xl">
+              Software Engineer based in Bangalore. Three years shipping production Flutter apps, Node.js backend systems, and autonomous AI tools.
+            </p>
 
-      {/* 5. PHASE 2 OVERLAY: VERTICAL CORRIDOR RECRUITER BRIEFING CARD, D-PAD & SECTION DOCK */}
-      {!isBlackHolePhase && !activePlanet && (
-        <>
-          {/* Recruiter-Friendly Briefing Card positioned opposite the active planet! */}
-          {telemetry.focusedBody && !quickTerminalOpen && (
-            <div
-              className={`fixed z-30 pointer-events-auto transition-all duration-200 ${
-                telemetry.focusedBody.horizontalLane < 0
-                  ? "left-1/2 -translate-x-1/2 bottom-[92px] w-[92%] max-w-md md:translate-x-0 md:left-auto md:right-8 lg:right-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:w-[390px]"
-                  : "left-1/2 -translate-x-1/2 bottom-[92px] w-[92%] max-w-md md:translate-x-0 md:left-8 lg:left-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:w-[390px]"
-              }`}
-            >
-              <div
-                className="skeuo-chassis p-4 sm:p-5 space-y-3.5"
-                style={{
-                  borderColor: telemetry.focusedBody.primaryColor,
-                }}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#work"
+                className="ocean-btn-primary min-h-[48px] px-6 py-3 font-heading font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2 font-mono-code text-[10px]">
-                  <span
-                    className="skeuo-screen inline-flex items-center gap-1.5 font-bold uppercase tracking-wider px-2.5 py-1"
-                    style={{
-                      color: telemetry.focusedBody.primaryColor,
-                    }}
-                  >
-                    <span
-                      className={`skeuo-led w-2 h-2 ${
-                        telemetry.focusedBody.isNemesis
-                          ? "skeuo-led-red"
-                          : telemetry.focusedBody.isDyson
-                          ? "skeuo-led-amber"
-                          : telemetry.focusedBody.isStation
-                          ? "skeuo-led-green"
-                          : "skeuo-led-cyan"
-                      }`}
-                    />
-                    {telemetry.focusedBody.isNemesis
-                      ? `↺ ${telemetry.focusedBody.name} · RETROGRADE`
-                      : `${telemetry.focusedBody.code} · ${telemetry.focusedBody.name}`}
-                  </span>
-                  <span className="text-slate-400">
-                    {exploredIds.has(telemetry.focusedBody.id) ? "✓ EXPLORED" : "CLICK TO LAND"}
-                  </span>
-                </div>
-
-                <h2 className="font-pixel text-sm sm:text-base text-white leading-snug">
-                  {telemetry.focusedBody.sectionLabel}
-                </h2>
-
-                <ul className="skeuo-screen hidden sm:block space-y-1.5 p-3 font-mono-code text-xs text-slate-200">
-                  {telemetry.focusedBody.recruiterHighlights.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span style={{ color: telemetry.focusedBody!.primaryColor }} className="font-bold">
-                        ▸
-                      </span>
-                      <span className="leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="sm:hidden skeuo-screen p-2.5 font-mono-code text-[11px] text-slate-200 line-clamp-2">
-                  {telemetry.focusedBody.subtitle}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectPlanet(telemetry.focusedBody!.id)}
-                  className={`skeuo-btn w-full min-h-[44px] px-4 py-2 font-pixel text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer ${
-                    telemetry.focusedBody.isNemesis
-                      ? "skeuo-btn-crimson"
-                      : telemetry.focusedBody.isStation
-                      ? "skeuo-btn-green"
-                      : telemetry.focusedBody.id === "stack"
-                      ? "skeuo-btn-cyan"
-                      : "skeuo-btn-amber"
-                  }`}
-                >
-                  <Compass className="w-3.5 h-3.5" />
-                  <span>EXPLORE {telemetry.focusedBody.shortNavLabel} ▸</span>
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Bottom Section Quick-Jump Hardware Switch Bank */}
-          <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-6xl pointer-events-auto">
-            <div className="skeuo-chassis p-2 sm:p-2.5 space-y-2 backdrop-blur-md">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                <span className="font-pixel text-[8px] text-slate-400 shrink-0 px-1.5">
-                  SECTIONS:
-                </span>
-                {CELESTIAL_BODIES.map((b) => {
-                  const visited = exploredIds.has(b.id);
-                  const isFocused = telemetry.focusedBody?.id === b.id;
-                  return (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => handleWarpFromHud(b.id)}
-                      className={`skeuo-btn min-h-[38px] px-3 py-1 font-mono-code text-[11px] shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
-                        isFocused
-                          ? "skeuo-btn-active font-bold"
-                          : b.isNemesis
-                          ? "skeuo-btn-crimson"
-                          : "skeuo-btn-dark"
-                      }`}
-                    >
-                      <span
-                        className="skeuo-led w-2 h-2 shrink-0"
-                        style={{ backgroundColor: isFocused ? "#050811" : b.primaryColor }}
-                      />
-                      <span className="font-bold">{b.shortNavLabel}</span>
-                      {visited && (
-                        <span className={isFocused ? "text-emerald-700 font-bold" : "text-[#39ff14] font-bold"}>
-                          ✓
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hidden sm:flex items-center justify-between text-[10px] font-mono-code text-slate-400 px-1.5 pt-1 border-t border-white/10">
-                <span>
-                  <strong className="text-white">SCROLL</strong> MOVE BETWEEN PLANETS ·{" "}
-                  <strong className="text-[#00f0ff]">WASD / ARROWS</strong> FLY SHIP ·{" "}
-                  <strong className="text-[#ffb000]">CLICK PLANET / [E]</strong> LAND &amp; EXPLORE
-                </span>
-                <span>
-                  SPEED: <strong className="text-[#39ff14]">{telemetry.shipSpeed} m/s</strong> ·{" "}
-                  DEPTH: <strong className="text-white">{Math.round(telemetry.scrollProgress * 100)}%</strong>
-                </span>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* 6. UNIVERSAL SEARCHABLE TERMINAL DRAWER */}
-      <AnimatePresence>
-        {quickTerminalOpen && !activePlanet && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.18 }}
-            className="fixed inset-x-3 sm:inset-x-auto sm:right-6 top-20 z-50 sm:w-[580px] max-w-[96vw] pointer-events-auto"
-          >
-            <div className="relative">
+                <span>View Selected Work</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
               <button
                 type="button"
-                onClick={() => setQuickTerminalOpen(false)}
-                aria-label="Close Terminal"
-                className="absolute -top-3 -right-2 z-10 w-8 h-8 bg-[#ff1e56] border-2 border-white text-white flex items-center justify-center cursor-pointer"
+                onClick={handleResumeDownload}
+                className="ocean-btn-secondary min-h-[48px] px-5 py-3 font-heading font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <Download className="w-4 h-4" />
+                <span>Resume</span>
               </button>
-              <RetroTerminal
-                onWarpToPlanet={(id) => {
-                  setQuickTerminalOpen(false);
-                  handleSelectPlanet(id);
-                }}
-                exploredCount={exploredIds.size}
-                shardsCollected={shardsCollected}
-                compact
-              />
+              <div className="flex items-center gap-5 pl-2 text-sm text-[#CFEAE0]/85">
+                <a
+                  href={portfolioConfig.socialLinks.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#F0EFE0] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Github className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={portfolioConfig.socialLinks.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#F0EFE0] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Linkedin className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
             </div>
+          </div>
+
+          {/* Clean Typographic Summary Bar — No Boxes */}
+          <div className="mt-20 pt-8 border-t border-[#F0EFE0]/20 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+            <div>
+              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">11</div>
+              <div className="text-[#CFEAE0]/75 mt-1">Company deployments</div>
+            </div>
+            <div>
+              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">4</div>
+              <div className="text-[#CFEAE0]/75 mt-1">Personal &amp; AI labs</div>
+            </div>
+            <div>
+              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">3+ yrs</div>
+              <div className="text-[#CFEAE0]/75 mt-1">Production engineering</div>
+            </div>
+            <div>
+              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">8.01</div>
+              <div className="text-[#CFEAE0]/75 mt-1">B.Tech CSE, NIST</div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= EXPERIENCE (Shallow Coral Reef) ================= */}
+        <section id="experience" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight sticky top-24">
+                Experience
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8 divide-y divide-[#CFEAE0]/15">
+              {portfolioConfig.experience.map((exp) => (
+                <div key={exp.company} className="py-8 first:pt-0 last:pb-0 space-y-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#F0EFE0]">
+                      {exp.company}
+                    </h3>
+                    <span className="font-mono-code text-xs text-[#83D7EA]">{exp.period}</span>
+                  </div>
+                  <div className="text-sm text-[#CFEAE0]/80">
+                    {exp.role} · {exp.location}
+                  </div>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#F0EFE0]/85 leading-relaxed pt-1">
+                    {exp.highlights.map((h, i) => (
+                      <li key={i} className="pl-4 border-l border-[#83D7EA]/40">
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SKILLS (Coral Reef / Open Sea — Clean Typographic Matrix, Zero Pill Spam) ================= */}
+        <section id="skills" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight lg:sticky lg:top-24">
+                Skills
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-12">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.title} className="space-y-4">
+                  <h3 className="font-heading font-semibold text-lg text-[#F0EFE0] pb-2 border-b border-[#F0EFE0]/25">
+                    {group.title}
+                  </h3>
+                  <div className="space-y-3.5">
+                    {group.items.map((skill) => (
+                      <div key={skill.name} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-[#F0EFE0]">{skill.name}</span>
+                          <span className="font-mono-code text-xs text-[#F0EFE0]/85 tabular-nums">
+                            {skill.level}%
+                          </span>
+                        </div>
+                        <div className="h-[2px] w-full bg-[#F0EFE0]/20 overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-[#83D7EA] to-[#F0EFE0]"
+                            style={{ width: `${skill.level}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SELECTED WORK (Twilight Shelf — Open Editorial List, Zero Card Soup) ================= */}
+        <section id="work" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight">
+              Selected Work
+            </h2>
+
+            {/* Clean Underline Filter Bar — Zero Pills */}
+            <div className="flex items-center gap-6 text-sm border-b border-[#CFEAE0]/15">
+              {[
+                { id: "all", label: `All (${portfolioConfig.projects.length})` },
+                { id: "company", label: `Company (${portfolioConfig.projects.filter((p) => !p.isPersonal).length})` },
+                { id: "personal", label: `Personal & AI (${portfolioConfig.projects.filter((p) => p.isPersonal).length})` },
+              ].map((tab) => {
+                const active = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setFilter(tab.id as "all" | "company" | "personal")}
+                    className={`pb-3 -mb-px transition-colors cursor-pointer ${
+                      active
+                        ? "text-[#F0EFE0] font-semibold border-b-2 border-[#83D7EA]"
+                        : "text-[#CFEAE0]/60 hover:text-[#F0EFE0]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Clean Editorial Rows */}
+          <div className="divide-y divide-[#CFEAE0]/15">
+            {filteredProjects.map((proj: ProjectItem, idx: number) => (
+              <article
+                key={proj.id}
+                className="py-9 first:pt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 group"
+              >
+                {/* Left Meta Column */}
+                <div className="lg:col-span-3 space-y-1.5 font-mono-code text-xs">
+                  <div className="text-[#83D7EA]">
+                    {String(idx + 1).padStart(2, "0")} · {proj.year || "2026"}
+                  </div>
+                  <div className="text-[#CFEAE0]/80">
+                    {proj.clientOrOrg || (proj.isPersonal ? "Personal Lab" : "Enterprise")}
+                  </div>
+                  {proj.isFeaturedPersonal && (
+                    <div className="text-[#F0EFE0] font-semibold pt-1">Flagship Project</div>
+                  )}
+                </div>
+
+                {/* Right Editorial Content Column */}
+                <div className="lg:col-span-9 space-y-3.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#F0EFE0] group-hover:text-[#83D7EA] transition-colors">
+                      {proj.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-[#CFEAE0]/85 leading-relaxed max-w-2xl">
+                    {proj.description}
+                  </p>
+
+                  {/* Clean inline stack text instead of 10 noisy pills */}
+                  <div className="font-mono-code text-xs text-[#83D7EA]/80">
+                    {proj.tags.slice(0, 6).join("  ·  ")}
+                  </div>
+
+                  {/* Direct Clean Links */}
+                  {(proj.link || proj.githubUrl || proj.apkUrl) && (
+                    <div className="flex flex-wrap items-center gap-6 pt-1 text-sm font-medium">
+                      {proj.link && (
+                        <a
+                          href={proj.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[#F0EFE0] hover:text-[#83D7EA] inline-flex items-center gap-1 transition-colors"
+                        >
+                          <span>
+                            {proj.link.includes("github.com")
+                              ? "GitHub Repository"
+                              : proj.link.includes(".web.app")
+                              ? "Live Web App"
+                              : "View Live"}
+                          </span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      )}
+                      {proj.githubUrl && (
+                        <a
+                          href={proj.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[#CFEAE0]/80 hover:text-[#F0EFE0] inline-flex items-center gap-1 transition-colors"
+                        >
+                          <span>Source Code</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      )}
+                      {proj.apkUrl && (
+                        <a
+                          href={proj.apkUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[#CFEAE0]/80 hover:text-[#F0EFE0] inline-flex items-center gap-1 transition-colors"
+                        >
+                          <span>Android APK</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= CONTACT (Abyssal Floor) ================= */}
+        <section id="contact" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight">
+                Contact
+              </h2>
+              <p className="text-sm sm:text-base text-[#CFEAE0]/80 leading-relaxed">
+                Open to software engineering, backend architecture, and AI systems roles. Reach out directly by email or use the form.
+              </p>
+
+              <div className="space-y-3 pt-2 text-sm">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="text-[#F0EFE0] hover:text-[#83D7EA] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Copy className="w-4 h-4 text-[#83D7EA]" />
+                  <span>{copied ? "Copied to clipboard" : portfolioConfig.email}</span>
+                </button>
+                <div className="flex items-center gap-5 pt-2 text-[#CFEAE0]/80">
+                  <a
+                    href={portfolioConfig.socialLinks.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#F0EFE0] transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href={portfolioConfig.socialLinks.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#F0EFE0] transition-colors"
+                  >
+                    GitHub
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleResumeDownload}
+                    className="hover:text-[#F0EFE0] transition-colors cursor-pointer"
+                  >
+                    Resume PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SUNKEN SUBMARINE COMPUTER TERMINAL (Abyssal Trench Floor) ================= */}
+        <section id="terminal" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/12">
+          <div className="space-y-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight">
+                Sunken Blackbox
+              </h2>
+              <span className="font-mono-code text-xs text-[#83D7EA]/75">
+                2,400M · SUB-07 WRECKAGE TERMINAL
+              </span>
+            </div>
+            <SunkenSubTerminal />
+          </div>
+        </section>
+
+        {/* Minimal Footer */}
+        <footer className="py-10 border-t border-[#CFEAE0]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CFEAE0]/60">
+          <span>© 2026 Ishwar Patro · Bangalore, India</span>
+          <a href="#top" className="hover:text-[#F0EFE0] transition-colors">
+            Back to surface ↑
+          </a>
+        </footer>
+      </main>
+
+      {/* Clean Search Overlay (⌘K) */}
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#07111D]/80 backdrop-blur-md flex items-start justify-center pt-24 px-4"
+            onClick={() => setSearchOpen(false)}
+          >
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.16 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl rounded-2xl bg-[#131B2B]/95 border border-[#CFEAE0]/20 shadow-2xl overflow-hidden"
+            >
+              <div className="px-4 py-3.5 border-b border-[#CFEAE0]/15 flex items-center gap-3">
+                <Search className="w-4 h-4 text-[#83D7EA] shrink-0" />
+                <input
+                  autoFocus
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search projects or technologies..."
+                  className="w-full bg-transparent text-sm text-[#F0EFE0] placeholder:text-[#CFEAE0]/45 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(false)}
+                  className="p-1 text-[#CFEAE0]/60 hover:text-[#F0EFE0] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="max-h-80 overflow-y-auto divide-y divide-[#CFEAE0]/10">
+                {searchQuery.trim() === "" ? (
+                  <div className="p-4 text-xs text-[#CFEAE0]/60">
+                    Try searching: Flutter, Shopify, Memento, IP FORGE, Node.js, MSIX
+                  </div>
+                ) : searchResults.length === 0 ? (
+                  <div className="p-5 text-sm text-[#CFEAE0]/65">No results found.</div>
+                ) : (
+                  searchResults.map((p) => (
+                    <a
+                      key={p.id}
+                      href={p.link || "#work"}
+                      target={p.link ? "_blank" : undefined}
+                      rel={p.link ? "noreferrer" : undefined}
+                      onClick={() => setSearchOpen(false)}
+                      className="block px-4 py-3.5 hover:bg-white/[0.04] transition-colors"
+                    >
+                      <div className="text-sm font-medium text-[#F0EFE0]">{p.title}</div>
+                      <div className="text-xs font-mono-code text-[#83D7EA]/75 mt-0.5">
+                        {p.tags.slice(0, 4).join(" · ")}
+                      </div>
+                    </a>
+                  ))
+                )}
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* 7. PLANETARY LANDING EXPLORATION DECK */}
-      <AnimatePresence>
-        {activePlanet && (
-          <PlanetaryDeck
-            planetId={activePlanet}
-            onClose={() => setActivePlanet(null)}
-            onSwitchPlanet={(id) => handleSelectPlanet(id)}
-            onResumeDownload={handleResumeDownload}
-            onCopyEmail={copyEmail}
-            exploredCount={exploredIds.size}
-            shardsCollected={shardsCollected}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* 8. GAMIFIED XP / TELEMETRY TOASTS */}
-      <div className="fixed bottom-24 left-4 z-50 pointer-events-none flex flex-col gap-2 items-start">
-        {toasts.map((t) => (
-          <div
-            key={t.id}
-            className="pixel-box px-3.5 py-2 bg-[#060913]/95 border-2 border-[#ffb000] text-[#ffb000] font-mono-code text-xs font-bold"
-          >
-            ★ {t.message}
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

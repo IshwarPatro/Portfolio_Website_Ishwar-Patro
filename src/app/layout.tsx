@@ -3,7 +3,7 @@ import "./globals.css";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 export const viewport: Viewport = {
-  themeColor: "#04050a",
+  themeColor: "#131B2B",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -60,8 +60,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="bg-[#04050a] text-[#e2e8f0] font-mono-code min-h-screen relative selection:bg-[#ffb000] selection:text-[#04050a] overflow-x-clip">
-        {/* MAIN FOREGROUND CONTENT */}
+      <body className="bg-[#131B2B] text-[#F0EFE0] font-ui min-h-screen relative selection:bg-[#83D7EA] selection:text-[#131B2B] overflow-x-clip">
         {children}
       </body>
     </html>

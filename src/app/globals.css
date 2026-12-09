@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -224,254 +224,86 @@
 }
 
 /* =========================================================================
-   TACTILE SKEUOMORPHIC SPACECRAFT COCKPIT DESIGN SYSTEM
-   Brushed Anodized Metal, Recessed CRT Glass, LED Diodes & 3D Mechanical Keys
+   OCEAN DESCENT DESIGN SYSTEM (ColorHunt Sea + Google Stitch)
+   Clean Editorial Restraint — Zero Card Soup, Zero Pill Spam
    ========================================================================= */
 
-.skeuo-chassis {
-  background: linear-gradient(180deg, #1b2234 0%, #101626 48%, #090d18 100%);
-  border: 2px solid #2e3a54;
-  border-top-color: #4a5b82;
-  border-bottom-color: #05070e;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.75),
-    0 10px 26px rgba(0, 0, 0, 0.85),
-    0 2px 4px rgba(0, 0, 0, 0.9);
+:root {
+  --sea-sand: #F0EFE0;
+  --sea-foam: #CFEAE0;
+  --sea-aqua: #83D7EA;
+  --sea-blue: #4688BD;
+  --sea-muted: #5B91A3;
+  --sea-deep: #2F4A63;
+  --sea-abyss: #131B2B;
+  --sea-trench: #07111D;
 }
 
-.skeuo-panel {
-  background: linear-gradient(180deg, #151c2d 0%, #0b101d 100%);
-  border: 2px solid #28334d;
-  border-top-color: #3d4d73;
-  border-bottom-color: #060911;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.7),
-    0 8px 20px rgba(0, 0, 0, 0.75);
+.font-ui {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Recessed Sunken CRT / Instrument Well */
-.skeuo-screen {
-  background: linear-gradient(180deg, #03050a 0%, #070b15 100%);
-  border: 2px solid #04060c;
-  border-bottom-color: #2c3852;
-  border-right-color: #1f2940;
-  box-shadow:
-    inset 0 4px 12px rgba(0, 0, 0, 0.95),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.1);
+/* Minimal Frosted Ocean Glass (Navbar & Search Modal Only) */
+.ocean-glass {
+  background: rgba(19, 27, 43, 0.42);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(207, 234, 224, 0.14);
 }
 
-/* Recessed Hardware Text Input */
-.skeuo-input {
-  background: linear-gradient(180deg, #03050a 0%, #080c18 100%);
-  border: 2px solid #050811;
-  border-bottom-color: #33415c;
-  border-right-color: #243047;
+/* Tactile Skeuomorphic Primary Button (Warm Coastal Sand) */
+.ocean-btn-primary {
+  background: linear-gradient(180deg, #FAF9F0 0%, #F0EFE0 60%, #DDDACA 100%);
+  color: #131B2B;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
   box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.92),
-    0 1px 0 rgba(255, 255, 255, 0.09);
+    inset 0 1px 1px #FFFFFF,
+    0 3px 0 #9EB0B8,
+    0 8px 22px rgba(7, 17, 29, 0.32);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 110ms ease, filter 150ms ease;
+}
+
+.ocean-btn-primary:hover {
+  filter: brightness(1.04);
+}
+
+.ocean-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(19, 27, 43, 0.2), 0 1px 0 #9EB0B8;
+}
+
+/* Subtle Translucent Secondary Button */
+.ocean-btn-secondary {
+  background: rgba(240, 239, 224, 0.08);
+  color: #F0EFE0;
+  border: 1px solid rgba(207, 234, 224, 0.28);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 110ms ease;
+}
+
+.ocean-btn-secondary:hover {
+  background: rgba(240, 239, 224, 0.16);
+  border-color: rgba(240, 239, 224, 0.55);
+}
+
+.ocean-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Recessed Neumorphic Ocean Input */
+.ocean-input {
+  background: rgba(7, 17, 29, 0.55);
+  border: 1px solid rgba(207, 234, 224, 0.16);
+  border-radius: 10px;
+  box-shadow: inset 3px 3px 8px rgba(3, 8, 16, 0.65);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.skeuo-input:focus {
-  border-color: #00f0ff;
-  box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.92),
-    0 0 0 2px rgba(0, 240, 255, 0.22),
-    0 0 14px rgba(0, 240, 255, 0.2);
-}
-
-/* Base 3D Mechanical Tactile Button */
-.skeuo-btn {
-  position: relative;
-  border-radius: 2px;
-  transform: translateY(0px);
-  transition:
-    transform 90ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 90ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 140ms ease;
-  user-select: none;
-}
-
-.skeuo-btn:hover {
-  filter: brightness(1.08);
-}
-
-.skeuo-btn:active {
-  transform: translateY(3px);
-}
-
-/* Amber / Gold Primary Thruster Keycap */
-.skeuo-btn-amber {
-  background: linear-gradient(180deg, #ffd147 0%, #ffb000 52%, #d98200 100%);
-  color: #090b10;
-  border: 2px solid #fff0b3;
-  border-bottom-color: #8a4f00;
-  border-right-color: #a86400;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.7),
-    inset 0 -2px 2px rgba(120, 60, 0, 0.45),
-    0 4px 0 #6e3d00,
-    0 7px 14px rgba(0, 0, 0, 0.72);
-}
-
-.skeuo-btn-amber:active {
-  box-shadow:
-    inset 0 2px 4px rgba(90, 45, 0, 0.6),
-    0 1px 0 #6e3d00,
-    0 2px 5px rgba(0, 0, 0, 0.75);
-}
-
-/* Cyan Holo Keycap */
-.skeuo-btn-cyan {
-  background: linear-gradient(180deg, #5ff6ff 0%, #00d4e6 55%, #008ca3 100%);
-  color: #031018;
-  border: 2px solid #b8fbff;
-  border-bottom-color: #00586b;
-  border-right-color: #006b82;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -2px 2px rgba(0, 60, 80, 0.45),
-    0 4px 0 #004657,
-    0 7px 14px rgba(0, 0, 0, 0.72);
-}
-
-.skeuo-btn-cyan:active {
-  box-shadow:
-    inset 0 2px 4px rgba(0, 50, 70, 0.6),
-    0 1px 0 #004657,
-    0 2px 5px rgba(0, 0, 0, 0.75);
-}
-
-/* Crimson Nemesis Keycap */
-.skeuo-btn-crimson {
-  background: linear-gradient(180deg, #ff5e84 0%, #ff1e56 55%, #b80c3a 100%);
-  color: #ffffff;
-  border: 2px solid #ffb3c6;
-  border-bottom-color: #6e0622;
-  border-right-color: #8a092b;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 2px rgba(80, 0, 25, 0.5),
-    0 4px 0 #59041b,
-    0 7px 14px rgba(0, 0, 0, 0.72);
-}
-
-.skeuo-btn-crimson:active {
-  box-shadow:
-    inset 0 2px 4px rgba(60, 0, 20, 0.6),
-    0 1px 0 #59041b,
-    0 2px 5px rgba(0, 0, 0, 0.75);
-}
-
-/* Phosphor Green Terminal Keycap */
-.skeuo-btn-green {
-  background: linear-gradient(180deg, #1b3a24 0%, #0e2416 55%, #07150c 100%);
-  color: #39ff14;
-  border: 2px solid #39ff14;
-  border-bottom-color: #14532d;
-  border-right-color: #166534;
-  box-shadow:
-    inset 0 1px 0 rgba(187, 247, 208, 0.3),
-    inset 0 -2px 2px rgba(0, 0, 0, 0.7),
-    0 4px 0 #052e16,
-    0 6px 14px rgba(0, 0, 0, 0.75),
-    0 0 12px rgba(57, 255, 20, 0.18);
-}
-
-.skeuo-btn-green:active {
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.85),
-    0 1px 0 #052e16;
-}
-
-/* Brushed Gunmetal Secondary Switch */
-.skeuo-btn-dark {
-  background: linear-gradient(180deg, #273147 0%, #171e2e 55%, #0e1320 100%);
-  color: #f1f5f9;
-  border: 2px solid #3f4f73;
-  border-top-color: #5b6f9c;
-  border-bottom-color: #080b14;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -2px 2px rgba(0, 0, 0, 0.7),
-    0 4px 0 #070a12,
-    0 6px 12px rgba(0, 0, 0, 0.7);
-}
-
-.skeuo-btn-dark:active {
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.85),
-    0 1px 0 #070a12;
-}
-
-/* Illuminated Active Switch State (White/Silver Hardware Key) */
-.skeuo-btn-active {
-  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 60%, #cbd5e1 100%);
-  color: #050811;
-  border: 2px solid #ffffff;
-  border-bottom-color: #64748b;
-  box-shadow:
-    inset 0 1px 1px #ffffff,
-    0 3px 0 #475569,
-    0 0 14px rgba(255, 255, 255, 0.28);
-}
-
-.skeuo-btn-active:active {
-  box-shadow:
-    inset 0 2px 4px rgba(15, 23, 42, 0.35),
-    0 1px 0 #475569;
-}
-
-/* Tactile Embossed Hardware Chip / Tag */
-.skeuo-chip {
-  background: linear-gradient(180deg, #1a2236 0%, #0f1524 100%);
-  border: 1px solid #33415f;
-  border-top-color: #475a82;
-  border-bottom-color: #070a12;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 2px 0 rgba(0, 0, 0, 0.8);
-}
-
-/* Physical Glass-Domed LED Indicator Lamp */
-.skeuo-led {
-  display: inline-block;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(0, 0, 0, 0.85);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.65);
-}
-
-.skeuo-led-amber {
-  background: radial-gradient(circle at 35% 30%, #fff7d6 0%, #ffb000 45%, #8a4f00 100%);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 0 10px rgba(255, 176, 0, 0.75);
-}
-
-.skeuo-led-green {
-  background: radial-gradient(circle at 35% 30%, #dcfce7 0%, #39ff14 45%, #14532d 100%);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 0 10px rgba(57, 255, 20, 0.8);
-}
-
-.skeuo-led-cyan {
-  background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #00f0ff 45%, #0c4a6e 100%);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 0 10px rgba(0, 240, 255, 0.8);
-}
-
-.skeuo-led-red {
-  background: radial-gradient(circle at 35% 30%, #ffe4e6 0%, #ff1e56 45%, #7f1d1d 100%);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 0 10px rgba(255, 30, 86, 0.8);
+.ocean-input:focus {
+  border-color: #83D7EA;
+  box-shadow: inset 3px 3px 8px rgba(3, 8, 16, 0.65), 0 0 0 3px rgba(131, 215, 234, 0.16);
 }
 
 /* Cinematic Film Vignette & Gritty CRT Scanlines */
