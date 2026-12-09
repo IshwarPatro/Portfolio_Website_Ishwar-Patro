@@ -263,12 +263,12 @@ export default function Home() {
       {/* 2. SCROLL TRACK (560vh vertical corridor: Black Hole -> 6 Spacious Vertical Planet Stages) */}
       <div className="relative z-0 h-[560vh] w-full pointer-events-none" aria-hidden="true" />
 
-      {/* 3. TOP RETRO COCKPIT HUD BAR */}
+      {/* 3. TOP RETRO COCKPIT HUD BAR (Brushed Gunmetal Chassis + Sunken CRT Gauges) */}
       <header className="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-6xl pointer-events-auto">
-        <div className="pixel-box bg-[#060913]/92 border-2 border-[#00f0ff]/45 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 backdrop-blur-md">
+        <div className="skeuo-chassis px-3 sm:px-4 py-2 flex items-center justify-between gap-2 backdrop-blur-md">
           {/* Left: Pilot Identity & Phase */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-2.5 h-2.5 shrink-0 bg-[#ffb000] beacon-active" />
+            <span className="skeuo-led skeuo-led-amber w-3 h-3 shrink-0 beacon-active" />
             <div className="flex flex-col min-w-0">
               <span className="font-pixel text-[9px] sm:text-[11px] text-white truncate">
                 ISHWAR_PATRO
@@ -279,30 +279,30 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Center: Gamified Pilot Stats (Desktop) */}
-          <div className="hidden md:flex items-center gap-4 font-mono-code text-[11px]">
-            <div className="px-2.5 py-1 bg-black/60 border border-white/15">
+          {/* Center: Gamified Pilot Instrument Readouts (Desktop) */}
+          <div className="hidden md:flex items-center gap-2.5 font-mono-code text-[11px]">
+            <div className="skeuo-screen px-3 py-1">
               <span className="text-slate-400">RANK: </span>
               <span className="text-[#ffb000] font-bold">{pilotRank}</span>
             </div>
-            <div className="px-2.5 py-1 bg-black/60 border border-white/15">
+            <div className="skeuo-screen px-3 py-1">
               <span className="text-slate-400">WORLDS: </span>
               <span className="text-[#00f0ff] font-bold">
                 {exploredIds.size}/{CELESTIAL_BODIES.length}
               </span>
             </div>
-            <div className="px-2.5 py-1 bg-black/60 border border-white/15">
+            <div className="skeuo-screen px-3 py-1">
               <span className="text-slate-400">SHARDS: </span>
               <span className="text-[#39ff14] font-bold">{shardsCollected}/8</span>
             </div>
           </div>
 
-          {/* Right: Universal Search Terminal & Retro Audio */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right: Universal Search Terminal & Retro Audio Hardware Keys */}
+          <div className="flex items-center gap-2.5 shrink-0 pb-0.5">
             <button
               type="button"
               onClick={() => setQuickTerminalOpen((v) => !v)}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 bg-[#39ff14]/15 hover:bg-[#39ff14]/30 border-2 border-[#39ff14]/70 text-[#39ff14] font-pixel text-[9px] inline-flex items-center gap-1.5 cursor-pointer"
+              className="skeuo-btn skeuo-btn-green min-h-[38px] px-2.5 sm:px-3.5 py-1.5 font-pixel text-[9px] inline-flex items-center gap-1.5 cursor-pointer"
               title="Open Universal Search Terminal (Shortcut: `)"
             >
               <TerminalIcon className="w-3.5 h-3.5" />
@@ -311,7 +311,7 @@ export default function Home() {
             <button
               type="button"
               onClick={toggleRetroAudio}
-              className="min-h-[40px] min-w-[40px] px-2 py-1.5 bg-white/5 hover:bg-white/15 border-2 border-white/25 text-slate-200 inline-flex items-center justify-center cursor-pointer"
+              className="skeuo-btn skeuo-btn-dark min-h-[38px] min-w-[40px] px-2.5 py-1.5 inline-flex items-center justify-center cursor-pointer"
               title="Toggle Retro Space Synth"
             >
               {isAudioOn ? (
@@ -336,8 +336,8 @@ export default function Home() {
             className="fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-between py-24 sm:py-28 px-5 text-center"
           >
             {/* Top Tag */}
-            <div className="inline-flex max-w-full items-center gap-2 px-3 py-1.5 bg-[#060913]/85 border-2 border-[#ffb000]/60 text-[#ffb000] font-mono-code text-[10px] sm:text-xs">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <div className="skeuo-chassis inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 text-[#ffb000] font-mono-code text-[10px] sm:text-xs">
+              <span className="skeuo-led skeuo-led-amber w-2.5 h-2.5 shrink-0" />
               <span className="truncate">GARGANTUA GATEWAY // SCROLL TO DIVE INTO THE PORTFOLIO</span>
             </div>
 
@@ -346,14 +346,14 @@ export default function Home() {
               <h1 className="font-pixel text-2xl sm:text-4xl md:text-5xl text-white leading-tight drop-shadow-[4px_4px_0px_#000]">
                 ISHWAR PATRO
               </h1>
-              <p className="font-mono-code text-xs sm:text-sm text-slate-200 bg-[#04050a]/80 px-4 py-2 border border-white/15">
+              <p className="skeuo-screen font-mono-code text-xs sm:text-sm text-slate-200 px-4 py-2.5">
                 Software Engineer · Full-Stack, Flutter, Backend &amp; Autonomous AI Systems
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={enterSolarSystem}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#ffb000] hover:bg-[#ffc933] border-2 border-[#fff7ed] text-black font-pixel text-[10px] sm:text-[11px] inline-flex items-center gap-2 shadow-[4px_4px_0px_#000] cursor-pointer"
+                  className="skeuo-btn skeuo-btn-amber min-h-[46px] px-5 py-2.5 font-pixel text-[10px] sm:text-[11px] inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>ENTER DYSON SYSTEM</span>
                   <ChevronDown className="w-4 h-4" />
@@ -361,7 +361,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setQuickTerminalOpen(true)}
-                  className="min-h-[44px] px-4 py-2.5 bg-[#060913]/90 hover:bg-[#39ff14]/20 border-2 border-[#39ff14]/70 text-[#39ff14] font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
+                  className="skeuo-btn skeuo-btn-green min-h-[46px] px-4 py-2.5 font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
                 >
                   <TerminalIcon className="w-4 h-4" />
                   <span>SEARCH CLI</span>
@@ -388,21 +388,29 @@ export default function Home() {
               }`}
             >
               <div
-                className="pixel-box bg-[#060914]/92 backdrop-blur-md border-2 p-4 sm:p-5 space-y-3"
+                className="skeuo-chassis p-4 sm:p-5 space-y-3.5"
                 style={{
                   borderColor: telemetry.focusedBody.primaryColor,
-                  boxShadow: `5px 5px 0px ${telemetry.focusedBody.primaryColor}55`,
                 }}
               >
                 <div className="flex items-center justify-between gap-2 font-mono-code text-[10px]">
                   <span
-                    className="font-bold uppercase tracking-wider px-2 py-0.5 border"
+                    className="skeuo-screen inline-flex items-center gap-1.5 font-bold uppercase tracking-wider px-2.5 py-1"
                     style={{
                       color: telemetry.focusedBody.primaryColor,
-                      borderColor: `${telemetry.focusedBody.primaryColor}66`,
-                      backgroundColor: `${telemetry.focusedBody.primaryColor}18`,
                     }}
                   >
+                    <span
+                      className={`skeuo-led w-2 h-2 ${
+                        telemetry.focusedBody.isNemesis
+                          ? "skeuo-led-red"
+                          : telemetry.focusedBody.isDyson
+                          ? "skeuo-led-amber"
+                          : telemetry.focusedBody.isStation
+                          ? "skeuo-led-green"
+                          : "skeuo-led-cyan"
+                      }`}
+                    />
                     {telemetry.focusedBody.isNemesis
                       ? `↺ ${telemetry.focusedBody.name} · RETROGRADE`
                       : `${telemetry.focusedBody.code} · ${telemetry.focusedBody.name}`}
@@ -416,7 +424,7 @@ export default function Home() {
                   {telemetry.focusedBody.sectionLabel}
                 </h2>
 
-                <ul className="hidden sm:block space-y-1.5 font-mono-code text-xs text-slate-300">
+                <ul className="skeuo-screen hidden sm:block space-y-1.5 p-3 font-mono-code text-xs text-slate-200">
                   {telemetry.focusedBody.recruiterHighlights.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span style={{ color: telemetry.focusedBody!.primaryColor }} className="font-bold">
@@ -427,15 +435,22 @@ export default function Home() {
                   ))}
                 </ul>
 
-                <p className="sm:hidden font-mono-code text-[11px] text-slate-300 line-clamp-2">
+                <p className="sm:hidden skeuo-screen p-2.5 font-mono-code text-[11px] text-slate-200 line-clamp-2">
                   {telemetry.focusedBody.subtitle}
                 </p>
 
                 <button
                   type="button"
                   onClick={() => handleSelectPlanet(telemetry.focusedBody!.id)}
-                  className="w-full min-h-[42px] px-4 py-2 font-pixel text-[10px] text-black inline-flex items-center justify-center gap-2 border-2 border-white shadow-[3px_3px_0px_#000] cursor-pointer transition-transform active:translate-y-0.5"
-                  style={{ backgroundColor: telemetry.focusedBody.primaryColor }}
+                  className={`skeuo-btn w-full min-h-[44px] px-4 py-2 font-pixel text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer ${
+                    telemetry.focusedBody.isNemesis
+                      ? "skeuo-btn-crimson"
+                      : telemetry.focusedBody.isStation
+                      ? "skeuo-btn-green"
+                      : telemetry.focusedBody.id === "stack"
+                      ? "skeuo-btn-cyan"
+                      : "skeuo-btn-amber"
+                  }`}
                 >
                   <Compass className="w-3.5 h-3.5" />
                   <span>EXPLORE {telemetry.focusedBody.shortNavLabel} ▸</span>
@@ -444,10 +459,10 @@ export default function Home() {
             </div>
           )}
 
-          {/* Bottom Section Quick-Jump Bar & Flight Controls */}
+          {/* Bottom Section Quick-Jump Hardware Switch Bank */}
           <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-6xl pointer-events-auto">
-            <div className="pixel-box bg-[#060913]/92 border-2 border-white/20 p-2 sm:p-2.5 space-y-2 backdrop-blur-md">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="skeuo-chassis p-2 sm:p-2.5 space-y-2 backdrop-blur-md">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 <span className="font-pixel text-[8px] text-slate-400 shrink-0 px-1.5">
                   SECTIONS:
                 </span>
@@ -459,19 +474,17 @@ export default function Home() {
                       key={b.id}
                       type="button"
                       onClick={() => handleWarpFromHud(b.id)}
-                      className={`min-h-[38px] px-2.5 sm:px-3 py-1 border-2 font-mono-code text-[11px] shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      className={`skeuo-btn min-h-[38px] px-3 py-1 font-mono-code text-[11px] shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
                         isFocused
-                          ? "bg-white text-black border-white font-bold"
+                          ? "skeuo-btn-active font-bold"
                           : b.isNemesis
-                          ? "bg-[#ff1e56]/15 hover:bg-[#ff1e56]/30 border-[#ff1e56]/70 text-rose-200"
-                          : b.isDyson
-                          ? "bg-[#ffb000]/15 hover:bg-[#ffb000]/30 border-[#ffb000]/70 text-amber-200"
-                          : "bg-white/5 hover:bg-[#00f0ff]/20 border-white/20 hover:border-[#00f0ff] text-slate-100"
+                          ? "skeuo-btn-crimson"
+                          : "skeuo-btn-dark"
                       }`}
                     >
                       <span
-                        className="w-2 h-2 shrink-0"
-                        style={{ backgroundColor: isFocused ? "#000" : b.primaryColor }}
+                        className="skeuo-led w-2 h-2 shrink-0"
+                        style={{ backgroundColor: isFocused ? "#050811" : b.primaryColor }}
                       />
                       <span className="font-bold">{b.shortNavLabel}</span>
                       {visited && (

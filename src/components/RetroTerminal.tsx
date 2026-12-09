@@ -266,22 +266,23 @@ export default function RetroTerminal({
   };
 
   return (
-    <div className="pixel-box bg-[#05080f] border-2 border-[#39ff14]/60 text-[#d1fae5] flex flex-col w-full">
-      {/* Terminal Top Bar */}
-      <div className="px-3 py-2 bg-[#0a140f] border-b-2 border-[#39ff14]/40 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
+    <div className="skeuo-chassis text-[#d1fae5] flex flex-col w-full p-2.5 sm:p-3 gap-2">
+      {/* Terminal Top Hardware Bezel */}
+      <div className="px-3 py-2 bg-gradient-to-b from-[#1e273a] to-[#111726] border border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
         <div className="flex items-center gap-2">
+          <span className="skeuo-led skeuo-led-green w-2.5 h-2.5" />
           <TerminalIcon className="w-3.5 h-3.5 text-[#39ff14]" />
           <span className="font-pixel text-[10px] text-[#39ff14] tracking-wider">
             RELAY-07 // UNIVERSAL SEARCH SHELL
           </span>
         </div>
-        <span className="text-[10px] text-emerald-300/70">
+        <span className="skeuo-screen px-2 py-0.5 text-[10px] text-emerald-300">
           {portfolioConfig.projects.length} PROJECTS INDEXED
         </span>
       </div>
 
-      {/* Instant Live Search Bar */}
-      <div className="p-2.5 bg-[#070d14] border-b border-[#39ff14]/25 flex items-center gap-2">
+      {/* Instant Live Search Bar (Recessed Slot) */}
+      <div className="skeuo-input px-3 py-2 flex items-center gap-2">
         <Search className="w-4 h-4 text-[#00f0ff] shrink-0" />
         <input
           type="text"
@@ -294,7 +295,7 @@ export default function RetroTerminal({
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="px-2 py-1 text-[10px] font-mono-code text-slate-300 hover:text-white border border-white/20"
+            className="skeuo-btn skeuo-btn-dark px-2.5 py-1 text-[10px] font-mono-code cursor-pointer"
           >
             CLR
           </button>
@@ -325,7 +326,7 @@ export default function RetroTerminal({
                   <button
                     type="button"
                     onClick={() => onWarpToPlanet(m.planet)}
-                    className="min-h-[34px] px-2.5 py-1 bg-[#ffb000]/15 hover:bg-[#ffb000]/30 border border-[#ffb000]/50 text-[#ffb000] text-[10px] font-mono-code font-bold inline-flex items-center gap-1 cursor-pointer"
+                    className="skeuo-btn skeuo-btn-amber min-h-[34px] px-2.5 py-1 text-[10px] font-mono-code font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Compass className="w-3 h-3" />
                     <span>LAND</span>
@@ -335,7 +336,7 @@ export default function RetroTerminal({
                       href={m.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[34px] px-2 py-1 bg-white/5 hover:bg-white/15 border border-white/20 text-slate-200 text-[10px] font-mono-code inline-flex items-center"
+                      className="skeuo-btn skeuo-btn-dark min-h-[34px] px-2 py-1 text-[10px] font-mono-code inline-flex items-center"
                       title="Open External Link"
                     >
                       <ExternalLink className="w-3 h-3" />
@@ -348,10 +349,10 @@ export default function RetroTerminal({
         </div>
       )}
 
-      {/* CLI Output Buffer */}
+      {/* CLI Output Buffer (Sunken CRT Screen) */}
       <div
         ref={scrollRef}
-        className={`p-3 sm:p-4 font-mono-code text-xs space-y-2 overflow-y-auto terminal-scroll bg-[#04070d] whitespace-pre-wrap break-words leading-relaxed ${
+        className={`skeuo-screen p-3 sm:p-4 font-mono-code text-xs space-y-2 overflow-y-auto terminal-scroll whitespace-pre-wrap break-words leading-relaxed ${
           compact ? "h-48" : "h-64 sm:h-72"
         }`}
       >
@@ -393,9 +394,9 @@ export default function RetroTerminal({
           e.preventDefault();
           runCommand(input);
         }}
-        className="p-2.5 bg-[#070b12] border-t-2 border-[#39ff14]/35 flex items-center gap-2 font-mono-code text-xs"
+        className="skeuo-input p-2 flex items-center gap-2 font-mono-code text-xs"
       >
-        <span className="text-[#39ff14] font-bold">&gt;_</span>
+        <span className="text-[#39ff14] font-bold pl-1">&gt;_</span>
         <input
           type="text"
           value={input}
@@ -405,21 +406,21 @@ export default function RetroTerminal({
         />
         <button
           type="submit"
-          className="min-h-[36px] px-3 py-1 bg-[#39ff14]/20 hover:bg-[#39ff14]/35 border border-[#39ff14]/60 text-[#39ff14] font-bold text-[11px] cursor-pointer shrink-0"
+          className="skeuo-btn skeuo-btn-green min-h-[36px] px-3.5 py-1 font-bold text-[11px] cursor-pointer shrink-0"
         >
           EXEC
         </button>
       </form>
 
-      {/* Quick Command Bar */}
-      <div className="px-3 py-2 bg-[#04060b] border-t border-white/10 flex flex-wrap gap-1.5 items-center text-[10px] font-mono-code">
-        <span className="text-slate-400 mr-1">QUICK:</span>
+      {/* Quick Command Hardware Keys */}
+      <div className="px-1 py-1 flex flex-wrap gap-2 items-center text-[10px] font-mono-code">
+        <span className="text-slate-400 mr-1">KEYS:</span>
         {["scan", "projects", "skills", "search ai", "warp nemesis", "whoami", "clear"].map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => runCommand(c)}
-            className="min-h-[30px] px-2 py-0.5 bg-white/5 hover:bg-[#39ff14]/20 border border-white/15 hover:border-[#39ff14]/50 text-slate-200 hover:text-[#39ff14] transition-colors cursor-pointer"
+            className="skeuo-btn skeuo-btn-dark min-h-[30px] px-2.5 py-0.5 text-[10px] cursor-pointer"
           >
             {c}
           </button>

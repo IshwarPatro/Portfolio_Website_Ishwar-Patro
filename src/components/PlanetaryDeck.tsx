@@ -34,16 +34,11 @@ interface PlanetaryDeckProps {
 
 function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: number; isPersonal?: boolean }) {
   const isFeatured = proj.isFeaturedPersonal;
-  const accentBorder = isFeatured
-    ? "border-[#ffb000] shadow-[4px_4px_0px_#ffb000]"
-    : isPersonal
-    ? "border-[#ff1e56]/70 shadow-[4px_4px_0px_rgba(255,30,86,0.5)]"
-    : "border-[#00f0ff]/45 shadow-[4px_4px_0px_rgba(0,240,255,0.3)]";
 
   return (
     <div
-      className={`bg-[#080c17] border-2 p-5 sm:p-6 flex flex-col justify-between relative ${accentBorder} ${
-        isFeatured ? "lg:col-span-2 bg-gradient-to-br from-[#130d1e] via-[#080c17] to-[#0a1324]" : ""
+      className={`skeuo-panel p-5 sm:p-6 flex flex-col justify-between relative ${
+        isFeatured ? "lg:col-span-2 border-[#ffb000]" : isPersonal ? "border-[#ff1e56]/60" : ""
       }`}
     >
       <div>
@@ -99,7 +94,7 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
           {proj.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 text-[10px] font-mono-code bg-white/5 border border-white/15 text-slate-200"
+              className="skeuo-chip px-2 py-0.5 text-[10px] font-mono-code text-slate-200"
             >
               {tag}
             </span>
@@ -112,13 +107,13 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
         <span className="text-slate-400 truncate max-w-[55%]">
           {proj.impactMetrics[0] || "VERIFIED RELEASE"}
         </span>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 pb-0.5">
           {proj.githubUrl && (
             <a
               href={proj.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="min-h-[38px] px-3 py-1.5 bg-white/5 hover:bg-white/15 border border-white/25 text-white inline-flex items-center gap-1.5 font-bold"
+              className="skeuo-btn skeuo-btn-dark min-h-[38px] px-3 py-1.5 inline-flex items-center gap-1.5 font-bold"
             >
               <Github className="w-3.5 h-3.5" />
               <span>REPO</span>
@@ -129,7 +124,7 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
               href={proj.apkUrl}
               target="_blank"
               rel="noreferrer"
-              className="min-h-[38px] px-3 py-1.5 bg-[#39ff14]/15 hover:bg-[#39ff14]/30 border border-[#39ff14]/60 text-[#39ff14] inline-flex items-center gap-1.5 font-bold"
+              className="skeuo-btn skeuo-btn-green min-h-[38px] px-3 py-1.5 inline-flex items-center gap-1.5 font-bold"
             >
               <Download className="w-3.5 h-3.5" />
               <span>APK</span>
@@ -140,10 +135,8 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
               href={proj.link}
               target="_blank"
               rel="noreferrer"
-              className={`min-h-[38px] px-3.5 py-1.5 border-2 inline-flex items-center gap-1.5 font-bold transition-colors ${
-                isPersonal
-                  ? "bg-[#ffb000] hover:bg-[#ffc933] border-[#ffb000] text-black"
-                  : "bg-[#00f0ff]/15 hover:bg-[#00f0ff]/30 border-[#00f0ff] text-[#00f0ff]"
+              className={`skeuo-btn min-h-[38px] px-3.5 py-1.5 inline-flex items-center gap-1.5 font-bold ${
+                isPersonal ? "skeuo-btn-amber" : "skeuo-btn-cyan"
               }`}
             >
               <span>
@@ -156,7 +149,7 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           ) : (
-            <span className="px-2.5 py-1.5 bg-white/5 border border-white/15 text-slate-400 inline-flex items-center gap-1">
+            <span className="skeuo-screen px-2.5 py-1.5 text-slate-400 inline-flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>INTERNAL CORE</span>
             </span>
@@ -200,14 +193,14 @@ export default function PlanetaryDeck({
     >
       {/* Top Planetary Cockpit Bar */}
       <div
-        className="px-4 sm:px-6 py-3 bg-[#070b15] border-b-2 flex flex-wrap items-center justify-between gap-3 shrink-0"
-        style={{ borderColor: body.primaryColor }}
+        className="skeuo-chassis px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0"
+        style={{ borderBottomColor: body.primaryColor }}
       >
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-3.5 py-1.5 bg-white/5 hover:bg-white/15 border-2 border-white/30 text-white font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
+            className="skeuo-btn skeuo-btn-dark min-h-[40px] px-3.5 py-1.5 font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>RETURN TO ORBIT</span>
@@ -269,7 +262,7 @@ export default function PlanetaryDeck({
                     <button
                       type="button"
                       onClick={onResumeDownload}
-                      className="min-h-[44px] px-4 py-2 bg-[#ffb000] hover:bg-[#ffc933] text-black font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
+                      className="skeuo-btn skeuo-btn-amber min-h-[44px] px-4 py-2 font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Download className="w-4 h-4" />
                       <span>DOWNLOAD RESUME</span>
@@ -278,7 +271,7 @@ export default function PlanetaryDeck({
                       href={portfolioConfig.socialLinks.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[44px] px-4 py-2 bg-white/5 hover:bg-white/15 border-2 border-white/25 text-white font-mono-code text-xs inline-flex items-center gap-2"
+                      className="skeuo-btn skeuo-btn-dark min-h-[44px] px-4 py-2 font-mono-code text-xs inline-flex items-center gap-2"
                     >
                       <Github className="w-4 h-4" />
                       <span>GitHub</span>
@@ -287,7 +280,7 @@ export default function PlanetaryDeck({
                       href={portfolioConfig.socialLinks.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[44px] px-4 py-2 bg-white/5 hover:bg-white/15 border-2 border-white/25 text-[#00f0ff] font-mono-code text-xs inline-flex items-center gap-2"
+                      className="skeuo-btn skeuo-btn-cyan min-h-[44px] px-4 py-2 font-mono-code text-xs font-bold inline-flex items-center gap-2"
                     >
                       <Linkedin className="w-4 h-4" />
                       <span>LinkedIn</span>
@@ -470,28 +463,31 @@ export default function PlanetaryDeck({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: Direct Recruiter Channels & Status */}
               <div className="lg:col-span-5 space-y-4 font-mono-code">
-                <div className="pixel-box bg-[#080c17] border-2 border-[#a855f7]/60 p-5 space-y-4">
-                  <div className="font-pixel text-[11px] text-[#a855f7]">RECRUITER QUICK CONNECT</div>
-                  <div className="p-3 bg-black/50 border border-white/10 space-y-1">
+                <div className="skeuo-chassis p-5 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <span className="skeuo-led skeuo-led-green w-2.5 h-2.5" />
+                    <div className="font-pixel text-[11px] text-[#a855f7]">RECRUITER QUICK CONNECT</div>
+                  </div>
+                  <div className="skeuo-screen p-3 space-y-1">
                     <div className="text-[10px] text-slate-400">AVAILABILITY STATUS</div>
                     <div className="text-xs text-[#39ff14] font-bold flex items-center gap-2">
-                      <span className="w-2 h-2 bg-[#39ff14] beacon-active" />
+                      <span className="skeuo-led skeuo-led-green w-2 h-2 beacon-active" />
                       <span>OPEN TO SDE / FULL-STACK / AI ROLES</span>
                     </div>
                   </div>
-                  <div className="p-3 bg-black/50 border border-white/10 space-y-1">
+                  <div className="skeuo-screen p-3 space-y-1">
                     <div className="text-[10px] text-slate-400">LOCATION</div>
                     <div className="text-xs text-white font-semibold">Bangalore, India (Remote / On-Site)</div>
                   </div>
 
-                  <div className="space-y-2.5 pt-1">
+                  <div className="space-y-3 pt-1">
                     <button
                       type="button"
                       onClick={() => {
                         onCopyEmail();
                         window.location.href = `mailto:${portfolioConfig.email}?subject=Portfolio%20Transmission`;
                       }}
-                      className="w-full min-h-[44px] px-4 py-2.5 bg-[#ffb000] hover:bg-[#ffc933] border-2 border-[#fff7ed] text-black font-pixel text-[10px] inline-flex items-center justify-center gap-2 shadow-[4px_4px_0px_#000] cursor-pointer"
+                      className="skeuo-btn skeuo-btn-amber w-full min-h-[44px] px-4 py-2.5 font-pixel text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>OPEN EMAIL CLIENT</span>
@@ -499,7 +495,7 @@ export default function PlanetaryDeck({
                     <button
                       type="button"
                       onClick={onCopyEmail}
-                      className="w-full min-h-[44px] px-4 py-2.5 bg-white/5 hover:bg-white/15 border-2 border-white/25 text-white text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
+                      className="skeuo-btn skeuo-btn-dark w-full min-h-[44px] px-4 py-2.5 text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Copy className="w-4 h-4 text-[#00f0ff]" />
                       <span>{portfolioConfig.email}</span>
@@ -509,7 +505,7 @@ export default function PlanetaryDeck({
                         href={portfolioConfig.socialLinks.linkedin}
                         target="_blank"
                         rel="noreferrer"
-                        className="min-h-[44px] px-3 py-2 bg-[#00f0ff]/10 hover:bg-[#00f0ff]/25 border-2 border-[#00f0ff]/50 text-[#00f0ff] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                        className="skeuo-btn skeuo-btn-cyan min-h-[44px] px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5"
                       >
                         <Linkedin className="w-4 h-4" />
                         <span>LINKEDIN</span>
@@ -518,7 +514,7 @@ export default function PlanetaryDeck({
                         href={portfolioConfig.socialLinks.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="min-h-[44px] px-3 py-2 bg-white/5 hover:bg-white/15 border-2 border-white/25 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                        className="skeuo-btn skeuo-btn-dark min-h-[44px] px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5"
                       >
                         <Github className="w-4 h-4" />
                         <span>GITHUB</span>
@@ -537,8 +533,8 @@ export default function PlanetaryDeck({
         </div>
       </div>
 
-      {/* Bottom Quick Warp Bar */}
-      <div className="px-4 py-2.5 bg-[#060912] border-t-2 border-white/15 flex items-center gap-2 overflow-x-auto shrink-0">
+      {/* Bottom Quick Warp Hardware Switch Bank */}
+      <div className="skeuo-chassis px-4 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0">
         <span className="font-pixel text-[9px] text-slate-400 shrink-0 mr-1">SECTIONS:</span>
         {CELESTIAL_BODIES.map((b) => {
           const active = b.id === planetId;
@@ -547,10 +543,8 @@ export default function PlanetaryDeck({
               key={b.id}
               type="button"
               onClick={() => onSwitchPlanet(b.id)}
-              className={`min-h-[36px] px-3 py-1 font-mono-code text-[11px] border shrink-0 transition-colors cursor-pointer ${
-                active
-                  ? "bg-white text-black font-bold border-white"
-                  : "bg-white/5 text-slate-300 border-white/15 hover:border-white/40 hover:text-white"
+              className={`skeuo-btn min-h-[36px] px-3 py-1 font-mono-code text-[11px] shrink-0 cursor-pointer ${
+                active ? "skeuo-btn-active font-bold" : "skeuo-btn-dark"
               }`}
             >
               {b.shortNavLabel}
