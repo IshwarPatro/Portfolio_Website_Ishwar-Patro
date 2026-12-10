@@ -4,14 +4,25 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
+  CloudLightning,
+  CloudRain,
   Copy,
   Download,
   Github,
   Linkedin,
+  Moon,
   Search,
+  Sun,
+  Sunset,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
-import OceanDescentCanvas from "@/components/OceanDescentCanvas";
+import StopMotionStage, {
+  TimeOfDay,
+  WeatherMode,
+} from "@/components/StopMotionStage";
+import { useCoastalAudio } from "@/components/coastal/useCoastalAudio";
 import ContactForm from "@/components/ContactForm";
 import SunkenSubTerminal from "@/components/SunkenSubTerminal";
 import { portfolioConfig, ProjectItem } from "@/config/portfolio.config";
@@ -62,12 +73,85 @@ const SKILL_GROUPS = [
 export default function Home() {
   const prefersReducedMotion = useReducedMotion();
   const depthRef = useRef<number>(0);
+  const manualTimeRef = useRef<boolean>(false);
+  const manualWeatherRef = useRef<boolean>(false);
 
   const [depthMeters, setDepthMeters] = useState(0);
+  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("night");
+  const [weather, setWeather] = useState<WeatherMode>("clear");
+  const [blrTemp, setBlrTemp] = useState<number | null>(null);
   const [filter, setFilter] = useState<"all" | "company" | "personal">("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [copied, setCopied] = useState(false);
+  const { audioOn, toggleAudio } = useCoastalAudio(weather);
+
+  // Sync Day/Sunset/Night & Weather live to Bangalore (Asia/Kolkata, 12.9716°N, 77.5946°E)
+  useEffect(() => {
+    const getBangaloreHour = () => {
+      try {
+        const istHour = Number(
+          new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kolkata",
+            hour: "numeric",
+            hour12: false,
+          }).format(new Date())
+        );
+        return Number.isNaN(istHour) ? new Date().getHours() : istHour;
+      } catch {
+        return new Date().getHours();
+      }
+    };
+
+    const hr = getBangaloreHour();
+    if (hr >= 17 && hr < 19) setTimeOfDay("sunset");
+    else if (hr >= 19 || hr < 6) setTimeOfDay("night");
+    else setTimeOfDay("day");
+
+    // Fetch live Bangalore weather from Open-Meteo (free, no API key required)
+    const controller = new AbortController();
+    fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=12.9716&longitude=77.5946&current=temperature_2m,is_day,weather_code&timezone=Asia%2FKolkata",
+      { signal: controller.signal }
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.current) return;
+        const { temperature_2m, is_day, weather_code } = data.current;
+        if (typeof temperature_2m === "number") {
+          setBlrTemp(Math.round(temperature_2m));
+        }
+        // WMO Weather Code mapping: 95-99 Thunderstorm -> storm, 51-82 Rain/Drizzle/Showers -> rain
+        if (!manualWeatherRef.current) {
+          if (weather_code >= 95) setWeather("storm");
+          else if ((weather_code >= 51 && weather_code <= 67) || (weather_code >= 80 && weather_code <= 82)) {
+            setWeather("rain");
+          } else {
+            setWeather("clear");
+          }
+        }
+        if (!manualTimeRef.current) {
+          if (is_day === 0) setTimeOfDay("night");
+          else if (hr >= 17 && hr < 19) setTimeOfDay("sunset");
+          else setTimeOfDay("day");
+        }
+      })
+      .catch(() => {
+        // Fallback silently to Bangalore local clock if offline
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const cycleTimeOfDay = () => {
+    manualTimeRef.current = true;
+    setTimeOfDay((prev) => (prev === "day" ? "sunset" : prev === "sunset" ? "night" : "day"));
+  };
+
+  const cycleWeather = () => {
+    manualWeatherRef.current = true;
+    setWeather((prev) => (prev === "clear" ? "rain" : prev === "rain" ? "storm" : "clear"));
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -139,8 +223,8 @@ export default function Home() {
       : "Abyss";
 
   return (
-    <div className="relative min-h-screen text-[#F0EFE0] font-ui">
-      <OceanDescentCanvas depthRef={depthRef} />
+    <div className="relative min-h-screen text-[#F2EEDB] font-ui">
+      <StopMotionStage depthRef={depthRef} timeOfDay={timeOfDay} weather={weather} />
 
       {/* Minimal Frosted Glass Top Navigation */}
       <header className="fixed top-0 inset-x-0 z-40 ocean-glass">
@@ -157,15 +241,68 @@ export default function Home() {
             <a href="#terminal" className="hover:text-[#F0EFE0] transition-colors">Terminal</a>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="hidden md:inline font-mono-code text-xs text-[#CFEAE0]/70 tabular-nums">
-              {depthMeters}m · {depthZone}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="hidden lg:inline font-mono-code text-xs text-[#CFEAE0]/75 tabular-nums mr-1">
+              {blrTemp !== null ? `BLR ${blrTemp}°C · ` : "BLR · "}
+              {depthMeters}m
             </span>
+
+            {/* Minimal Day / Sunset / Night Toggle */}
+            <button
+              type="button"
+              onClick={cycleTimeOfDay}
+              title={`Time: ${timeOfDay} (click to switch)`}
+              aria-label={`Switch time of day (current: ${timeOfDay})`}
+              className="min-h-[38px] px-2 text-xs text-[#F0EFE0]/80 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              {timeOfDay === "day" ? (
+                <Sun className="w-4 h-4 text-[#FFE8A3]" />
+              ) : timeOfDay === "sunset" ? (
+                <Sunset className="w-4 h-4 text-[#FFAE7A]" />
+              ) : (
+                <Moon className="w-4 h-4 text-[#83D7EA]" />
+              )}
+              <span className="hidden md:inline capitalize">{timeOfDay}</span>
+            </button>
+
+            {/* Minimal Weather Toggle (Clear / Rain / Storm) */}
+            <button
+              type="button"
+              onClick={cycleWeather}
+              title={`Weather: ${weather} (click to switch)`}
+              aria-label={`Switch weather (current: ${weather})`}
+              className="min-h-[38px] px-2 text-xs text-[#F0EFE0]/80 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              {weather === "storm" ? (
+                <CloudLightning className="w-4 h-4 text-[#83D7EA]" />
+              ) : weather === "rain" ? (
+                <CloudRain className="w-4 h-4 text-[#83D7EA]" />
+              ) : (
+                <span className="w-2 h-2 rounded-full bg-[#CFEAE0]/80" />
+              )}
+              <span className="hidden md:inline capitalize">{weather}</span>
+            </button>
+
+            {/* Optional Subtle Ocean Ambience Audio Toggle (Muted by Default) */}
+            <button
+              type="button"
+              onClick={toggleAudio}
+              title={audioOn ? "Mute coastal ambience" : "Play subtle ocean ambience"}
+              aria-label={audioOn ? "Mute coastal ambience" : "Unmute coastal ambience"}
+              className="min-h-[38px] min-w-[36px] px-1.5 text-xs text-[#F2EEDB]/75 hover:text-[#F2EEDB] inline-flex items-center justify-center cursor-pointer transition-colors"
+            >
+              {audioOn ? (
+                <Volume2 className="w-4 h-4 text-[#78C7D4]" />
+              ) : (
+                <VolumeX className="w-4 h-4" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search portfolio"
-              className="min-h-[40px] min-w-[40px] px-2.5 text-sm text-[#F0EFE0]/85 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[38px] min-w-[38px] px-2 text-sm text-[#F0EFE0]/85 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Search className="w-4 h-4" />
               <span className="hidden sm:inline text-xs font-mono-code text-[#CFEAE0]/65">⌘K</span>
@@ -493,15 +630,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ================= SUNKEN SUBMARINE COMPUTER TERMINAL (Abyssal Trench Floor) ================= */}
+        {/* ================= SUNKEN SHIPWRECK TERMINAL (Aligned Left Inside Wreckage, Explorers on Right) ================= */}
         <section id="terminal" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/12">
-          <div className="space-y-8">
+          <div className="space-y-6 max-w-2xl">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight">
-                Sunken Blackbox
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F2EEDB] tracking-tight">
+                Sunken Wreck Console
               </h2>
-              <span className="font-mono-code text-xs text-[#83D7EA]/75">
-                2,400M · SUB-07 WRECKAGE TERMINAL
+              <span className="font-mono-code text-xs text-[#83D7EA]/80">
+                2,400M · SEABED SALVAGE
               </span>
             </div>
             <SunkenSubTerminal />
