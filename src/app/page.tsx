@@ -4,16 +4,11 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  CloudLightning,
-  CloudRain,
   Copy,
   Download,
   Github,
   Linkedin,
-  Moon,
   Search,
-  Sun,
-  Sunset,
   Volume2,
   VolumeX,
   X,
@@ -82,6 +77,7 @@ export default function Home() {
   const [blrTemp, setBlrTemp] = useState<number | null>(null);
   const [filter, setFilter] = useState<"all" | "company" | "personal">("all");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [copied, setCopied] = useState(false);
   const { audioOn, toggleAudio } = useCoastalAudio(weather);
@@ -169,6 +165,7 @@ export default function Home() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setSearchOpen(false);
+        setTerminalOpen(false);
         return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -224,7 +221,14 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen text-[#F2EEDB] font-ui">
-      <StopMotionStage depthRef={depthRef} timeOfDay={timeOfDay} weather={weather} />
+      <StopMotionStage
+        depthRef={depthRef}
+        timeOfDay={timeOfDay}
+        weather={weather}
+        onOpenTerminal={() => setTerminalOpen(true)}
+        onCycleTimeOfDay={cycleTimeOfDay}
+        onCycleWeather={cycleWeather}
+      />
 
       {/* Minimal Frosted Glass Top Navigation */}
       <header className="fixed top-0 inset-x-0 z-40 ocean-glass">
@@ -236,7 +240,7 @@ export default function Home() {
           <div className="hidden sm:flex items-center gap-7 text-sm text-[#CFEAE0]/80">
             <a href="#experience" className="hover:text-[#F0EFE0] transition-colors">Experience</a>
             <a href="#skills" className="hover:text-[#F0EFE0] transition-colors">Skills</a>
-            <a href="#work" className="hover:text-[#F0EFE0] transition-colors">Work</a>
+            <a href="#work" className="hover:text-[#F0EFE0] transition-colors">Projects</a>
             <a href="#contact" className="hover:text-[#F0EFE0] transition-colors">Contact</a>
             <a href="#terminal" className="hover:text-[#F0EFE0] transition-colors">Terminal</a>
           </div>
@@ -246,42 +250,6 @@ export default function Home() {
               {blrTemp !== null ? `BLR ${blrTemp}°C · ` : "BLR · "}
               {depthMeters}m
             </span>
-
-            {/* Minimal Day / Sunset / Night Toggle */}
-            <button
-              type="button"
-              onClick={cycleTimeOfDay}
-              title={`Time: ${timeOfDay} (click to switch)`}
-              aria-label={`Switch time of day (current: ${timeOfDay})`}
-              className="min-h-[38px] px-2 text-xs text-[#F0EFE0]/80 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              {timeOfDay === "day" ? (
-                <Sun className="w-4 h-4 text-[#FFE8A3]" />
-              ) : timeOfDay === "sunset" ? (
-                <Sunset className="w-4 h-4 text-[#FFAE7A]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[#83D7EA]" />
-              )}
-              <span className="hidden md:inline capitalize">{timeOfDay}</span>
-            </button>
-
-            {/* Minimal Weather Toggle (Clear / Rain / Storm) */}
-            <button
-              type="button"
-              onClick={cycleWeather}
-              title={`Weather: ${weather} (click to switch)`}
-              aria-label={`Switch weather (current: ${weather})`}
-              className="min-h-[38px] px-2 text-xs text-[#F0EFE0]/80 hover:text-[#F0EFE0] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              {weather === "storm" ? (
-                <CloudLightning className="w-4 h-4 text-[#83D7EA]" />
-              ) : weather === "rain" ? (
-                <CloudRain className="w-4 h-4 text-[#83D7EA]" />
-              ) : (
-                <span className="w-2 h-2 rounded-full bg-[#CFEAE0]/80" />
-              )}
-              <span className="hidden md:inline capitalize">{weather}</span>
-            </button>
 
             {/* Optional Subtle Ocean Ambience Audio Toggle (Muted by Default) */}
             <button
@@ -313,22 +281,22 @@ export default function Home() {
 
       <main id="top" className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
         {/* ================= HERO (Sunlit Beach & Surface) ================= */}
-        <section className="min-h-[92vh] flex flex-col justify-center pt-24 pb-16">
-          <div className="max-w-3xl space-y-7">
-            <h1 className="font-heading font-semibold text-5xl sm:text-7xl md:text-[5.25rem] text-[#F0EFE0] tracking-[-0.035em] leading-[1.02]">
+        <section className="min-h-[92vh] flex flex-col justify-center pt-20 pb-12">
+          <div className="max-w-2xl space-y-6">
+            <h1 className="font-heading font-semibold text-5xl sm:text-7xl md:text-[5.25rem] text-[#F2EEDB] tracking-[-0.035em] leading-[1.02] drop-shadow-[0_3px_14px_rgba(5,11,20,0.45)]">
               Ishwar Patro
             </h1>
 
-            <p className="text-lg sm:text-2xl text-[#F0EFE0]/90 font-normal leading-relaxed max-w-2xl">
+            <p className="text-lg sm:text-2xl text-[#F2EEDB] font-normal leading-relaxed max-w-xl drop-shadow-[0_2px_10px_rgba(5,11,20,0.55)]">
               Software Engineer based in Bangalore. Three years shipping production Flutter apps, Node.js backend systems, and autonomous AI tools.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href="#work"
                 className="ocean-btn-primary min-h-[48px] px-6 py-3 font-heading font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>View Selected Work</span>
+                <span>View Projects</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <button
@@ -339,12 +307,12 @@ export default function Home() {
                 <Download className="w-4 h-4" />
                 <span>Resume</span>
               </button>
-              <div className="flex items-center gap-5 pl-2 text-sm text-[#CFEAE0]/85">
+              <div className="flex items-center gap-5 pl-2 text-sm text-[#F2EEDB] drop-shadow-[0_1px_6px_rgba(5,11,20,0.65)]">
                 <a
                   href={portfolioConfig.socialLinks.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-[#F0EFE0] transition-colors inline-flex items-center gap-1.5"
+                  className="hover:text-[#83D7EA] transition-colors inline-flex items-center gap-1.5"
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub</span>
@@ -353,7 +321,7 @@ export default function Home() {
                   href={portfolioConfig.socialLinks.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-[#F0EFE0] transition-colors inline-flex items-center gap-1.5"
+                  className="hover:text-[#83D7EA] transition-colors inline-flex items-center gap-1.5"
                 >
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -362,52 +330,116 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Clean Typographic Summary Bar — No Boxes */}
-          <div className="mt-20 pt-8 border-t border-[#F0EFE0]/20 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+          {/* Left-Aligned Compact Stats Strip — Never Overlaps Right Research Ship */}
+          <div className="mt-10 max-w-xl rounded-xl bg-[#050B14]/55 backdrop-blur-md border border-[#F2EEDB]/15 px-5 py-4 grid grid-cols-2 sm:grid-cols-4 gap-5 text-sm shadow-lg">
             <div>
-              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">11</div>
-              <div className="text-[#CFEAE0]/75 mt-1">Company deployments</div>
+              <div className="font-heading text-xl sm:text-2xl font-semibold text-[#F2EEDB]">11</div>
+              <div className="text-[#CFEAE0]/80 text-xs mt-0.5">Company Project</div>
             </div>
             <div>
-              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">4</div>
-              <div className="text-[#CFEAE0]/75 mt-1">Personal &amp; AI labs</div>
+              <div className="font-heading text-xl sm:text-2xl font-semibold text-[#F2EEDB]">4</div>
+              <div className="text-[#CFEAE0]/80 text-xs mt-0.5">Personal Project</div>
             </div>
             <div>
-              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">3+ yrs</div>
-              <div className="text-[#CFEAE0]/75 mt-1">Production engineering</div>
+              <div className="font-heading text-xl sm:text-2xl font-semibold text-[#F2EEDB]">3+ yrs</div>
+              <div className="text-[#CFEAE0]/80 text-xs mt-0.5">Experience</div>
             </div>
             <div>
-              <div className="font-heading text-2xl sm:text-3xl font-semibold text-[#F0EFE0]">8.01</div>
-              <div className="text-[#CFEAE0]/75 mt-1">B.Tech CSE, NIST</div>
+              <div className="font-heading text-xl sm:text-2xl font-semibold text-[#F2EEDB]">8.01</div>
+              <div className="text-[#CFEAE0]/80 text-xs mt-0.5">B.Tech CSE</div>
             </div>
           </div>
         </section>
 
-        {/* ================= EXPERIENCE (Shallow Coral Reef) ================= */}
-        <section id="experience" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight sticky top-24">
+        {/* ================= SURFACE-TO-OCEAN DIVE TRANSITION RUNWAY (Experience enters cleanly AFTER surface plunge!) ================= */}
+        <div aria-hidden="true" className="min-h-[125vh] pointer-events-none" />
+
+        {/* ================= EXPERIENCE (Clean Left-Aligned Editorial Timeline — Zero Cards, High Readability) ================= */}
+        <section id="experience" className="relative py-24 sm:py-32 scroll-mt-24">
+          {/* Completely edge-free soft dark-ocean shadow behind text (zero card corners or borders) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-24 -inset-y-12 -z-10 blur-3xl bg-[radial-gradient(ellipse_58%_58%_at_36%_50%,rgba(4,12,24,0.82)_0%,rgba(4,12,24,0.45)_55%,rgba(4,12,24,0)_100%)]"
+          />
+
+          <div className="max-w-3xl">
+            <div className="mb-12">
+              <div className="font-mono-code text-xs uppercase tracking-[0.22em] text-[#83D7EA] mb-2">
+                Career Log
+              </div>
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F7F5EA] tracking-tight drop-shadow-[0_2px_12px_rgba(3,9,18,0.85)]">
                 Experience
               </h2>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-[#CFEAE0]/15">
-              {portfolioConfig.experience.map((exp) => (
-                <div key={exp.company} className="py-8 first:pt-0 last:pb-0 space-y-4">
+            <div className="relative pl-7 sm:pl-9 border-l border-[#83D7EA]/35 space-y-14">
+              {portfolioConfig.experience.map((exp, idx) => (
+                <article key={exp.company} className="relative space-y-3.5">
+                  {/* Minimal timeline node marker */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[33px] sm:-left-[41px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#081C2E] ${
+                      idx === 0 ? "bg-[#F5C97A]" : "bg-[#83D7EA]"
+                    }`}
+                  />
+
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#F0EFE0]">
+                    <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#F7F5EA] drop-shadow-[0_1px_10px_rgba(3,9,18,0.85)]">
                       {exp.company}
                     </h3>
-                    <span className="font-mono-code text-xs text-[#83D7EA]">{exp.period}</span>
+                    <span className="font-mono-code text-xs font-medium tracking-wide text-[#9AE4F5] drop-shadow-[0_1px_8px_rgba(3,9,18,0.9)]">
+                      {exp.period}
+                    </span>
                   </div>
-                  <div className="text-sm text-[#CFEAE0]/80">
+
+                  <div className="text-sm font-medium text-[#D8EFE8] drop-shadow-[0_1px_8px_rgba(3,9,18,0.85)]">
                     {exp.role} · {exp.location}
                   </div>
-                  <ul className="space-y-2.5 text-sm sm:text-base text-[#F0EFE0]/85 leading-relaxed pt-1">
+
+                  <ul className="space-y-3 pt-1 text-sm sm:text-[15px] text-[#F4F2E8]/95 leading-relaxed drop-shadow-[0_1px_8px_rgba(3,9,18,0.9)]">
                     {exp.highlights.map((h, i) => (
-                      <li key={i} className="pl-4 border-l border-[#83D7EA]/40">
-                        {h}
+                      <li key={i} className="flex gap-3">
+                        <span aria-hidden="true" className="text-[#83D7EA] mt-1.5 text-[10px] shrink-0">
+                          —
+                        </span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SKILLS (Clean Left-Aligned Editorial Directory — Zero Percentages, Zero Progress Bars) ================= */}
+        <section id="skills" className="relative py-24 sm:py-32 scroll-mt-24">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-24 -inset-y-12 -z-10 blur-3xl bg-[radial-gradient(ellipse_58%_58%_at_36%_50%,rgba(4,12,24,0.82)_0%,rgba(4,12,24,0.45)_55%,rgba(4,12,24,0)_100%)]"
+          />
+
+          <div className="max-w-3xl">
+            <div className="mb-12">
+              <div className="font-mono-code text-xs uppercase tracking-[0.22em] text-[#83D7EA] mb-2">
+                Core Stack
+              </div>
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F7F5EA] tracking-tight drop-shadow-[0_2px_12px_rgba(3,9,18,0.85)]">
+                Skills
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-12">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.title} className="space-y-4">
+                  <h3 className="font-heading font-semibold text-base uppercase tracking-wider text-[#9AE4F5] pb-2.5 border-b border-[#83D7EA]/30 drop-shadow-[0_1px_8px_rgba(3,9,18,0.85)]">
+                    {group.title}
+                  </h3>
+                  <ul className="space-y-2.5 text-sm sm:text-[15px] text-[#F4F2E8]/95 drop-shadow-[0_1px_8px_rgba(3,9,18,0.9)]">
+                    {group.items.map((skill) => (
+                      <li key={skill.name} className="flex items-center gap-3">
+                        <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#83D7EA]/80 shrink-0" />
+                        <span>{skill.name}</span>
                       </li>
                     ))}
                   </ul>
@@ -417,58 +449,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ================= SKILLS (Coral Reef / Open Sea — Clean Typographic Matrix, Zero Pill Spam) ================= */}
-        <section id="skills" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4 space-y-3">
-              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight lg:sticky lg:top-24">
-                Skills
-              </h2>
-            </div>
-
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-12">
-              {SKILL_GROUPS.map((group) => (
-                <div key={group.title} className="space-y-4">
-                  <h3 className="font-heading font-semibold text-lg text-[#F0EFE0] pb-2 border-b border-[#F0EFE0]/25">
-                    {group.title}
-                  </h3>
-                  <div className="space-y-3.5">
-                    {group.items.map((skill) => (
-                      <div key={skill.name} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="text-[#F0EFE0]">{skill.name}</span>
-                          <span className="font-mono-code text-xs text-[#F0EFE0]/85 tabular-nums">
-                            {skill.level}%
-                          </span>
-                        </div>
-                        <div className="h-[2px] w-full bg-[#F0EFE0]/20 overflow-hidden">
-                          <div
-                            className="h-full bg-gradient-to-r from-[#83D7EA] to-[#F0EFE0]"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SELECTED WORK (Twilight Shelf — Open Editorial List, Zero Card Soup) ================= */}
+        {/* ================= PROJECTS (Twilight Shelf — Open Editorial List, Zero Card Soup) ================= */}
         <section id="work" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/15 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F0EFE0] tracking-tight">
-              Selected Work
+              Projects
             </h2>
 
             {/* Clean Underline Filter Bar — Zero Pills */}
             <div className="flex items-center gap-6 text-sm border-b border-[#CFEAE0]/15">
               {[
                 { id: "all", label: `All (${portfolioConfig.projects.length})` },
-                { id: "company", label: `Company (${portfolioConfig.projects.filter((p) => !p.isPersonal).length})` },
-                { id: "personal", label: `Personal & AI (${portfolioConfig.projects.filter((p) => p.isPersonal).length})` },
+                { id: "company", label: `Company Projects (${portfolioConfig.projects.filter((p) => !p.isPersonal).length})` },
+                { id: "personal", label: `Personal Projects (${portfolioConfig.projects.filter((p) => p.isPersonal).length})` },
               ].map((tab) => {
                 const active = filter === tab.id;
                 return (
@@ -499,10 +492,10 @@ export default function Home() {
                 {/* Left Meta Column */}
                 <div className="lg:col-span-3 space-y-1.5 font-mono-code text-xs">
                   <div className="text-[#83D7EA]">
-                    {String(idx + 1).padStart(2, "0")} · {proj.year || "2026"}
+                    {String(idx + 1).padStart(2, "0")}
                   </div>
                   <div className="text-[#CFEAE0]/80">
-                    {proj.clientOrOrg || (proj.isPersonal ? "Personal Lab" : "Enterprise")}
+                    {proj.clientOrOrg || (proj.isPersonal ? "Personal Project" : "Company Project")}
                   </div>
                   {proj.isFeaturedPersonal && (
                     <div className="text-[#F0EFE0] font-semibold pt-1">Flagship Project</div>
@@ -630,20 +623,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ================= SUNKEN SHIPWRECK TERMINAL (Aligned Left Inside Wreckage, Explorers on Right) ================= */}
-        <section id="terminal" className="py-24 sm:py-32 scroll-mt-20 border-t border-[#CFEAE0]/12">
-          <div className="space-y-6 max-w-2xl">
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#F2EEDB] tracking-tight">
-                Sunken Wreck Console
-              </h2>
-              <span className="font-mono-code text-xs text-[#83D7EA]/80">
-                2,400M · SEABED SALVAGE
-              </span>
-            </div>
-            <SunkenSubTerminal />
-          </div>
-        </section>
+        {/* ================= SUNKEN SHIPWRECK SEABED VIEWPORT (155vh scroll runway for pod landing -> door knob -> explorers + bot -> field research setup!) ================= */}
+        <section
+          id="terminal"
+          aria-label="Abyssal shipwreck floor"
+          className="min-h-[155vh] scroll-mt-20 border-t border-[#CFEAE0]/12 pointer-events-none"
+        />
 
         {/* Minimal Footer */}
         <footer className="py-10 border-t border-[#CFEAE0]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CFEAE0]/60">
@@ -653,6 +638,39 @@ export default function Home() {
           </a>
         </footer>
       </main>
+
+      {/* Centered Sunken Wreck Terminal Modal (Opens only when Wreck Computer is clicked!) */}
+      <AnimatePresence>
+        {terminalOpen && (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#050B14]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setTerminalOpen(false)}
+          >
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl relative"
+            >
+              <button
+                type="button"
+                onClick={() => setTerminalOpen(false)}
+                aria-label="Close sunken ship terminal"
+                className="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-[#0D1520]/90 border border-[#F2EEDB]/20 text-xs font-mono-code text-[#F2EEDB] hover:text-[#FFE082] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Close (Esc)</span>
+              </button>
+              <SunkenSubTerminal />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Clean Search Overlay (⌘K) */}
       <AnimatePresence>
