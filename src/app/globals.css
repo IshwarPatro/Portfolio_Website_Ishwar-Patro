@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -55,8 +55,37 @@
   }
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
     overflow-x: clip;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  :root {
+    --desk-bg: #ffffff;
+    --desk-surface: #fbfbf9;
+    --desk-subtle: #f4f5f7;
+    --desk-ink: #151922;
+    --desk-body: #3a404c;
+    --desk-muted: #6f7688;
+    --desk-accent: #0e7490;
+    --desk-accent-soft: rgba(14, 116, 144, 0.11);
+    --desk-border: #d8dee6;
+    --desk-bracket: #151922;
+    --desk-dot: rgba(21, 25, 34, 0.16);
+  }
+  html[data-theme="dark"] {
+    --desk-bg: #0b0f17;
+    --desk-surface: #121824;
+    --desk-subtle: #172030;
+    --desk-ink: #f1f5f9;
+    --desk-body: #cbd5e1;
+    --desk-muted: #8b98ad;
+    --desk-accent: #38bdf8;
+    --desk-accent-soft: rgba(56, 189, 248, 0.14);
+    --desk-border: rgba(203, 213, 225, 0.22);
+    --desk-bracket: #e2e8f0;
+    --desk-dot: rgba(226, 232, 240, 0.16);
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -424,5 +453,183 @@
   .cyber-badge:hover,
   .retro-card:hover {
     transform: none !important;
+  }
+}
+
+/* ================= CRAFT-PAPER & BLUEPRINT DESK PORTFOLIO ================= */
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+}
+.font-hand {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+}
+.font-caveat {
+  font-family: 'Caveat', cursive, sans-serif;
+}
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.desk-dot-corner {
+  background-image: radial-gradient(var(--desk-dot) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(circle at 100% 0%, black 0%, rgba(0, 0, 0, 0.55) 40%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, black 0%, rgba(0, 0, 0, 0.55) 40%, transparent 74%);
+}
+
+.desk-dot-corner-bl {
+  background-image: radial-gradient(var(--desk-dot) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(circle at 0% 100%, black 0%, rgba(0, 0, 0, 0.55) 40%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at 0% 100%, black 0%, rgba(0, 0, 0, 0.55) 40%, transparent 74%);
+}
+
+/* Blueprint Wireframe Mode (toggled from MacBook Top Notch!) */
+html[data-blueprint="true"] body {
+  background-image:
+    linear-gradient(to right, rgba(14, 116, 144, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+html[data-blueprint="true"] section,
+html[data-blueprint="true"] article {
+  outline: 1px dashed rgba(14, 116, 144, 0.42);
+  outline-offset: 6px;
+}
+
+/* View Transition Circle Pop for Dark/Light Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ================= ANIMATED CRAFT-PAPER OCEAN ELEMENTS ================= */
+@keyframes oceanWaveFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -40; }
+}
+@keyframes shipBob {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+@keyframes dolphinLeap {
+  0%, 100% { transform: translate(0px, 6px) rotate(-14deg); opacity: 0.35; }
+  35% { transform: translate(6px, -10px) rotate(0deg); opacity: 1; }
+  70% { transform: translate(12px, 4px) rotate(18deg); opacity: 0.75; }
+}
+@keyframes lighthousePulse {
+  0%, 100% { opacity: 0.25; transform: scaleX(0.85); }
+  50% { opacity: 0.95; transform: scaleX(1.15); }
+}
+@keyframes octopusFloat {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+@keyframes whaleGlide {
+  0%, 100% { transform: translate(0px, 0px) rotate(-1deg); }
+  50% { transform: translate(14px, -6px) rotate(2deg); }
+}
+@keyframes crabScuttle {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  25% { transform: translateX(8px) translateY(-2px); }
+  50% { transform: translateX(14px) translateY(0px); }
+  75% { transform: translateX(6px) translateY(-2px); }
+}
+@keyframes bubbleRise {
+  0% { transform: translateY(0px) scale(0.7); opacity: 0.85; }
+  100% { transform: translateY(-18px) scale(1.15); opacity: 0; }
+}
+@keyframes smokePuff {
+  0% { transform: translate(0px, 0px) scale(0.6); opacity: 0.75; }
+  100% { transform: translate(10px, -14px) scale(1.4); opacity: 0; }
+}
+
+@keyframes pixelWaveSlide {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(-64px); }
+}
+@keyframes pixelWaveSlideSlow {
+  0% { transform: translateX(-64px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes shipCruise {
+  0%, 100% { transform: translate(0px, 0px) rotate(-1.5deg); }
+  25% { transform: translate(-18px, -3px) rotate(1.5deg); }
+  50% { transform: translate(-34px, 0px) rotate(-1deg); }
+  75% { transform: translate(-16px, -3px) rotate(2deg); }
+}
+@keyframes gullFly {
+  0%, 100% { transform: translate(0px, 0px); }
+  25% { transform: translate(28px, -6px); }
+  50% { transform: translate(56px, -2px); }
+  75% { transform: translate(28px, 4px); }
+}
+@keyframes fishSwim {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(26px, -5px); }
+}
+@keyframes jellyPulse {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  40% { transform: translateY(-10px) scaleY(0.92); }
+  70% { transform: translateY(-4px) scaleY(1.06); }
+}
+@keyframes turtleGlide {
+  0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+  50% { transform: translate(-22px, -6px) rotate(2deg); }
+}
+@keyframes anglerGlow {
+  0%, 100% { opacity: 0.35; filter: drop-shadow(0 0 0px #FDE047); }
+  50% { opacity: 1; filter: drop-shadow(0 0 6px #FDE047); }
+}
+
+.anim-wave-flow { animation: oceanWaveFlow 1.8s linear infinite; }
+.anim-pixel-wave { animation: pixelWaveSlide 2.6s linear infinite; }
+.anim-pixel-wave-slow { animation: pixelWaveSlideSlow 4.2s linear infinite; }
+.anim-ship-bob { animation: shipBob 3.2s ease-in-out infinite; transform-origin: center bottom; }
+.anim-ship-cruise { animation: shipCruise 8.5s ease-in-out infinite; transform-origin: center bottom; }
+.anim-gull-fly { animation: gullFly 7.5s ease-in-out infinite; }
+.anim-gull-fly-2 { animation: gullFly 9.2s ease-in-out 1.8s infinite; }
+.anim-dolphin-leap { animation: dolphinLeap 3.4s ease-in-out infinite; }
+.anim-lighthouse-beam { animation: lighthousePulse 2.6s ease-in-out infinite; transform-origin: left center; }
+.anim-octopus-float { animation: octopusFloat 3.4s ease-in-out infinite; }
+.anim-whale-glide { animation: whaleGlide 5.2s ease-in-out infinite; }
+.anim-fish-swim { animation: fishSwim 4.6s ease-in-out infinite; }
+.anim-jelly-pulse { animation: jellyPulse 3.8s ease-in-out infinite; }
+.anim-turtle-glide { animation: turtleGlide 6.2s ease-in-out infinite; }
+.anim-angler-glow { animation: anglerGlow 2.2s ease-in-out infinite; }
+.anim-crab-scuttle { animation: crabScuttle 2.8s steps(6, end) infinite; }
+.anim-bubble-1 { animation: bubbleRise 1.6s ease-out infinite; }
+.anim-bubble-2 { animation: bubbleRise 1.6s ease-out 0.55s infinite; }
+.anim-smoke-1 { animation: smokePuff 2.4s ease-out infinite; }
+.anim-smoke-2 { animation: smokePuff 2.4s ease-out 1.2s infinite; }
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wave-flow,
+  .anim-pixel-wave,
+  .anim-pixel-wave-slow,
+  .anim-ship-bob,
+  .anim-ship-cruise,
+  .anim-gull-fly,
+  .anim-gull-fly-2,
+  .anim-dolphin-leap,
+  .anim-lighthouse-beam,
+  .anim-octopus-float,
+  .anim-whale-glide,
+  .anim-fish-swim,
+  .anim-jelly-pulse,
+  .anim-turtle-glide,
+  .anim-angler-glow,
+  .anim-crab-scuttle,
+  .anim-bubble-1,
+  .anim-bubble-2,
+  .anim-smoke-1,
+  .anim-smoke-2 {
+    animation: none !important;
   }
 }

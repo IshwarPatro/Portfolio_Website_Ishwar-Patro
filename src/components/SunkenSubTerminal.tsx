@@ -13,7 +13,7 @@ export default function SunkenSubTerminal() {
   const [lines, setLines] = useState<LogLine[]>([
     {
       type: "warn",
-      text: "PATRO-DOS v4.2 (C) 1986 · DEEP SALVAGE CRT TERMINAL · 640K RAM OK",
+      text: "SYSTEM-DOS v4.2 (C) 1986 · CRT TERMINAL · 640K RAM OK",
     },
     {
       type: "out",
@@ -76,7 +76,7 @@ export default function SunkenSubTerminal() {
     } else if (cmd === "whoami") {
       next.push({
         type: "out",
-        text: "Ishwar Patro · Software Engineer (3+ yrs) · Bangalore, India\nExperience: Hash Connect Integrated Services & SMBXL Pvt Ltd\nEducation: B.Tech CSE, NIST Berhampur (8.01 CGPA)",
+        text: "Ishwar Patro · Software Engineer (3+ yrs)\nExperience: Hash Connect Integrated Services & SMBXL Pvt Ltd\nEducation: B.Tech CSE, NIST Berhampur (8.01 CGPA)",
       });
     } else if (cmd === "contact") {
       next.push({
@@ -98,7 +98,7 @@ export default function SunkenSubTerminal() {
             type: "out",
             text:
               `Recovered ${matches.length} record(s) for '${q}':\n` +
-              matches.map((m) => `  ▸ ${m.title}${m.link ? ` -> ${m.link}` : ""}`).join("\n"),
+              matches.map((m) => `  > ${m.title}${m.link ? ` -> ${m.link}` : ""}`).join("\n"),
           });
         }
       }
@@ -109,65 +109,88 @@ export default function SunkenSubTerminal() {
   };
 
   return (
-    <div className="relative max-w-2xl mx-auto">
-      {/* Authentic 1980s Chunky Beige/Putty CRT Computer Monitor Casing (Hand-Inked Comic Style) */}
+    <div className="relative max-w-2xl mx-auto pixel-art">
+      {/* Authentic 16-Bit Pixel-Art Beige CRT Computer Monitor Chassis (0px corners, stepped bevels, hard pixel shadow) */}
       <div
-        className="relative rounded-2xl overflow-hidden border-[3.5px] border-[#0D1520] shadow-[10px_12px_0_rgba(5,11,20,0.9),0_28px_70px_rgba(0,0,0,0.85)]"
+        className="relative bg-[#C4B89E] border-4 border-[#151922] shadow-[8px_8px_0_#151922]"
         style={{
-          background: "linear-gradient(175deg, #C7BCA4 0%, #B2A68E 55%, #998E78 100%)",
+          boxShadow:
+            "inset 4px 4px 0 #DDD3BE, inset -4px -4px 0 #8E836D, 8px 8px 0 #151922",
         }}
       >
-        {/* 1980s Monitor Top Bezel & Model Badge */}
-        <div className="px-5 py-2.5 border-b-[2.5px] border-[#0D1520] flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px] bg-[#B8AD96]">
-          <div className="flex items-center gap-2.5">
-            <span className="px-2 py-0.5 rounded bg-[#0D1520] text-[#39FF88] font-bold tracking-widest text-[10px]">
-              PATRO-86
+        {/* 16-Bit Pixel Top Bezel & Model Plate */}
+        <div className="px-4 sm:px-5 py-3 border-b-4 border-[#151922] flex flex-wrap items-center justify-between gap-2 bg-[#B7AA8F]">
+          <div className="flex items-center gap-3">
+            <span className="px-2 py-1 bg-[#151922] text-[#39FF88] font-pixel text-[9px] tracking-wider border-2 border-[#151922]">
+              SYSTEM-86
             </span>
-            <span className="text-[#1A2026] font-bold tracking-wide">
-              PHOSPHOR CRT TERMINAL
+            <span className="font-pixel text-[9px] sm:text-[10px] text-[#151922] tracking-wide">
+              CRT TERMINAL
             </span>
           </div>
-          <div className="flex items-center gap-3 text-[#2A3036] font-semibold">
-            <span>2,400M</span>
+          <div className="flex items-center gap-3 font-pixel text-[9px] text-[#151922]">
+            {/* Pixel speaker vent slits */}
+            <span aria-hidden="true" className="hidden sm:inline-flex gap-1 mr-1">
+              <span className="w-1 h-3 bg-[#6F6654]" />
+              <span className="w-1 h-3 bg-[#6F6654]" />
+              <span className="w-1 h-3 bg-[#6F6654]" />
+            </span>
+            <span>2400M</span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF4D42] border border-[#0D1520] shadow-[0_0_8px_#FF4D42]" />
+              {/* Crisp square pixel PWR LED */}
+              <span className="relative w-3 h-3 bg-[#FF4D42] border-2 border-[#151922] inline-block">
+                <span className="absolute top-0 left-0 w-1 h-1 bg-[#FFB4AE]" />
+              </span>
               PWR
             </span>
           </div>
         </div>
 
-        {/* Recessed Curved Dark-Green 80s CRT Screen + Scanlines */}
-        <div className="p-4 sm:p-5 bg-[#8F8570]">
-          <div className="relative rounded-xl overflow-hidden border-[3px] border-[#0D1520] bg-[#04180D] shadow-[inset_0_0_38px_rgba(0,0,0,0.95),0_0_24px_rgba(57,255,136,0.16)]">
-            {/* Subtle 80s CRT Horizontal Scanlines Overlay */}
+        {/* Stepped Pixel Recessed CRT Bezel Frame */}
+        <div className="p-3.5 sm:p-5 bg-[#8E836D]">
+          <div
+            className="relative border-4 border-[#151922] bg-[#04180D] overflow-hidden"
+            style={{
+              boxShadow: "inset 4px 4px 0 #020C06, inset -3px -3px 0 #0B2E1A",
+            }}
+          >
+            {/* Crisp 2px Pixel Scanlines Overlay */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 opacity-25"
+              className="pointer-events-none absolute inset-0 z-10 opacity-30"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(0deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 1px, transparent 1px, transparent 3px)",
+                  "repeating-linear-gradient(0deg, rgba(0,0,0,0.65) 0px, rgba(0,0,0,0.65) 2px, transparent 2px, transparent 4px)",
               }}
             />
 
-            {/* Subtle Cracked Corner Glass */}
+            {/* Stepped 16-Bit Pixel-Art Corner Glass Crack */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 220 140"
-              className="pointer-events-none absolute top-0 right-0 w-36 h-20 opacity-35 z-20"
-              fill="none"
+              viewBox="0 0 24 16"
+              shapeRendering="crispEdges"
+              className="pointer-events-none absolute top-0 right-0 w-24 h-16 opacity-30 z-20"
             >
-              <path
-                d="M220 0 L175 34 L192 58 L148 82 M175 34 L132 22 L106 42"
-                stroke="#8BFFB8"
-                strokeWidth="1.4"
-              />
+              <rect x="23" y="0" width="1" height="1" fill="#8BFFB8" />
+              <rect x="22" y="1" width="1" height="1" fill="#8BFFB8" />
+              <rect x="21" y="2" width="1" height="1" fill="#8BFFB8" />
+              <rect x="19" y="3" width="2" height="1" fill="#8BFFB8" />
+              <rect x="18" y="4" width="1" height="2" fill="#8BFFB8" />
+              <rect x="19" y="6" width="1" height="2" fill="#8BFFB8" />
+              <rect x="18" y="8" width="1" height="1" fill="#8BFFB8" />
+              <rect x="16" y="9" width="2" height="1" fill="#8BFFB8" />
+              <rect x="14" y="10" width="2" height="1" fill="#8BFFB8" />
+              {/* Upper branch */}
+              <rect x="16" y="4" width="2" height="1" fill="#8BFFB8" />
+              <rect x="14" y="3" width="2" height="1" fill="#8BFFB8" />
+              <rect x="12" y="4" width="2" height="1" fill="#8BFFB8" />
+              <rect x="10" y="5" width="2" height="1" fill="#8BFFB8" />
             </svg>
 
             {/* Phosphor-Green Output Buffer */}
             <div
               ref={outRef}
-              className="relative z-0 p-4 sm:p-5 h-64 overflow-y-auto terminal-scroll font-mono-code text-xs sm:text-[13px] leading-relaxed space-y-2 whitespace-pre-wrap break-words"
-              style={{ textShadow: "0 0 8px rgba(57, 255, 136, 0.45)" }}
+              className="relative z-0 p-4 sm:p-5 h-64 overflow-y-auto terminal-scroll font-mono-code text-xs sm:text-[13px] leading-relaxed space-y-2.5 whitespace-pre-wrap break-words"
             >
               {lines.map((line, i) => (
                 <div
@@ -176,7 +199,7 @@ export default function SunkenSubTerminal() {
                     line.type === "cmd"
                       ? "text-[#9EFFC4] font-bold"
                       : line.type === "warn"
-                      ? "text-[#FFE47A]"
+                      ? "text-[#FFE47A] font-pixel text-[9px] sm:text-[10px] leading-5"
                       : "text-[#39FF88]"
                   }
                 >
@@ -185,15 +208,15 @@ export default function SunkenSubTerminal() {
               ))}
             </div>
 
-            {/* 80s DOS Command Prompt Input */}
+            {/* 16-Bit DOS Prompt Input Bar */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 runCmd(input);
               }}
-              className="relative z-20 px-4 py-3 bg-[#03120A] border-t border-[#39FF88]/25 flex items-center gap-2.5 font-mono-code text-xs"
+              className="relative z-20 px-4 py-3 bg-[#021008] border-t-4 border-[#0E3620] flex items-center gap-2.5 font-mono-code text-xs"
             >
-              <span className="text-[#39FF88] font-bold shrink-0">C:\&gt;</span>
+              <span className="font-pixel text-[9px] text-[#39FF88] shrink-0">C:\&gt;</span>
               <input
                 autoFocus
                 type="text"
@@ -204,7 +227,7 @@ export default function SunkenSubTerminal() {
               />
               <button
                 type="submit"
-                className="px-3 py-1 rounded border-2 border-[#0D1520] bg-[#39FF88] hover:bg-[#7BFFB0] text-[#04180D] text-[11px] font-bold cursor-pointer shrink-0 transition-colors"
+                className="px-3 py-1.5 border-2 border-[#151922] bg-[#39FF88] hover:bg-[#7BFFB0] text-[#04180D] font-pixel text-[9px] shadow-[3px_3px_0_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer shrink-0 transition-none"
               >
                 EXEC
               </button>
@@ -212,24 +235,28 @@ export default function SunkenSubTerminal() {
           </div>
         </div>
 
-        {/* 80s Lower Monitor Chin: Floppy Drive Slot + Quick Command Keys */}
-        <div className="px-5 py-3 bg-[#ADA18A] border-t-[2.5px] border-[#0D1520] flex flex-wrap items-center justify-between gap-3 font-mono-code text-[11px]">
+        {/* 16-Bit Lower Monitor Chin: Pixel Mechanical Keycaps + Pixel Floppy Drive */}
+        <div className="px-4 sm:px-5 py-3.5 bg-[#B2A58B] border-t-4 border-[#151922] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {["help", "skills", "projects", "search ai", "whoami", "clear"].map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => runCmd(cmd)}
-                className="px-2 py-0.5 rounded bg-[#D6CCB6] hover:bg-[#EDE4CF] border-[1.5px] border-[#0D1520] text-[#141A20] font-semibold shadow-[0_2px_0_#0D1520] active:translate-y-0.5 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-[#E2D8C3] hover:bg-[#F3ECE0] border-2 border-[#151922] text-[#151922] font-pixel text-[8px] shadow-[3px_3px_0_#151922] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
               >
                 {cmd}
               </button>
             ))}
           </div>
-          {/* Tiny 5.25" Floppy Disk Slot Detail */}
+
+          {/* 16-Bit Pixel 5.25" Floppy Disk Drive Slot */}
           <div className="hidden sm:flex items-center gap-2">
-            <span className="w-16 h-2 rounded-sm bg-[#161C22] border border-[#0D1520]" />
-            <span className="text-[10px] text-[#2A3036] font-bold">FLOPPY A:</span>
+            <div className="relative w-16 h-3 bg-[#151922] border-2 border-[#151922] flex items-center justify-center">
+              <span className="w-5 h-1.5 bg-[#6F6654] block" />
+            </div>
+            <span className="w-2 h-2 bg-[#39FF88] border border-[#151922]" />
+            <span className="font-pixel text-[8px] text-[#151922]">A:</span>
           </div>
         </div>
       </div>

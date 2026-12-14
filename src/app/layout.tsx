@@ -3,7 +3,7 @@ import "./globals.css";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 export const viewport: Viewport = {
-  themeColor: "#131B2B",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -59,8 +59,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className="bg-[#131B2B] text-[#F0EFE0] font-ui min-h-screen relative selection:bg-[#83D7EA] selection:text-[#131B2B] overflow-x-clip">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <body className="bg-[var(--desk-bg)] text-[var(--desk-ink)] font-mono-code min-h-screen relative selection:bg-[#0E7490] selection:text-white overflow-x-clip transition-colors duration-300">
         {children}
       </body>
     </html>

@@ -26,7 +26,7 @@ export const portfolioConfig = {
   subheadline: "Building scalable applications, enterprise backend integrations, and autonomous AI-powered systems.",
   description:
     "Software Engineer with 3+ years of experience engineering production-ready applications, cross-platform enterprise systems, high-scale Shopify backend integrations, and autonomous AI developer tooling.",
-  location: "Bangalore, India · Open to SDE & Backend Opportunities",
+  location: "India · Open to SDE & Backend Opportunities",
 
   // Contact Information
   email: "ishwarpatro000@gmail.com",
@@ -64,7 +64,7 @@ export const portfolioConfig = {
       "Retail Media Network",
       "Shopify Integration",
       "Distributed Systems",
-      "Bangalore Software Engineer",
+      "Software Engineer India",
       "NIST Berhampur",
     ],
     authors: [
@@ -91,7 +91,7 @@ export const portfolioConfig = {
       language: "English, Hindi, Odia",
       nationality: "India",
       gender: "Male",
-      currentLocation: "Bangalore, India",
+      currentLocation: "India",
       currentFocus: "Backend Engineering, Distributed Systems, AI Agents",
     },
   },
