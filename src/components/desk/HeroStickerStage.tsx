@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Download, Github, Linkedin, RotateCcw } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio.config";
+import { PirateScrollMap } from "./PirateScrollMap";
 
 interface HeroStickerStageProps {
   onResumeDownload: () => void;
@@ -262,118 +263,8 @@ export default function HeroStickerStage({
       <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-4 min-h-[520px]">
         {/* Left Column: Taped Polaroid directly above 3-Line Monospace Bio & CTAs */}
         <div className="lg:col-span-5 flex flex-col items-start gap-8">
-          {/* 16-Bit Pixel-Art Comic Book Panel */}
-          <button
-            type="button"
-            onMouseEnter={() => setAvatarWaving(true)}
-            onMouseLeave={() => setAvatarWaving(false)}
-            onClick={() => setAvatarWaving((w) => !w)}
-            aria-label="Interact with Ishwar's comic panel"
-            title="Hover or click!"
-            className="relative -rotate-2 hover:rotate-0 transition-transform duration-300 ml-1 cursor-pointer text-left focus:outline-none group"
-          >
-            {/* Outer Heavy Ink Comic Panel Frame (0px corners, hard 6px pixel shadow) */}
-            <div className="relative w-52 sm:w-56 bg-[#E6F4FA] border-[3px] border-[#151922] shadow-[6px_6px_0_#151922] overflow-hidden">
-              {/* Classic Comic Narrative Caption Box (Top-Left) */}
-              <div className="absolute top-0 left-0 z-20 px-2 py-1 bg-[#FDE68A] border-r-2 border-b-2 border-[#151922] font-pixel text-[7.5px] text-[#151922] tracking-wider">
-                ISHWAR.DEV
-              </div>
-
-              {/* Issue Badge (Top-Right) */}
-              <div className="absolute top-1.5 right-2 z-20 font-pixel text-[7px] text-[#0E7490] opacity-85">
-                #01
-              </div>
-
-              {/* Pixel Comic Speech Bubble on Hover / Click */}
-              {avatarWaving && (
-                <div className="absolute top-8 right-2.5 z-20">
-                  <div className="relative px-2 py-1 bg-white border-2 border-[#151922] shadow-[2px_2px_0_#151922] font-pixel text-[7.5px] text-[#151922] whitespace-nowrap">
-                    HEY!
-                    {/* Pixel speech tail */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-1.5 left-2 w-2 h-2 bg-white border-r-2 border-b-2 border-[#151922] rotate-45"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Comic Panel Artwork Stage */}
-              <div className="relative h-52 sm:h-56 w-full flex items-end justify-center overflow-hidden">
-                {/* Comic Halftone Dot Sky Background */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 opacity-35"
-                  style={{
-                    backgroundImage: "radial-gradient(#0E7490 1px, transparent 1px)",
-                    backgroundSize: "6px 6px",
-                    maskImage: "linear-gradient(to bottom, black 0%, transparent 72%)",
-                    WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 72%)",
-                  }}
-                />
-
-                {/* Drifting 16-Bit Pixel Clouds */}
-                <svg
-                  aria-hidden="true"
-                  width="36"
-                  height="16"
-                  viewBox="0 0 12 5"
-                  shapeRendering="crispEdges"
-                  className="anim-gull-fly absolute top-8 left-4 opacity-90 pointer-events-none"
-                >
-                  <rect x="3" y="1" width="5" height="1" fill="#FFFFFF" />
-                  <rect x="2" y="2" width="8" height="2" fill="#FFFFFF" />
-                  <rect x="1" y="3" width="10" height="1" fill="#E0F2FE" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  width="28"
-                  height="12"
-                  viewBox="0 0 10 4"
-                  shapeRendering="crispEdges"
-                  className="anim-gull-fly-2 absolute top-11 right-5 opacity-80 pointer-events-none"
-                >
-                  <rect x="2" y="1" width="5" height="1" fill="#FFFFFF" />
-                  <rect x="1" y="2" width="8" height="2" fill="#FFFFFF" />
-                </svg>
-
-                {/* Distant Pixel Ocean Horizon & Deck Floor Inside Comic Panel */}
-                <div
-                  aria-hidden="true"
-                  className="absolute bottom-0 inset-x-0 h-11 bg-[#7DD3FC]/55 border-t-2 border-[#151922]"
-                >
-                  {/* Pixel wave highlights */}
-                  <div className="mt-1.5 flex justify-around opacity-70">
-                    <span className="w-5 h-0.5 bg-white block" />
-                    <span className="w-4 h-0.5 bg-white block" />
-                    <span className="w-6 h-0.5 bg-white block" />
-                  </div>
-                  {/* Wooden pier / deck foreground strip */}
-                  <div className="absolute bottom-0 inset-x-0 h-5 bg-[#E6D7B8] border-t-2 border-[#151922]" />
-                </div>
-
-                {/* Unified 16-Bit Pixel Avatar Sprite */}
-                <img
-                  src="/pixel-avatar.png"
-                  alt="Ishwar Patro 16-bit pixel avatar"
-                  draggable={false}
-                  className={`relative z-10 h-40 sm:h-44 w-auto mb-1.5 pixel-art select-none transition-transform duration-300 ${
-                    avatarWaving ? "-translate-y-1.5 scale-105" : "anim-ship-bob"
-                  }`}
-                />
-              </div>
-
-              {/* Bottom Comic Panel Caption Strip */}
-              <div className="px-3 py-1.5 bg-[#FFFDF7] border-t-[2.5px] border-[#151922] flex items-center justify-between">
-                <span className="font-pixel text-[7.5px] text-[#151922] tracking-wider">
-                  {avatarWaving ? "READY TO BUILD!" : "ISHWAR PATRO"}
-                </span>
-                <span className="font-mono-code text-[9px] text-[#0E7490] font-semibold">
-                  SDE
-                </span>
-              </div>
-            </div>
-          </button>
+          {/* Scroll-Open 16-Bit Pirate / Cartographer's Map describing Ishwar */}
+          <PirateScrollMap />
 
           {/* Crisp 3-Line Monospace Bio + Actions */}
           <div className="space-y-4">

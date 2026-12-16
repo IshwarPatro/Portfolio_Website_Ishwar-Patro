@@ -5,11 +5,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, FolderOpen, X } from "lucide-react";
 import { portfolioConfig, ProjectItem } from "@/config/portfolio.config";
 import {
-  PixelClownfish,
-  PixelCoral,
-  PixelOctopus,
-  PixelSeaTurtle,
-} from "./PixelOceanSprites";
+  PixelOrnithopter,
+  PixelSandworm,
+  PixelSpiceHarvester,
+} from "./PixelRealmSprites";
+import { SlideBoxHeading } from "./PirateScrollMap";
 
 interface FlagshipCardData {
   num: string;
@@ -226,6 +226,13 @@ export default function FlagshipProjectsGrid() {
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [archiveFilter, setArchiveFilter] = useState<"all" | "company" | "personal">("all");
   const [octoNote, setOctoNote] = useState(false);
+  const [quake, setQuake] = useState(false);
+
+  const handleSandwormClick = () => {
+    setOctoNote((v) => !v);
+    setQuake(true);
+    setTimeout(() => setQuake(false), 600);
+  };
 
   const filteredArchive = portfolioConfig.projects.filter((p) => {
     if (archiveFilter === "company") return !p.isPersonal;
@@ -234,48 +241,50 @@ export default function FlagshipProjectsGrid() {
   });
 
   return (
-    <section id="projects" className="relative max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 scroll-mt-20">
-      {/* Swimming 16-bit Pixel Clownfish School (Left Reef Accent) */}
+    <section
+      id="projects"
+      className={`relative max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 scroll-mt-20 ${
+        quake ? "anim-sandworm-quake" : ""
+      }`}
+    >
+      {/* Dune: Hovering & Patrolling 16-bit Dragonfly Ornithopter (Top-Left) */}
       <div
         aria-hidden="true"
-        className="hidden lg:flex items-center gap-2 absolute top-16 left-8 pointer-events-none select-none"
+        className="hidden lg:flex flex-col items-center absolute top-12 left-6 pointer-events-none select-none"
       >
-        <div className="anim-fish-swim relative">
-          <span className="anim-bubble-1 absolute -top-2 right-0 w-1.5 h-1.5 bg-sky-300/80" />
-          <PixelClownfish pixelSize={2.4} />
+        <div className="anim-thopter-flight">
+          <PixelOrnithopter pixelSize={2.8} />
         </div>
-        <div className="anim-fish-swim mt-4 opacity-85" style={{ animationDelay: "0.7s" }}>
-          <PixelClownfish pixelSize={2} />
-        </div>
+        <span className="font-caveat text-xs text-[#78350F] mt-1">ornithopter patrol</span>
       </div>
 
-      {/* Clickable 16-bit Pixel Octopus Prop (yl0.me .tapnote homage!) */}
+      {/* Clickable Full-Body Shai-Hulud Sandworm Slithering In & Out of the Arrakis Sand! */}
       <button
         type="button"
-        onClick={() => setOctoNote((v) => !v)}
-        aria-label="Octopus reef note"
-        className="hidden lg:flex flex-col items-center absolute top-14 right-6 cursor-pointer focus:outline-none group"
+        onClick={handleSandwormClick}
+        aria-label="Sandworm dune note"
+        className="hidden lg:flex flex-col items-center absolute top-2 right-2 cursor-pointer focus:outline-none group z-20"
       >
         {octoNote && (
-          <span className="absolute -top-11 right-0 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#09090B] text-white font-mono-code text-[10px] shadow-lg">
-            400m Reef · 5 flagship builds + 10 more in archive!
+          <span className="absolute -top-6 right-2 whitespace-nowrap px-2.5 py-1 bg-[#151922] text-[#FDE68A] font-pixel text-[8px] border-2 border-[#151922] shadow-[3px_3px_0_rgba(21,25,34,0.3)] z-30">
+            WALK WITHOUT RHYTHM · 15 BUILDS!
           </span>
         )}
-        <div className="relative anim-octopus-float group-hover:scale-110 transition-transform">
-          <span className="anim-bubble-1 absolute -top-2 right-1 w-1.5 h-1.5 bg-sky-300/80" />
-          <span className="anim-bubble-2 absolute -top-3 left-2 w-1.5 h-1.5 bg-sky-200/70" />
-          <PixelOctopus pixelSize={2.8} />
+        <div className="group-hover:scale-[1.03] transition-transform">
+          <PixelSandworm pixelSize={2.6} />
         </div>
-        <span className="font-caveat text-xs text-[var(--desk-muted)] mt-0.5">reef · 400m</span>
+        <span className="font-caveat text-xs text-[#78350F] mt-0.5">shai-hulud · arrakis</span>
       </button>
 
-      {/* Centered Handwritten Section Subtitle */}
-      <div className="text-center mb-14 space-y-2">
+      {/* Centered Handwritten Section Subtitle with ye-OLD-portfolio Slide-Box Reveal */}
+      <div className="text-center mt-8 sm:mt-4 mb-14 space-y-2">
         <p className="font-hand text-2xl sm:text-3xl text-[var(--desk-ink)]">
-          Apps, backend systems &amp; AI agents{" "}
-          <span className="underline decoration-[var(--desk-accent)] decoration-2 underline-offset-4">
-            I&apos;ve shipped.
-          </span>
+          <SlideBoxHeading barColor="#D97706">
+            Apps, backend systems &amp; AI agents{" "}
+            <span className="underline decoration-[#D97706] decoration-2 underline-offset-4">
+              I&apos;ve shipped.
+            </span>
+          </SlideBoxHeading>
         </p>
         <p className="font-mono-code text-xs text-[var(--desk-muted)]">
           5 flagship highlights · full archive below
@@ -335,26 +344,28 @@ export default function FlagshipProjectsGrid() {
         })}
       </div>
 
-      {/* Clean Expandable Archive Trigger + Pixel Coral & Sea Turtle */}
+      {/* Clean Expandable Archive Trigger + Crawling Spice Harvester & Returning Ornithopter */}
       <div className="mt-12 relative flex items-center justify-center">
-        <div aria-hidden="true" className="hidden md:flex items-end gap-1.5 absolute left-2 bottom-0 opacity-90">
-          <PixelCoral pixelSize={2.4} />
+        <div aria-hidden="true" className="hidden md:flex flex-col items-start absolute left-2 -bottom-1 opacity-95">
+          <div className="anim-harvester-crawl">
+            <PixelSpiceHarvester pixelSize={2.5} />
+          </div>
+          <span className="font-caveat text-[11px] text-[#78350F]">spice harvester</span>
         </div>
 
         <button
           type="button"
           onClick={() => setArchiveOpen(true)}
-          className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-dashed border-[var(--desk-border)] bg-[var(--desk-surface)] hover:border-[var(--desk-accent)] text-[var(--desk-ink)] font-mono-code text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-dashed border-[#92400E]/50 bg-[#FFFDF7]/90 hover:border-[#B45309] text-[#151922] font-mono-code text-xs transition-colors cursor-pointer shadow-xs"
         >
-          <FolderOpen className="w-3.5 h-3.5 text-[var(--desk-accent)]" />
+          <FolderOpen className="w-3.5 h-3.5 text-[#B45309]" />
           <span>View all {portfolioConfig.projects.length} projects (11 Company · 4 Personal)</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-[var(--desk-muted)]" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#78350F]" />
         </button>
 
-        <div aria-hidden="true" className="hidden md:flex items-center absolute right-2 bottom-0 pointer-events-none">
-          <div className="anim-turtle-glide relative">
-            <span className="anim-bubble-2 absolute -top-2 left-1 w-1.5 h-1.5 bg-sky-300/75" />
-            <PixelSeaTurtle pixelSize={2.6} />
+        <div aria-hidden="true" className="hidden md:flex items-center absolute right-4 bottom-0 pointer-events-none">
+          <div className="anim-thopter-flight" style={{ animationDirection: "reverse" }}>
+            <PixelOrnithopter pixelSize={2.5} className="-scale-x-100" />
           </div>
         </div>
       </div>

@@ -588,114 +588,237 @@ export function PixelDeveloperAvatar({
   );
 }
 
-/* ==================== 15. LIVING PIXEL SHORE HORIZON (0M · THE SHORE) ==================== */
+/* ==================== 17. MALDIVES BEACH: OVERWATER THATCHED BUNGALOWS + PALMS ==================== */
+const OVERWATER_VILLA_GRID = [
+  "....KK..KK............................",
+  "..KKGGKKGGKK..........................",
+  ".KGGGGGGGGGGK.........KKKKKK..........",
+  "..KKGGGGGGKK........KKTTTTTTKK........",
+  ".....KBBK..........KTTTTTTTTTTK.......",
+  ".....KBBK.........KTTDDDDDDDDTTK......",
+  "....KBBK..........KKKKKKKKKKKKKK......",
+  "....KBBK...........KWWYYYYYYWWK.......",
+  "....KBBK...........KWWYYWWYYWWK.......",
+  "...KBBBBK..........KWWWWWWWWWWK.......",
+  "..KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK....",
+  "..KBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBK....",
+  "...KK..KK......KK......KK......KK.....",
+  "...KK..KK......KK......KK......KK.....",
+];
+const OVERWATER_VILLA_PAL: Record<string, string> = {
+  K: INK,
+  G: "#15803D",
+  B: "#92400E",
+  T: "#D97706",
+  D: "#B45309",
+  W: "#FFFDF7",
+  Y: "#FDE68A",
+};
+
+export function PixelOverwaterVilla({ pixelSize = 2.6, className = "" }: { pixelSize?: number; className?: string }) {
+  return <PixelGrid grid={OVERWATER_VILLA_GRID} palette={OVERWATER_VILLA_PAL} pixelSize={pixelSize} className={className} />;
+}
+
+/* ==================== 18. MALDIVES BEACH: DRIFTWOOD BEACH SWING ==================== */
+const BEACH_SWING_GRID = [
+  "..KK............KK..",
+  "...KK..........KK...",
+  "....KBBBBBBBBBBK....",
+  "....K.K......K.K....",
+  "....K.K......K.K....",
+  "....K.K......K.K....",
+  "...K..K......K..K...",
+  "...K.KKBBBBBBKK.K...",
+  "...K.KKKKKKKKKK.K...",
+  "..KK............KK..",
+  "..KK............KK..",
+];
+const BEACH_SWING_PAL: Record<string, string> = {
+  K: INK,
+  B: "#B45309",
+};
+
+export function PixelBeachSwing({ pixelSize = 2.5, className = "" }: { pixelSize?: number; className?: string }) {
+  return <PixelGrid grid={BEACH_SWING_GRID} palette={BEACH_SWING_PAL} pixelSize={pixelSize} className={className} />;
+}
+
+/* ==================== 19. MALDIVES BEACH: COASTAL HERON ON CORAL ROCK ==================== */
+const HERON_GRID = [
+  "....KKYY...",
+  "...KWWK....",
+  "....KWK....",
+  "....KWK....",
+  "....KWWKK..",
+  "....KGGGWK.",
+  ".....KGGGWK",
+  "......KGGK.",
+  "......K..K.",
+  "......K..K.",
+  "....KKSSSSK",
+  "...KSSSSSSK",
+];
+const HERON_PAL: Record<string, string> = {
+  K: INK,
+  W: "#F8FAFC",
+  G: "#94A3B8",
+  Y: "#F59E0B",
+  S: "#78716C",
+};
+
+export function PixelHeron({ pixelSize = 2.5, className = "" }: { pixelSize?: number; className?: string }) {
+  return <PixelGrid grid={HERON_GRID} palette={HERON_PAL} pixelSize={pixelSize} className={className} />;
+}
+
+/* ==================== 20. MALDIVES LAGOON: GLIDING MANTA RAY ==================== */
+const MANTA_RAY_GRID = [
+  "........KK............",
+  "......KKSSK...........",
+  "....KKSSSSSK..........",
+  "..KKSSSSSSSSK.........",
+  ".KSSWWSSSSSSSK........",
+  "KSSWWWWSSSSSSSSKKKKKKK",
+  ".KSSWWSSSSSSSK........",
+  "..KKSSSSSSSSK.........",
+  "....KKSSSSSK..........",
+  "......KKSSK...........",
+  "........KK............",
+];
+const MANTA_RAY_PAL: Record<string, string> = {
+  K: INK,
+  S: "#0E7490",
+  W: "#BAE6FD",
+};
+
+export function PixelMantaRay({ pixelSize = 2.4, className = "" }: { pixelSize?: number; className?: string }) {
+  return <PixelGrid grid={MANTA_RAY_GRID} palette={MANTA_RAY_PAL} pixelSize={pixelSize} className={className} />;
+}
+
+/* ==================== 21. MALDIVES LAGOON: SPOTTED WHALE SHARK ==================== */
+const WHALE_SHARK_GRID = [
+  "...........KKKK..............",
+  ".........KKBBBBK.............",
+  "....KKKKKBBBBBBBK..........KK",
+  "..KKBBWBBWBBWBBBBKK.......KBK",
+  ".KBBWBBWBBWBBWBBBBBKK....KBBK",
+  "KBBBBWBBWBBWBBWBBBBBBKKKKBBBK",
+  "KBBKBBBBBBBBBBBBBBBBBBBBBBBK.",
+  "KWWWWWWWWWWWWWWBBBBBBBBBBKK..",
+  ".KKKKKKKKKKKKKKKKKKKKKKK.....",
+];
+const WHALE_SHARK_PAL: Record<string, string> = {
+  K: INK,
+  B: "#1E3A5F",
+  W: "#E0F2FE",
+};
+
+export function PixelWhaleShark({ pixelSize = 2.6, className = "" }: { pixelSize?: number; className?: string }) {
+  return <PixelGrid grid={WHALE_SHARK_GRID} palette={WHALE_SHARK_PAL} pixelSize={pixelSize} className={className} />;
+}
+
+/* ==================== 22. LIVING 16-BIT MALDIVES BEACH & LAGOON PANORAMA ==================== */
 export function PixelShoreHorizon() {
   const [note, setNote] = useState<string | null>(null);
 
   const triggerNote = (msg: string) => {
     setNote(msg);
-    setTimeout(() => setNote((prev) => (prev === msg ? null : prev)), 2200);
+    setTimeout(() => setNote((prev) => (prev === msg ? null : prev)), 2400);
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-2 select-none">
-      {/* Interactive Living Pixel Scene Above the Stepped Ocean Waves */}
-      <div className="relative h-24 sm:h-28 flex items-end justify-between px-2 overflow-visible">
-        {/* Soaring Pixel Seagulls */}
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-2 pb-4 select-none">
+      {/* Upper Beach & Lagoon Surface: Overwater Villa + Driftwood Swing + Leaping Dolphin Pod + Coastal Heron */}
+      <div className="relative h-28 sm:h-32 flex items-end justify-between px-2 overflow-visible">
+        {/* Soaring Coastal Seagulls */}
         <div
           aria-hidden="true"
-          className="anim-gull-fly hidden sm:block absolute top-1 left-[20%] pointer-events-none opacity-85"
+          className="anim-gull-fly hidden sm:block absolute top-1 left-[24%] pointer-events-none opacity-85"
         >
-          <PixelSeagull pixelSize={2.4} />
+          <PixelSeagull pixelSize={2.3} />
         </div>
         <div
           aria-hidden="true"
-          className="anim-gull-fly-2 hidden sm:block absolute top-4 left-[56%] pointer-events-none opacity-70"
+          className="anim-gull-fly-2 hidden sm:block absolute top-4 left-[60%] pointer-events-none opacity-75"
         >
           <PixelSeagull pixelSize={2} />
         </div>
 
-        {/* Clickable Pixel Lighthouse with Pulsing Pixel Light Beam */}
-        <button
-          type="button"
-          onClick={() => triggerNote("lighthouse · 0m signal clear")}
-          title="Click the lighthouse!"
-          className="relative -mb-1 shrink-0 cursor-pointer group focus:outline-none"
-        >
-          {/* Stepped Pixel Light Beam Cone */}
-          <svg
-            width="92"
-            height="34"
-            viewBox="0 0 23 9"
-            shapeRendering="crispEdges"
-            aria-hidden="true"
-            className="anim-lighthouse-beam absolute left-[28px] top-[6px] pointer-events-none"
+        {/* Left: Overwater Thatched Bungalows & Palm Jetty + Driftwood Swing */}
+        <div className="flex items-end gap-3 -mb-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => triggerNote("overwater jetty · turquoise lagoon")}
+            title="Click the overwater bungalows!"
+            className="cursor-pointer group focus:outline-none"
           >
-            <rect x="0" y="3" width="4" height="3" fill="rgba(250, 204, 21, 0.55)" />
-            <rect x="4" y="2" width="6" height="5" fill="rgba(250, 204, 21, 0.36)" />
-            <rect x="10" y="1" width="7" height="7" fill="rgba(250, 204, 21, 0.22)" />
-            <rect x="17" y="0" width="6" height="9" fill="rgba(250, 204, 21, 0.12)" />
-          </svg>
-          <PixelLighthouse pixelSize={3} className="transition-transform group-hover:scale-105" />
-        </button>
+            <PixelOverwaterVilla pixelSize={2.5} className="transition-transform group-hover:scale-105" />
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerNote("driftwood beach swing · white sandbar")}
+            title="Click the driftwood swing!"
+            className="hidden md:block cursor-pointer group focus:outline-none"
+          >
+            <PixelBeachSwing pixelSize={2.3} className="transition-transform group-hover:-rotate-2" />
+          </button>
+        </div>
 
-        {/* Center Leaping Pixel Dolphin + Splash Droplets */}
+        {/* Center: Pod of 2 Leaping Dolphins + Bioluminescent / Lagoon Caption */}
         <button
           type="button"
-          onClick={() => triggerNote("0m · dive into the ocean ↓")}
-          title="Click the dolphin!"
+          onClick={() => triggerNote("toggle dark mode for bioluminescent night surf!")}
+          title="Click the dolphin pod!"
           className="hidden sm:flex flex-col items-center -mb-1 cursor-pointer focus:outline-none relative"
         >
-          <div className="relative">
+          <div className="relative flex items-end gap-1">
             <div className="anim-dolphin-leap">
-              <PixelDolphin pixelSize={2.8} />
+              <PixelDolphin pixelSize={2.6} />
             </div>
-            {/* Pixel splash droplets */}
-            <span
-              aria-hidden="true"
-              className="anim-bubble-1 absolute -bottom-1 left-2 w-1.5 h-1.5 bg-sky-400"
-            />
-            <span
-              aria-hidden="true"
-              className="anim-bubble-2 absolute -bottom-1 right-2 w-1.5 h-1.5 bg-sky-300"
-            />
+            <div className="anim-dolphin-leap opacity-90" style={{ animationDelay: "0.45s" }}>
+              <PixelDolphin pixelSize={2.1} />
+            </div>
+            <span aria-hidden="true" className="anim-bubble-1 absolute -bottom-1 left-2 w-1.5 h-1.5 bg-cyan-400" />
+            <span aria-hidden="true" className="anim-bubble-2 absolute -bottom-1 right-2 w-1.5 h-1.5 bg-sky-300" />
           </div>
           <span className="font-caveat text-xs text-[var(--desk-muted)] mt-1">
-            {note || "0m · dive below"}
+            {note || "turquoise lagoon · dive below"}
           </span>
         </button>
 
-        {/* Cruising Pixel Research Ship with Rising Pixel Smoke Puffs */}
-        <button
-          type="button"
-          onClick={() => triggerNote("R/V Patro · deploying sub!")}
-          title="Click the research ship!"
-          className="relative -mb-1 shrink-0 cursor-pointer group focus:outline-none"
-        >
-          <div className="anim-ship-cruise relative">
-            {/* Pixel square smoke puffs */}
-            <span
-              aria-hidden="true"
-              className="anim-smoke-1 absolute -top-3 right-[20px] w-2 h-2 bg-slate-300/90 border border-slate-500/40"
-            />
-            <span
-              aria-hidden="true"
-              className="anim-smoke-2 absolute -top-2 right-[16px] w-1.5 h-1.5 bg-slate-300/75 border border-slate-500/30"
-            />
-            <PixelResearchShip pixelSize={2.9} className="transition-transform group-hover:scale-105" />
-          </div>
-        </button>
+        {/* Right: Coastal Heron on Coral Rock + Cruising Research Boat */}
+        <div className="flex items-end gap-3 -mb-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => triggerNote("coastal heron watching the shallow reef")}
+            title="Click the heron!"
+            className="hidden md:block cursor-pointer group focus:outline-none"
+          >
+            <PixelHeron pixelSize={2.4} className="transition-transform group-hover:scale-105" />
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerNote("clear lagoon · whale shark spotted below!")}
+            title="Click the boat!"
+            className="cursor-pointer group focus:outline-none"
+          >
+            <div className="anim-ship-cruise relative">
+              <span
+                aria-hidden="true"
+                className="anim-smoke-1 absolute -top-3 right-[20px] w-2 h-2 bg-slate-300/90 border border-slate-500/40"
+              />
+              <PixelResearchShip pixelSize={2.5} className="transition-transform group-hover:scale-105" />
+            </div>
+          </button>
+        </div>
       </div>
 
-      {/* Dual-Layer Animated Pixel-Stepped Ocean Wave Band */}
+      {/* Dual-Layer Flowing Turquoise / Bioluminescent Pixel Surf Line */}
       <div aria-hidden="true" className="relative h-6 overflow-hidden">
-        {/* Back slower lighter pixel wave */}
-        <div className="anim-pixel-wave-slow flex w-[calc(100%+128px)] opacity-45">
+        <div className="anim-pixel-wave-slow flex w-[calc(100%+128px)] opacity-55">
           <svg
             viewBox="0 0 1120 12"
             preserveAspectRatio="none"
             shapeRendering="crispEdges"
-            className="w-full h-3 text-sky-400"
+            className="w-full h-3 text-cyan-400"
           >
             {Array.from({ length: 35 }).map((_, i) => {
               const x = i * 32;
@@ -711,19 +834,18 @@ export function PixelShoreHorizon() {
           </svg>
         </div>
 
-        {/* Front crisp teal pixel wave with foam highlights */}
         <div className="anim-pixel-wave -mt-1.5 flex w-[calc(100%+128px)]">
           <svg
             viewBox="0 0 1120 14"
             preserveAspectRatio="none"
             shapeRendering="crispEdges"
-            className="w-full h-3.5 text-[var(--desk-accent)]"
+            className="w-full h-3.5 text-[#0891B2] dark:text-[#00D2FF]"
           >
             {Array.from({ length: 35 }).map((_, i) => {
               const x = i * 32;
               return (
                 <g key={i}>
-                  <rect x={x + 4} y="2" width="6" height="2" fill="#BAE6FD" />
+                  <rect x={x + 4} y="2" width="6" height="2" fill="#A5F3FC" />
                   <rect x={x} y="6" width="6" height="2" fill="currentColor" />
                   <rect x={x + 6} y="4" width="10" height="2" fill="currentColor" />
                   <rect x={x + 16} y="6" width="6" height="2" fill="currentColor" />
@@ -733,6 +855,28 @@ export function PixelShoreHorizon() {
             })}
           </svg>
         </div>
+      </div>
+
+      {/* Crystal-Clear Shallow Lagoon Band Beneath the Surf: Gliding Manta Ray, Sea Turtle & Spotted Whale Shark */}
+      <div className="relative mt-2 px-4 flex items-center justify-between gap-4 opacity-95">
+        <div aria-hidden="true" className="anim-fish-swim flex items-center gap-2">
+          <PixelMantaRay pixelSize={2.3} />
+          <span className="hidden sm:inline font-caveat text-[11px] text-[var(--desk-muted)]">manta ray</span>
+        </div>
+
+        <div aria-hidden="true" className="hidden sm:flex items-center gap-2 anim-turtle-glide">
+          <PixelSeaTurtle pixelSize={2.3} />
+          <span className="font-caveat text-[11px] text-[var(--desk-muted)]">reef turtle</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => triggerNote("gentle giant · spotted whale shark cruising the reef")}
+          className="anim-whale-glide flex items-center gap-2 cursor-pointer focus:outline-none group"
+        >
+          <span className="hidden sm:inline font-caveat text-[11px] text-[var(--desk-muted)]">whale shark</span>
+          <PixelWhaleShark pixelSize={2.5} className="group-hover:scale-105 transition-transform" />
+        </button>
       </div>
     </div>
   );

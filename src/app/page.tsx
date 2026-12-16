@@ -7,18 +7,32 @@ import DeskNotchNav from "@/components/desk/DeskNotchNav";
 import HeroStickerStage from "@/components/desk/HeroStickerStage";
 import FlagshipProjectsGrid from "@/components/desk/FlagshipProjectsGrid";
 import SubmarineScrollTrail from "@/components/desk/SubmarineScrollTrail";
+import { PixelShoreHorizon } from "@/components/desk/PixelOceanSprites";
 import {
-  PixelAnchor,
-  PixelAnglerfish,
-  PixelBlueWhale,
-  PixelCoral,
-  PixelCrab,
-  PixelCRTIcon,
-  PixelJellyfish,
-  PixelShoreHorizon,
-  PixelStarfish,
-} from "@/components/desk/PixelOceanSprites";
-import SunkenSubTerminal from "@/components/SunkenSubTerminal";
+  PixelAegisWarship,
+  PixelAtreidesFrigate,
+  PixelCommercialJumpShip,
+  PixelDuneDivider,
+  PixelEndurance,
+  PixelGargantua,
+  PixelGuildHeighliner,
+  PixelGuildSphere,
+  PixelHarkonnenCruiser,
+  PixelHeavyShuttle,
+  PixelInterstellarConsole,
+  PixelInvictusRingShip,
+  PixelJumpShip,
+  PixelPrimeRadiant,
+  PixelRavenCruiser,
+  PixelRubiconJumpShip,
+  PixelSardaukarTroopship,
+  PixelSlowship,
+  PixelTARS,
+  PixelVaultMonolith,
+} from "@/components/desk/PixelRealmSprites";
+import { SlideBoxHeading } from "@/components/desk/PirateScrollMap";
+import MatrixTerminalOverlay from "@/components/desk/MatrixTerminalOverlay";
+import SingularityOverlay, { SingularityPhase } from "@/components/desk/SingularityOverlay";
 import ContactForm from "@/components/ContactForm";
 import { portfolioConfig } from "@/config/portfolio.config";
 
@@ -56,8 +70,40 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [blueprintMode, setBlueprintMode] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [matrixOrigin, setMatrixOrigin] = useState({ x: 640, y: 32 });
+  const [singularityPhase, setSingularityPhase] = useState<SingularityPhase>("idle");
+  const [realmWhisper, setRealmWhisper] = useState<string | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const triggerBlackHoleCollapse = () => {
+    setSingularityPhase("collapsing");
+    setTimeout(() => {
+      setSingularityPhase("whitehole");
+    }, 1550);
+  };
+
+  const triggerWhiteHoleBigBang = () => {
+    setSingularityPhase("bigbang");
+    setTimeout(() => {
+      setSingularityPhase("idle");
+      triggerWhisper("BIG BANG COMPLETE · UNIVERSE RESTORED!");
+    }, 1550);
+  };
+
+  const openMatrixTerminal = (e?: React.MouseEvent<HTMLButtonElement>) => {
+    if (e) {
+      setMatrixOrigin({ x: Math.round(e.clientX), y: Math.round(e.clientY) });
+    } else {
+      setMatrixOrigin({ x: Math.round(window.innerWidth / 2), y: Math.round(window.innerHeight / 2) });
+    }
+    setTerminalOpen(true);
+  };
+
+  const triggerWhisper = (msg: string) => {
+    setRealmWhisper(msg);
+    setTimeout(() => setRealmWhisper((prev) => (prev === msg ? null : prev)), 2600);
+  };
 
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
@@ -130,77 +176,280 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--desk-bg)] text-[var(--desk-ink)] transition-colors duration-300">
-      {/* Top MacBook Notch Nav */}
+    <div
+      className={`relative min-h-screen transition-colors duration-300 ${
+        singularityPhase !== "idle"
+          ? "bg-[#02040B] text-white"
+          : "bg-[var(--desk-bg)] text-[var(--desk-ink)]"
+      }`}
+    >
+      {/* Top Editorial Nav + Slide-Down Curtain Menu + Matrix Pill */}
       <DeskNotchNav
         darkMode={darkMode}
         blueprintMode={blueprintMode}
         onToggleDarkMode={handleToggleDarkMode}
         onToggleBlueprint={() => setBlueprintMode((b) => !b)}
-        onOpenTerminal={() => setTerminalOpen(true)}
+        onOpenTerminal={openMatrixTerminal}
         onResumeDownload={handleResumeDownload}
       />
 
-      {/* Right-Margin Pixel Yellow Submarine Following Vertical Dashed Trail */}
+      {/* Morphing Multi-Realm Zig-Zag Explorer */}
       <SubmarineScrollTrail />
 
-      <main className="relative z-10">
-        {/* ================= 01. HERO (Taped Polaroid + Draggable Tech Stickers + Short Bio) ================= */}
-        <HeroStickerStage
-          onResumeDownload={handleResumeDownload}
-          onSayHi={() => setContactOpen(true)}
-        />
+      {/* Subtle Floating Easter-Egg Toast when clicking Prime Radiant / Gargantua */}
+      <AnimatePresence>
+        {realmWhisper && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 bg-[#151922] text-[#FDE68A] border-2 border-[#FDE68A]/60 font-pixel text-[8px] shadow-[4px_4px_0_rgba(0,0,0,0.4)] whitespace-nowrap"
+          >
+            {realmWhisper}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-        {/* ================= LIVING 16-BIT PIXEL OCEAN SHORE HORIZON (0M · THE SHORE) ================= */}
-        <PixelShoreHorizon />
-
-        {/* ================= 02. FLAGSHIP PROJECTS (DEPTH 400M · CORAL REEF) ================= */}
-        <FlagshipProjectsGrid />
-
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="border-t border-dashed border-[var(--desk-border)]" />
+      <main
+        className="relative z-10 transition-all duration-[1300ms] ease-in"
+        style={{
+          transformOrigin: "50% 88%",
+          ...(singularityPhase === "collapsing"
+            ? { transform: "scale(0.01) rotate(360deg)", opacity: 0, filter: "blur(5px)" }
+            : singularityPhase === "whitehole"
+            ? { transform: "scale(0)", opacity: 0 }
+            : singularityPhase === "bigbang"
+            ? { transform: "scale(0.97)", opacity: 0.8, outline: "1px dashed #38BDF8" }
+            : {}),
+        }}
+      >
+        {/* ================= REALM 1: CALADAN OCEAN TERRAIN (Hero + Living Shore) ================= */}
+        <div className="terrain-caladan transition-colors duration-300">
+          <HeroStickerStage
+            onResumeDownload={handleResumeDownload}
+            onSayHi={() => setContactOpen(true)}
+          />
+          <PixelShoreHorizon />
         </div>
 
-        {/* ================= 03. EXPERIENCE (DEPTH 1,200M · OPEN SEA) ================= */}
-        <section id="experience" className="relative max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-24 scroll-mt-20">
-          {/* Animated 16-bit Pixel Blue Whale (Top-Left) */}
+        {/* ================= REALM 2: ARRAKIS / DUNE DESERT TERRAIN (Projects) ================= */}
+        <div className="terrain-arrakis relative overflow-hidden transition-colors duration-300">
+          {/* Arrakis Orbital & Atmospheric Armada along outer left/right desert flanks */}
+          {/* Left Upper: Spacing Guild Heighliner */}
+          <button
+            type="button"
+            onClick={() => triggerWhisper("SPACING GUILD HEIGHLINER · FOLDSPACE IN ORBIT")}
+            aria-label="Inspect Guild Heighliner"
+            className="hidden min-[1220px]:flex flex-col items-center absolute top-44 left-2 z-10 cursor-pointer select-none focus:outline-none group opacity-95"
+          >
+            <div className="anim-shuttle-glide group-hover:scale-105 transition-transform">
+              <PixelGuildHeighliner pixelSize={2.3} />
+            </div>
+            <span className="font-caveat text-xs text-[#78350F] mt-0.5">guild heighliner</span>
+          </button>
+
+          {/* Left Mid: Atreides Frigate */}
           <div
             aria-hidden="true"
-            className="hidden lg:flex flex-col items-center absolute top-16 left-2 pointer-events-none select-none opacity-95"
+            className="hidden min-[1220px]:flex flex-col items-center absolute top-[48%] left-6 pointer-events-none select-none opacity-95"
           >
-            <div className="relative anim-whale-glide">
-              <span className="anim-bubble-1 absolute -top-2 left-4 w-1.5 h-1.5 bg-sky-300/80" />
-              <span className="anim-bubble-2 absolute -top-3 left-8 w-1.5 h-1.5 bg-sky-200/70" />
-              <PixelBlueWhale pixelSize={2.8} />
+            <div className="anim-jumpship-drift" style={{ animationDelay: "1.1s" }}>
+              <PixelAtreidesFrigate pixelSize={2.3} />
             </div>
-            <span className="font-caveat text-xs text-[var(--desk-muted)] mt-0.5">open sea · 1,200m</span>
+            <span className="font-caveat text-xs text-[#78350F] mt-0.5">atreides frigate</span>
           </div>
 
-          {/* Animated 16-bit Pixel Jellyfish (Top-Right) */}
+          {/* Left Lower: Imperial Herald Sphere */}
           <div
             aria-hidden="true"
-            className="hidden lg:flex flex-col items-center absolute top-14 right-4 pointer-events-none select-none opacity-95"
+            className="hidden min-[1220px]:flex flex-col items-center absolute bottom-44 left-6 pointer-events-none select-none opacity-95"
           >
-            <div className="anim-jelly-pulse relative">
-              <span className="anim-bubble-1 absolute -top-2 right-1 w-1.5 h-1.5 bg-violet-300/80" />
-              <PixelJellyfish pixelSize={2.6} />
+            <div className="anim-radiant-float" style={{ animationDelay: "0.8s" }}>
+              <PixelGuildSphere pixelSize={2.3} />
             </div>
-            <span className="font-caveat text-xs text-[var(--desk-muted)] mt-0.5">twilight zone</span>
+            <span className="font-caveat text-xs text-[#78350F] mt-0.5">herald sphere</span>
           </div>
+
+          {/* Right Upper: Harkonnen Cruiser */}
+          <div
+            aria-hidden="true"
+            className="hidden min-[1220px]:flex flex-col items-center absolute top-44 right-4 pointer-events-none select-none opacity-95"
+          >
+            <div className="anim-jumpship-drift" style={{ animationDelay: "1.9s" }}>
+              <PixelHarkonnenCruiser pixelSize={2.4} />
+            </div>
+            <span className="font-caveat text-xs text-[#78350F] mt-0.5">harkonnen cruiser</span>
+          </div>
+
+          {/* Right Lower: Sardaukar Troopship */}
+          <div
+            aria-hidden="true"
+            className="hidden min-[1220px]:flex flex-col items-center absolute bottom-44 right-6 pointer-events-none select-none opacity-95"
+          >
+            <div className="anim-shuttle-glide" style={{ animationDelay: "2.4s" }}>
+              <PixelSardaukarTroopship pixelSize={2.4} />
+            </div>
+            <span className="font-caveat text-xs text-[#78350F] mt-0.5">sardaukar</span>
+          </div>
+
+          <FlagshipProjectsGrid />
+          <PixelDuneDivider />
+        </div>
+
+        {/* ================= REALM 3: PURE FOUNDATION BYZANTINE-GOLD SPACE (Experience) ================= */}
+        <div className="terrain-foundation relative overflow-hidden transition-colors duration-300">
+        {/* Subtle Golden Psychohistory Concentric Astrolabe Mural Lines Behind Content */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 560"
+          fill="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.13]"
+        >
+          <circle cx="600" cy="280" r="240" stroke="#F5C451" strokeWidth="1" strokeDasharray="6 6" />
+          <circle cx="600" cy="280" r="360" stroke="#F5C451" strokeWidth="1" strokeDasharray="3 8" />
+          <circle cx="600" cy="280" r="490" stroke="#2DD4BF" strokeWidth="0.9" strokeDasharray="8 10" />
+          <line x1="0" y1="280" x2="1200" y2="280" stroke="#F5C451" strokeWidth="0.6" strokeDasharray="4 8" />
+          <line x1="600" y1="0" x2="600" y2="560" stroke="#F5C451" strokeWidth="0.6" strokeDasharray="4 8" />
+        </svg>
+
+        {/* FULL-BLEED FOUNDATION ARMADA CORRIDORS (separated ships outside max-w-3xl text column!) */}
+        {/* Right Orbital Corridor Top-Mid: INVICTUS (1000m 3-ring spherical gimbal ship moving in Zig-Zag!) */}
+        <button
+          type="button"
+          onClick={() => triggerWhisper("INVICTUS · 1000M FOLD-SPACE GIMBAL RING ONLINE")}
+          aria-label="Inspect Invictus Ring Ship"
+          className="hidden lg:flex flex-col items-center absolute top-24 right-4 lg:right-8 z-10 cursor-pointer select-none focus:outline-none group"
+        >
+          <div className="anim-invictus-zigzag group-hover:scale-105 transition-transform">
+            <PixelInvictusRingShip size={156} />
+            <span className="block text-center font-caveat text-xs text-amber-200/85 mt-0.5">
+              invictus · ring ship
+            </span>
+          </div>
+        </button>
+
+        {/* Left Orbital Corridor 1 (Upper): Imperial Heavy Shuttle */}
+        <div
+          aria-hidden="true"
+          className="hidden min-[1140px]:flex flex-col items-center absolute top-14 left-6 pointer-events-none select-none opacity-90"
+        >
+          <div className="anim-shuttle-glide">
+            <PixelHeavyShuttle pixelSize={2.2} />
+          </div>
+          <span className="font-caveat text-xs text-slate-300/80 mt-0.5">heavy shuttle</span>
+        </div>
+
+        {/* Left Orbital Corridor 2 (Upper-Mid): Commercial Jumpship */}
+        <div
+          aria-hidden="true"
+          className="hidden min-[1140px]:flex flex-col items-center absolute top-44 left-12 pointer-events-none select-none opacity-95"
+        >
+          <div className="anim-jumpship-drift" style={{ animationDelay: "1.4s" }}>
+            <PixelCommercialJumpShip pixelSize={2.3} />
+          </div>
+          <span className="font-caveat text-xs text-sky-300/80 mt-0.5">commercial jumpship</span>
+        </div>
+
+        {/* Left Orbital Corridor 3 (Mid): Imperative Class Slowship */}
+        <div
+          aria-hidden="true"
+          className="hidden min-[1140px]:flex flex-col items-center absolute top-[56%] left-5 pointer-events-none select-none opacity-95"
+        >
+          <div className="anim-slowship-cruise flex flex-col items-center">
+            <PixelSlowship pixelSize={2.4} />
+            <span className="font-caveat text-xs text-teal-300/85 mt-0.5">imperative slowship</span>
+          </div>
+        </div>
+
+        {/* Left Orbital Corridor 4 (Lower): Imperial Jumpship Rubicon */}
+        <div
+          aria-hidden="true"
+          className="hidden min-[1140px]:flex flex-col items-center absolute bottom-16 left-10 pointer-events-none select-none opacity-95"
+        >
+          <div className="anim-jumpship-drift" style={{ animationDelay: "2.8s" }}>
+            <PixelRubiconJumpShip pixelSize={2.4} />
+          </div>
+          <span className="font-caveat text-xs text-amber-200/80 mt-0.5">rubicon jumpship</span>
+        </div>
+
+        {/* Right Orbital Corridor Lower-Mid: Aegis Type Warship (positioned clear between text column and scroll trail) */}
+        <div
+          aria-hidden="true"
+          className="hidden min-[1140px]:flex flex-col items-center absolute bottom-32 right-[13%] pointer-events-none select-none opacity-95"
+        >
+          <div className="anim-jumpship-drift" style={{ animationDelay: "2.1s" }}>
+            <PixelAegisWarship pixelSize={2.4} />
+          </div>
+          <span className="font-caveat text-xs text-slate-300/80 mt-0.5">aegis warship</span>
+        </div>
+
+        {/* Right Orbital Corridor Bottom: Raven Lance Cruiser */}
+        <div
+          aria-hidden="true"
+          className="hidden min-[1140px]:flex flex-col items-center absolute bottom-8 right-12 pointer-events-none select-none opacity-95"
+        >
+          <div className="anim-raven-cruise flex flex-col items-center">
+            <PixelRavenCruiser pixelSize={2.2} />
+            <span className="font-caveat text-xs text-amber-200/75 mt-0.5">raven</span>
+          </div>
+        </div>
+
+        <section id="experience" className="relative max-w-3xl mx-auto px-5 sm:px-8 py-20 sm:py-24 scroll-mt-20">
+          {/* 1. Foundation: Prime Radiant alone on Top-Left (slow golden precession) */}
+          <button
+            type="button"
+            onClick={() => triggerWhisper("PRIME RADIANT: PSYCHOHISTORY PREDICTS -> HIRE ISHWAR")}
+            aria-label="Inspect Prime Radiant"
+            className="hidden lg:flex flex-col items-center absolute top-10 left-4 cursor-pointer select-none opacity-95 focus:outline-none group"
+          >
+            <div className="relative anim-radiant-float group-hover:scale-110 transition-transform">
+              <span className="anim-angler-glow absolute inset-2 rounded-full bg-amber-300/30 pointer-events-none" />
+              <PixelPrimeRadiant pixelSize={2.7} />
+            </div>
+            <span className="font-caveat text-xs text-amber-200/80 mt-1">prime radiant</span>
+          </button>
+
+          {/* 2. Foundation: Detailed Imperial Jumpship on Top-Right (new reference model!) */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex flex-col items-center absolute top-6 right-4 pointer-events-none select-none opacity-95"
+          >
+            <div className="anim-jumpship-drift">
+              <PixelJumpShip pixelSize={2.8} />
+            </div>
+            <span className="font-caveat text-xs text-sky-300/85 mt-1">imperial jumpship</span>
+          </div>
+
+          {/* 3. Foundation: Floating Terminus Vault separated down on Bottom-Left */}
+          <button
+            type="button"
+            onClick={() => triggerWhisper("THE VAULT: SELDON CRISIS SOLVED")}
+            aria-label="Inspect Terminus Vault"
+            className="hidden lg:flex flex-col items-center absolute bottom-8 left-4 cursor-pointer select-none opacity-95 focus:outline-none group"
+          >
+            <PixelVaultMonolith pixelSize={2.4} className="group-hover:scale-105 transition-transform" />
+            <span className="font-caveat text-xs text-amber-200/80 mt-1">the vault</span>
+          </button>
 
           <div className="text-center mb-14 space-y-1.5">
             <p className="font-hand text-2xl sm:text-3xl text-[var(--desk-ink)]">
-              Places I&apos;ve built &amp; shipped software.
+              <SlideBoxHeading barColor="#0E7490">
+                Places I&apos;ve built &amp; shipped software.
+              </SlideBoxHeading>
             </p>
             <p className="font-mono-code text-xs text-[var(--desk-muted)]">
               3+ years · production engineering
             </p>
           </div>
 
-          <div className="divide-y divide-dashed divide-[var(--desk-border)]">
-            {COMPACT_EXPERIENCE.map((exp) => (
-              <article
+          <div className="divide-y divide-dashed divide-[var(--desk-border)]" style={{ perspective: "900px" }}>
+            {COMPACT_EXPERIENCE.map((exp, idx) => (
+              <motion.article
                 key={exp.company}
+                initial={prefersReducedMotion ? false : { opacity: 0, rotateX: 14, y: 18 }}
+                whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: "easeOut" }}
                 className="py-9 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8"
               >
                 <div className="md:col-span-3 flex md:flex-col items-center md:items-start gap-2.5">
@@ -240,36 +489,48 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
-
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="border-t border-dashed border-[var(--desk-border)]" />
         </div>
 
-        {/* ================= 04. EDUCATION (DEPTH 1,900M · DEEP TRENCH) ================= */}
+        {/* ================= REALM 4: INTERSTELLAR GARGANTUA TERRAIN (Education + Footer) ================= */}
+        <div className="terrain-gargantua relative transition-colors duration-300 border-t border-dashed border-[var(--desk-border)]">
         <section id="education" className="relative max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 scroll-mt-20">
-          {/* 16-bit Pixel Anchor (Left) & Glowing Deep-Sea Anglerfish (Right) */}
+          {/* Interstellar: Spinning 16-bit Endurance Ring Ship (Top-Left — uniform pixel density!) */}
           <div
             aria-hidden="true"
-            className="hidden lg:flex flex-col items-center absolute top-14 left-4 pointer-events-none select-none opacity-90"
+            className="hidden lg:flex flex-col items-center absolute top-12 left-6 pointer-events-none select-none opacity-95"
           >
-            <PixelAnchor pixelSize={2.4} />
-          </div>
-          <div
-            aria-hidden="true"
-            className="hidden lg:flex flex-col items-center absolute top-12 right-4 pointer-events-none select-none opacity-95"
-          >
-            <div className="anim-whale-glide">
-              <PixelAnglerfish pixelSize={2.6} />
+            <div className="anim-endurance-spin">
+              <PixelEndurance pixelSize={2.6} />
             </div>
-            <span className="font-caveat text-xs text-[var(--desk-muted)] mt-0.5">trench · 1,900m</span>
+            <span className="font-caveat text-xs text-slate-400 mt-1">endurance</span>
+          </div>
+
+          {/* Interstellar: Clickable 16-bit Gargantua Black Hole (Top-Right — uniform pixel density!) */}
+          <div className="hidden lg:flex items-center absolute top-12 right-4 select-none opacity-95">
+            <button
+              type="button"
+              onClick={triggerBlackHoleCollapse}
+              aria-label="Click Gargantua Black Hole to collapse universe"
+              title="Click Gargantua Black Hole!"
+              className="flex flex-col items-center cursor-pointer focus:outline-none group"
+            >
+              <div className="anim-octopus-float group-hover:scale-110 transition-transform">
+                <PixelGargantua pixelSize={2.7} />
+              </div>
+              <span className="font-caveat text-xs text-amber-300 mt-1 group-hover:underline">
+                click gargantua!
+              </span>
+            </button>
           </div>
           <div className="text-center mb-10 space-y-1">
             <p className="font-hand text-2xl sm:text-3xl text-[var(--desk-ink)]">
-              Where the foundation started.
+              <SlideBoxHeading barColor="#EA580C">
+                Where the foundation started.
+              </SlideBoxHeading>
             </p>
           </div>
 
@@ -332,34 +593,41 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Bottom Seabed Vignette: Pixel Shipwreck + Clickable 80s PATRO-86 CRT + Scuttling Crab (Left) & Socials (Right) */}
+          {/* Interstellar: TARS Articulated Robot Striding Beside the Endurance Flight Computer */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-8 pb-10">
-            <div className="flex items-end gap-4">
+            <div className="flex items-end gap-5">
               <button
                 type="button"
-                onClick={() => setTerminalOpen(true)}
-                aria-label="Boot SYSTEM-86 retro terminal"
-                title="Click to boot SYSTEM-86 terminal"
-                className="group relative flex items-center gap-3 cursor-pointer focus:outline-none"
+                onClick={openMatrixTerminal}
+                aria-label="Boot ENDURANCE-OS Flight Terminal"
+                title="Click to boot Interstellar ENDURANCE-OS Flight Terminal"
+                className="group relative flex items-center gap-3.5 cursor-pointer focus:outline-none"
               >
                 <div className="group-hover:-translate-y-1 transition-transform">
-                  <PixelCRTIcon pixelSize={3} />
+                  <PixelInterstellarConsole pixelSize={2.8} />
                 </div>
                 <div className="text-left">
-                  <span className="block font-caveat text-lg text-[var(--desk-ink)] leading-none group-hover:text-[var(--desk-accent)] transition-colors">
-                    boot SYSTEM-86?
+                  <span className="block font-caveat text-lg text-[var(--desk-ink)] leading-none group-hover:text-sky-300 transition-colors">
+                    boot ENDURANCE-OS?
+                  </span>
+                  <span className="font-mono-code text-[10px] text-slate-400">
+                    tars telemetry link
                   </span>
                 </div>
               </button>
 
-              {/* Animated 16-bit Pixel Scuttling Crab + Starfish & Coral Beside Terminal */}
-              <div aria-hidden="true" className="flex items-end gap-2.5 mb-1">
-                <div className="anim-crab-scuttle">
-                  <PixelCrab pixelSize={2.5} />
+              {/* Articulated TARS Monolith Walking Beside Console */}
+              <button
+                type="button"
+                onClick={() => triggerWhisper("TARS: HONESTY SETTING AT 90% · HIRE ISHWAR")}
+                aria-label="Talk to TARS robot"
+                title="Click TARS!"
+                className="hidden sm:flex flex-col items-center cursor-pointer focus:outline-none group"
+              >
+                <div className="anim-tars-stride group-hover:scale-105 transition-transform">
+                  <PixelTARS pixelSize={2.3} />
                 </div>
-                <PixelStarfish pixelSize={2.1} className="opacity-90" />
-                <PixelCoral pixelSize={2} className="hidden sm:block opacity-85" />
-              </div>
+              </button>
             </div>
 
             {/* Social Icon Circles */}
@@ -397,10 +665,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-dashed border-[var(--desk-border)] text-center font-mono-code text-[11px] text-[var(--desk-muted)]">
+          <div className="pt-6 border-t border-dashed border-sky-400/25 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-code text-[11px] text-slate-400">
             <div>© 2026 Ishwar Patro. All rights reserved.</div>
+            <div className="font-pixel text-[8px] text-sky-400/75 tracking-wider">
+              ENDURANCE · EVENT HORIZON
+            </div>
           </div>
         </footer>
+        </div>
       </main>
 
       {/* ================= SAY HI / CONTACT MODAL ================= */}
@@ -442,36 +714,19 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* ================= PATRO-86 RETRO CRT TERMINAL MODAL ================= */}
+      {/* ================= INTERSTELLAR BLACK HOLE -> WHITE HOLE BIG BANG ================= */}
+      <SingularityOverlay
+        phase={singularityPhase}
+        onTriggerBigBang={triggerWhiteHoleBigBang}
+      />
+
+      {/* ================= MATRIX GREEN-PILL FULL-SCREEN TERMINAL TAKEOVER ================= */}
       <AnimatePresence>
         {terminalOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            onClick={() => setTerminalOpen(false)}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-          >
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl relative"
-            >
-              <button
-                type="button"
-                onClick={() => setTerminalOpen(false)}
-                aria-label="Close terminal"
-                className="absolute -top-11 right-0 px-3 py-1.5 bg-[#E2D8C3] hover:bg-[#F3ECE0] border-2 border-[#151922] text-[#151922] font-pixel text-[8px] shadow-[3px_3px_0_#151922] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <X className="w-3 h-3" />
-                <span>ESC</span>
-              </button>
-              <SunkenSubTerminal />
-            </motion.div>
-          </motion.div>
+          <MatrixTerminalOverlay
+            origin={matrixOrigin}
+            onClose={() => setTerminalOpen(false)}
+          />
         )}
       </AnimatePresence>
     </div>

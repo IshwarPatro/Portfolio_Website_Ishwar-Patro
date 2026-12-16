@@ -13,7 +13,7 @@ export default function SunkenSubTerminal() {
   const [lines, setLines] = useState<LogLine[]>([
     {
       type: "warn",
-      text: "SYSTEM-DOS v4.2 (C) 1986 · CRT TERMINAL · 640K RAM OK",
+      text: "ENDURANCE FLIGHT COMPUTER · TARS OS v4.2 · TELEMETRY ONLINE",
     },
     {
       type: "out",
@@ -41,13 +41,13 @@ export default function SunkenSubTerminal() {
       return;
     }
 
-    const next: LogLine[] = [...lines, { type: "cmd", text: `C:\\WRECK07> ${trimmed}` }];
+    const next: LogLine[] = [...lines, { type: "cmd", text: `TARS://ENDURANCE> ${trimmed}` }];
 
     if (cmd === "help") {
       next.push({
         type: "out",
         text: [
-          "AVAILABLE ROUTINES:",
+          "AVAILABLE TELEMETRY COMMANDS:",
           "  search <term>  Search all 15 projects & skills (e.g. search flutter)",
           "  projects       List all 11 company deployments + 4 personal & AI labs",
           "  skills         Print verified languages, frameworks, cloud & AI stack",
@@ -76,7 +76,7 @@ export default function SunkenSubTerminal() {
     } else if (cmd === "whoami") {
       next.push({
         type: "out",
-        text: "Ishwar Patro · Software Engineer (3+ yrs)\nExperience: Hash Connect Integrated Services & SMBXL Pvt Ltd\nEducation: B.Tech CSE, NIST Berhampur (8.01 CGPA)",
+        text: "Ishwar Patro · Software Engineer (3+ yrs)\nExperience: Hash Connect Integrated Services (Bangalore) & SMBXL Pvt Ltd\nEducation: B.Tech CSE, NIST Berhampur (8.01 CGPA)",
       });
     } else if (cmd === "contact") {
       next.push({
@@ -92,7 +92,7 @@ export default function SunkenSubTerminal() {
           `${p.title} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(q)
         );
         if (matches.length === 0) {
-          next.push({ type: "warn", text: `No blackbox records matched '${q}'.` });
+          next.push({ type: "warn", text: `No telemetry records matched '${q}'.` });
         } else {
           next.push({
             type: "out",
@@ -110,84 +110,66 @@ export default function SunkenSubTerminal() {
 
   return (
     <div className="relative max-w-2xl mx-auto pixel-art">
-      {/* Authentic 16-Bit Pixel-Art Beige CRT Computer Monitor Chassis (0px corners, stepped bevels, hard pixel shadow) */}
+      {/* Sleek 16-Bit Pixel Interstellar Endurance Cockpit / TARS Titanium Deck Chassis */}
       <div
-        className="relative bg-[#C4B89E] border-4 border-[#151922] shadow-[8px_8px_0_#151922]"
+        className="relative bg-[#1B2433] border-[3px] border-[#090D16] shadow-[8px_8px_0_#05080F]"
         style={{
           boxShadow:
-            "inset 4px 4px 0 #DDD3BE, inset -4px -4px 0 #8E836D, 8px 8px 0 #151922",
+            "inset 3px 3px 0 #334155, inset -3px -3px 0 #0F172A, 8px 8px 0 #05080F",
         }}
       >
-        {/* 16-Bit Pixel Top Bezel & Model Plate */}
-        <div className="px-4 sm:px-5 py-3 border-b-4 border-[#151922] flex flex-wrap items-center justify-between gap-2 bg-[#B7AA8F]">
+        {/* Top Aerospace Titanium Header Plate */}
+        <div className="px-4 sm:px-5 py-3 border-b-[3px] border-[#090D16] flex flex-wrap items-center justify-between gap-2 bg-[#141C28]">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-1 bg-[#151922] text-[#39FF88] font-pixel text-[9px] tracking-wider border-2 border-[#151922]">
-              SYSTEM-86
+            <span className="px-2 py-1 bg-[#090D16] text-[#38BDF8] font-pixel text-[9px] tracking-wider border-2 border-[#38BDF8]/40">
+              ENDURANCE-OS
             </span>
-            <span className="font-pixel text-[9px] sm:text-[10px] text-[#151922] tracking-wide">
-              CRT TERMINAL
+            <span className="font-pixel text-[9px] text-[#E2E8F0] tracking-wide">
+              TARS TELEMETRY CONSOLE
             </span>
           </div>
-          <div className="flex items-center gap-3 font-pixel text-[9px] text-[#151922]">
-            {/* Pixel speaker vent slits */}
-            <span aria-hidden="true" className="hidden sm:inline-flex gap-1 mr-1">
-              <span className="w-1 h-3 bg-[#6F6654]" />
-              <span className="w-1 h-3 bg-[#6F6654]" />
-              <span className="w-1 h-3 bg-[#6F6654]" />
-            </span>
-            <span>2400M</span>
-            <span className="inline-flex items-center gap-1.5">
-              {/* Crisp square pixel PWR LED */}
-              <span className="relative w-3 h-3 bg-[#FF4D42] border-2 border-[#151922] inline-block">
-                <span className="absolute top-0 left-0 w-1 h-1 bg-[#FFB4AE]" />
-              </span>
-              PWR
+          <div className="flex items-center gap-3 font-pixel text-[8.5px] text-[#94A3B8]">
+            <span className="hidden sm:inline text-[#F59E0B]">HUMOR: 75%</span>
+            <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+              <span className="w-2.5 h-2.5 bg-[#39FF88] border border-[#090D16] inline-block animate-pulse" />
+              LINK
             </span>
           </div>
         </div>
 
-        {/* Stepped Pixel Recessed CRT Bezel Frame */}
-        <div className="p-3.5 sm:p-5 bg-[#8E836D]">
+        {/* Recessed Spacecraft Console Screen */}
+        <div className="p-3.5 sm:p-5 bg-[#0F172A]">
           <div
-            className="relative border-4 border-[#151922] bg-[#04180D] overflow-hidden"
+            className="relative border-[3px] border-[#05080F] bg-[#040B14] overflow-hidden"
             style={{
-              boxShadow: "inset 4px 4px 0 #020C06, inset -3px -3px 0 #0B2E1A",
+              boxShadow: "inset 3px 3px 0 #02050A, inset -2px -2px 0 #0C1A2E",
             }}
           >
-            {/* Crisp 2px Pixel Scanlines Overlay */}
+            {/* Subtle Spacecraft Scanlines */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 opacity-30"
+              className="pointer-events-none absolute inset-0 z-10 opacity-25"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(0deg, rgba(0,0,0,0.65) 0px, rgba(0,0,0,0.65) 2px, transparent 2px, transparent 4px)",
+                  "repeating-linear-gradient(0deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 2px, transparent 2px, transparent 4px)",
               }}
             />
 
-            {/* Stepped 16-Bit Pixel-Art Corner Glass Crack */}
+            {/* Mini Gravitational Orbit Telemetry Graphic in Corner */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 24 16"
+              viewBox="0 0 40 24"
               shapeRendering="crispEdges"
-              className="pointer-events-none absolute top-0 right-0 w-24 h-16 opacity-30 z-20"
+              className="pointer-events-none absolute top-2 right-2.5 w-20 h-12 opacity-35 z-20"
             >
-              <rect x="23" y="0" width="1" height="1" fill="#8BFFB8" />
-              <rect x="22" y="1" width="1" height="1" fill="#8BFFB8" />
-              <rect x="21" y="2" width="1" height="1" fill="#8BFFB8" />
-              <rect x="19" y="3" width="2" height="1" fill="#8BFFB8" />
-              <rect x="18" y="4" width="1" height="2" fill="#8BFFB8" />
-              <rect x="19" y="6" width="1" height="2" fill="#8BFFB8" />
-              <rect x="18" y="8" width="1" height="1" fill="#8BFFB8" />
-              <rect x="16" y="9" width="2" height="1" fill="#8BFFB8" />
-              <rect x="14" y="10" width="2" height="1" fill="#8BFFB8" />
-              {/* Upper branch */}
-              <rect x="16" y="4" width="2" height="1" fill="#8BFFB8" />
-              <rect x="14" y="3" width="2" height="1" fill="#8BFFB8" />
-              <rect x="12" y="4" width="2" height="1" fill="#8BFFB8" />
-              <rect x="10" y="5" width="2" height="1" fill="#8BFFB8" />
+              <rect x="4" y="11" width="32" height="1" fill="#38BDF8" />
+              <rect x="8" y="8" width="6" height="1" fill="#F59E0B" />
+              <rect x="14" y="6" width="6" height="1" fill="#F59E0B" />
+              <rect x="20" y="9" width="6" height="1" fill="#39FF88" />
+              <rect x="26" y="13" width="6" height="1" fill="#38BDF8" />
             </svg>
 
-            {/* Phosphor-Green Output Buffer */}
+            {/* Telemetry Output Buffer */}
             <div
               ref={outRef}
               className="relative z-0 p-4 sm:p-5 h-64 overflow-y-auto terminal-scroll font-mono-code text-xs sm:text-[13px] leading-relaxed space-y-2.5 whitespace-pre-wrap break-words"
@@ -197,9 +179,9 @@ export default function SunkenSubTerminal() {
                   key={i}
                   className={
                     line.type === "cmd"
-                      ? "text-[#9EFFC4] font-bold"
+                      ? "text-[#7DD3FC] font-bold"
                       : line.type === "warn"
-                      ? "text-[#FFE47A] font-pixel text-[9px] sm:text-[10px] leading-5"
+                      ? "text-[#F5C451] font-pixel text-[9px] sm:text-[10px] leading-5"
                       : "text-[#39FF88]"
                   }
                 >
@@ -208,55 +190,52 @@ export default function SunkenSubTerminal() {
               ))}
             </div>
 
-            {/* 16-Bit DOS Prompt Input Bar */}
+            {/* Aerospace Command Input Strip */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 runCmd(input);
               }}
-              className="relative z-20 px-4 py-3 bg-[#021008] border-t-4 border-[#0E3620] flex items-center gap-2.5 font-mono-code text-xs"
+              className="relative z-20 px-4 py-3 bg-[#02070E] border-t-2 border-[#1E293B] flex items-center gap-2.5 font-mono-code text-xs"
             >
-              <span className="font-pixel text-[9px] text-[#39FF88] shrink-0">C:\&gt;</span>
+              <span className="font-pixel text-[8.5px] text-[#38BDF8] shrink-0">TARS&gt;</span>
               <input
                 autoFocus
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="help, search flutter, projects, skills..."
-                className="w-full bg-transparent text-[#7BFFB0] placeholder:text-[#39FF88]/40 focus:outline-none"
+                className="w-full bg-transparent text-[#E2E8F0] placeholder:text-slate-500 focus:outline-none"
               />
               <button
                 type="submit"
-                className="px-3 py-1.5 border-2 border-[#151922] bg-[#39FF88] hover:bg-[#7BFFB0] text-[#04180D] font-pixel text-[9px] shadow-[3px_3px_0_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer shrink-0 transition-none"
+                className="px-3 py-1.5 border-2 border-[#090D16] bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#040B14] font-pixel text-[8.5px] shadow-[3px_3px_0_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer shrink-0"
               >
-                EXEC
+                RUN
               </button>
             </form>
           </div>
         </div>
 
-        {/* 16-Bit Lower Monitor Chin: Pixel Mechanical Keycaps + Pixel Floppy Drive */}
-        <div className="px-4 sm:px-5 py-3.5 bg-[#B2A58B] border-t-4 border-[#151922] flex flex-wrap items-center justify-between gap-3">
+        {/* Lower Titanium Control Deck: Tactile Quick Keys + Morse Gravity Wave Bar */}
+        <div className="px-4 sm:px-5 py-3.5 bg-[#141C28] border-t-[3px] border-[#090D16] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {["help", "skills", "projects", "search ai", "whoami", "clear"].map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => runCmd(cmd)}
-                className="px-2.5 py-1 bg-[#E2D8C3] hover:bg-[#F3ECE0] border-2 border-[#151922] text-[#151922] font-pixel text-[8px] shadow-[3px_3px_0_#151922] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
+                className="px-2.5 py-1 bg-[#263244] hover:bg-[#334155] border-2 border-[#090D16] text-[#E2E8F0] font-pixel text-[8px] shadow-[3px_3px_0_#05080F] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
               >
                 {cmd}
               </button>
             ))}
           </div>
 
-          {/* 16-Bit Pixel 5.25" Floppy Disk Drive Slot */}
           <div className="hidden sm:flex items-center gap-2">
-            <div className="relative w-16 h-3 bg-[#151922] border-2 border-[#151922] flex items-center justify-center">
-              <span className="w-5 h-1.5 bg-[#6F6654] block" />
-            </div>
-            <span className="w-2 h-2 bg-[#39FF88] border border-[#151922]" />
-            <span className="font-pixel text-[8px] text-[#151922]">A:</span>
+            <span className="w-2 h-2 bg-[#F59E0B] inline-block" />
+            <span className="w-4 h-1.5 bg-[#38BDF8]/70 inline-block" />
+            <span className="font-pixel text-[7.5px] text-slate-400">GRAV-COM</span>
           </div>
         </div>
       </div>
