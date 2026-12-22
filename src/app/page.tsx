@@ -33,6 +33,7 @@ import {
 import { SlideBoxHeading } from "@/components/desk/PirateScrollMap";
 import MatrixTerminalOverlay from "@/components/desk/MatrixTerminalOverlay";
 import SingularityOverlay, { SingularityPhase } from "@/components/desk/SingularityOverlay";
+import InvictusGameModal from "@/components/desk/InvictusGameModal";
 import ContactForm from "@/components/ContactForm";
 import { portfolioConfig } from "@/config/portfolio.config";
 
@@ -71,16 +72,20 @@ export default function Home() {
   const [blueprintMode, setBlueprintMode] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [matrixOrigin, setMatrixOrigin] = useState({ x: 640, y: 32 });
+  const [invictusOpen, setInvictusOpen] = useState(false);
+  const [invictusOrigin, setInvictusOrigin] = useState({ x: 640, y: 360 });
   const [singularityPhase, setSingularityPhase] = useState<SingularityPhase>("idle");
+  const [collapseOriginY, setCollapseOriginY] = useState("88%");
   const [realmWhisper, setRealmWhisper] = useState<string | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const triggerBlackHoleCollapse = () => {
+    setCollapseOriginY(`${Math.round(window.scrollY + window.innerHeight * 0.5)}px`);
     setSingularityPhase("collapsing");
     setTimeout(() => {
       setSingularityPhase("whitehole");
-    }, 1550);
+    }, 4700);
   };
 
   const triggerWhiteHoleBigBang = () => {
@@ -88,7 +93,7 @@ export default function Home() {
     setTimeout(() => {
       setSingularityPhase("idle");
       triggerWhisper("BIG BANG COMPLETE · UNIVERSE RESTORED!");
-    }, 1550);
+    }, 1750);
   };
 
   const openMatrixTerminal = (e?: React.MouseEvent<HTMLButtonElement>) => {
@@ -98,6 +103,15 @@ export default function Home() {
       setMatrixOrigin({ x: Math.round(window.innerWidth / 2), y: Math.round(window.innerHeight / 2) });
     }
     setTerminalOpen(true);
+  };
+
+  const openInvictusGame = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setInvictusOrigin({
+      x: Math.round(rect.left + rect.width / 2),
+      y: Math.round(rect.top + rect.height / 2),
+    });
+    setInvictusOpen(true);
   };
 
   const triggerWhisper = (msg: string) => {
@@ -118,6 +132,7 @@ export default function Home() {
       if (e.key === "Escape") {
         setTerminalOpen(false);
         setContactOpen(false);
+        setInvictusOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -177,6 +192,7 @@ export default function Home() {
 
   return (
     <div
+      data-singularity={singularityPhase}
       className={`relative min-h-screen transition-colors duration-300 ${
         singularityPhase !== "idle"
           ? "bg-[#02040B] text-white"
@@ -211,15 +227,13 @@ export default function Home() {
       </AnimatePresence>
 
       <main
-        className="relative z-10 transition-all duration-[1300ms] ease-in"
+        className="singularity-main relative z-10"
         style={{
-          transformOrigin: "50% 88%",
-          ...(singularityPhase === "collapsing"
-            ? { transform: "scale(0.01) rotate(360deg)", opacity: 0, filter: "blur(5px)" }
-            : singularityPhase === "whitehole"
-            ? { transform: "scale(0)", opacity: 0 }
+          transformOrigin: `50% ${collapseOriginY}`,
+          ...(singularityPhase === "whitehole"
+            ? { transform: "scale(0)", opacity: 0, transition: "none" }
             : singularityPhase === "bigbang"
-            ? { transform: "scale(0.97)", opacity: 0.8, outline: "1px dashed #38BDF8" }
+            ? { transform: "scale(0.97)", opacity: 0.85, outline: "1px dashed #38BDF8", transition: "all 0.9s ease-out" }
             : {}),
         }}
       >
@@ -313,17 +327,18 @@ export default function Home() {
         </svg>
 
         {/* FULL-BLEED FOUNDATION ARMADA CORRIDORS (separated ships outside max-w-3xl text column!) */}
-        {/* Right Orbital Corridor Top-Mid: INVICTUS (1000m 3-ring spherical gimbal ship moving in Zig-Zag!) */}
+        {/* Right Orbital Corridor Top-Mid: INVICTUS (1000m 3-ring spherical gimbal ship — click to zoom & play!) */}
         <button
           type="button"
-          onClick={() => triggerWhisper("INVICTUS · 1000M FOLD-SPACE GIMBAL RING ONLINE")}
+          onClick={openInvictusGame}
           aria-label="Inspect Invictus Ring Ship"
+          title="Click Invictus to enter mini-game & find the Prime Radiant!"
           className="hidden lg:flex flex-col items-center absolute top-24 right-4 lg:right-8 z-10 cursor-pointer select-none focus:outline-none group"
         >
-          <div className="anim-invictus-zigzag group-hover:scale-105 transition-transform">
+          <div className="anim-invictus-zigzag group-hover:scale-110 transition-transform">
             <PixelInvictusRingShip size={156} />
-            <span className="block text-center font-caveat text-xs text-amber-200/85 mt-0.5">
-              invictus · ring ship
+            <span className="block text-center font-caveat text-xs text-amber-200/90 mt-0.5 group-hover:text-sky-300">
+              invictus · click to play!
             </span>
           </div>
         </button>
@@ -726,6 +741,16 @@ export default function Home() {
           <MatrixTerminalOverlay
             origin={matrixOrigin}
             onClose={() => setTerminalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* ================= INVICTUS MARIO-STYLE 5-STAGE QUEST FOR THE PRIME RADIANT ================= */}
+      <AnimatePresence>
+        {invictusOpen && (
+          <InvictusGameModal
+            origin={invictusOrigin}
+            onClose={() => setInvictusOpen(false)}
           />
         )}
       </AnimatePresence>

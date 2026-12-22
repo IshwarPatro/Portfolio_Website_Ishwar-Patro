@@ -1023,9 +1023,30 @@ export function PixelSardaukarTroopship({ pixelSize = 2.4, className = "" }: { p
   );
 }
 
+export function PixelDuneDropShip({ pixelSize = 2.4, className = "" }: { pixelSize?: number; className?: string }) {
+  const w = Math.round(pixelSize * 46);
+  return (
+    <img
+      src="/sprites/dune-caladan-shuttle.png"
+      alt="Imperial Envoy Drop-Ship hovering over Arrakis"
+      draggable={false}
+      style={{ width: `${w}px` }}
+      className={`h-auto pixel-art select-none shrink-0 ${className}`}
+    />
+  );
+}
+
 export function PixelDuneDivider() {
   return (
-    <div aria-hidden="true" className="relative max-w-5xl mx-auto px-5 sm:px-8 pt-4 pb-5 select-none overflow-hidden">
+    <div aria-hidden="true" className="relative max-w-5xl mx-auto px-5 sm:px-8 pt-14 pb-5 select-none overflow-hidden">
+      {/* Hovering Imperial Envoy Drop-Ship in the Arrakis Desert Sky */}
+      <div className="hidden md:flex flex-col items-center absolute top-1 left-[18%] z-20 pointer-events-none opacity-95">
+        <div className="anim-shuttle-glide">
+          <PixelDuneDropShip pixelSize={2.45} />
+        </div>
+        <span className="font-caveat text-xs text-[#78350F] -mt-0.5">imperial drop-ship</span>
+      </div>
+
       {/* Bottom Shai-Hulud Sandworm slithering in & out of the deep desert dune */}
       <div className="hidden md:flex flex-col items-center absolute right-10 bottom-6 z-10 pointer-events-none opacity-95">
         <PixelSandworm pixelSize={2.5} />

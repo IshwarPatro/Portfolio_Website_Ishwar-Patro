@@ -266,30 +266,30 @@ export default function RetroTerminal({
   };
 
   return (
-    <div className="skeuo-chassis text-[#d1fae5] flex flex-col w-full p-2.5 sm:p-3 gap-2">
-      {/* Terminal Top Hardware Bezel */}
-      <div className="px-3 py-2 bg-gradient-to-b from-[#1e273a] to-[#111726] border border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
-        <div className="flex items-center gap-2">
+    <div className="glass-card rounded-2xl text-emerald-100 flex flex-col w-full p-3.5 sm:p-4 gap-3 font-ui">
+      {/* Terminal Top Glass Header + Skeuo LED */}
+      <div className="neu-raised rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-2.5">
           <span className="skeuo-led skeuo-led-green w-2.5 h-2.5" />
-          <TerminalIcon className="w-3.5 h-3.5 text-[#39ff14]" />
-          <span className="font-pixel text-[10px] text-[#39ff14] tracking-wider">
-            RELAY-07 // UNIVERSAL SEARCH SHELL
+          <TerminalIcon className="w-4 h-4 text-emerald-400" />
+          <span className="font-heading font-bold text-white tracking-tight">
+            Relay-07 · Universal Search Shell
           </span>
         </div>
-        <span className="skeuo-screen px-2 py-0.5 text-[10px] text-emerald-300">
-          {portfolioConfig.projects.length} PROJECTS INDEXED
+        <span className="neu-inset rounded-full px-2.5 py-0.5 text-[11px] font-mono-code text-emerald-400">
+          {portfolioConfig.projects.length} projects indexed
         </span>
       </div>
 
-      {/* Instant Live Search Bar (Recessed Slot) */}
-      <div className="skeuo-input px-3 py-2 flex items-center gap-2">
-        <Search className="w-4 h-4 text-[#00f0ff] shrink-0" />
+      {/* Neumorphic Recessed Live Search Bar */}
+      <div className="neu-input rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+        <Search className="w-4 h-4 text-cyan-400 shrink-0" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Instant search projects, skills, or planets (e.g. flutter, ai, shopify, nemesis)..."
-          className="w-full bg-transparent text-xs sm:text-sm font-mono-code text-white placeholder:text-slate-400 focus:outline-none"
+          placeholder="Instant search projects, skills, or planets (e.g. flutter, ai, shopify, memento)..."
+          className="w-full bg-transparent text-xs sm:text-sm font-ui text-white placeholder:text-slate-400 focus:outline-none"
         />
         {searchQuery && (
           <button
@@ -302,9 +302,9 @@ export default function RetroTerminal({
         )}
       </div>
 
-      {/* Live Search Results Panel */}
+      {/* Live Search Results Panel (Flat 2.0 / Material List) */}
       {searchQuery.trim().length > 0 && (
-        <div className="max-h-52 overflow-y-auto terminal-scroll bg-[#08101c] border-b-2 border-[#00f0ff]/35 divide-y divide-white/10">
+        <div className="max-h-52 overflow-y-auto terminal-scroll m3-card divide-y divide-white/10">
           {liveMatches.length === 0 ? (
             <div className="p-3 text-xs font-mono-code text-slate-400">
               No records matched &quot;{searchQuery}&quot;. Try &quot;flutter&quot;, &quot;ai&quot;, &quot;node&quot;, or &quot;memento&quot;.
@@ -349,10 +349,10 @@ export default function RetroTerminal({
         </div>
       )}
 
-      {/* CLI Output Buffer (Sunken CRT Screen) */}
+      {/* CLI Output Buffer (Neumorphic Recessed Well) */}
       <div
         ref={scrollRef}
-        className={`skeuo-screen p-3 sm:p-4 font-mono-code text-xs space-y-2 overflow-y-auto terminal-scroll whitespace-pre-wrap break-words leading-relaxed ${
+        className={`neu-inset rounded-xl p-3.5 sm:p-4 font-mono-code text-xs space-y-2 overflow-y-auto terminal-scroll whitespace-pre-wrap break-words leading-relaxed ${
           compact ? "h-48" : "h-64 sm:h-72"
         }`}
       >
@@ -388,15 +388,15 @@ export default function RetroTerminal({
         ))}
       </div>
 
-      {/* CLI Input Row */}
+      {/* CLI Input Row (Neumorphic Slot + Skeuo Key) */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           runCommand(input);
         }}
-        className="skeuo-input p-2 flex items-center gap-2 font-mono-code text-xs"
+        className="neu-input rounded-xl p-2 flex items-center gap-2 font-mono-code text-xs"
       >
-        <span className="text-[#39ff14] font-bold pl-1">&gt;_</span>
+        <span className="text-emerald-400 font-bold pl-2">&gt;_</span>
         <input
           type="text"
           value={input}
@@ -406,21 +406,21 @@ export default function RetroTerminal({
         />
         <button
           type="submit"
-          className="skeuo-btn skeuo-btn-green min-h-[36px] px-3.5 py-1 font-bold text-[11px] cursor-pointer shrink-0"
+          className="skeuo-btn skeuo-btn-green min-h-[36px] px-4 py-1 font-heading font-bold text-xs cursor-pointer shrink-0"
         >
           EXEC
         </button>
       </form>
 
-      {/* Quick Command Hardware Keys */}
-      <div className="px-1 py-1 flex flex-wrap gap-2 items-center text-[10px] font-mono-code">
-        <span className="text-slate-400 mr-1">KEYS:</span>
+      {/* Quick Command Material Tonal Chips */}
+      <div className="px-1 py-0.5 flex flex-wrap gap-1.5 items-center text-[11px] font-mono-code">
+        <span className="text-slate-400 mr-1">QUICK:</span>
         {["scan", "projects", "skills", "search ai", "warp nemesis", "whoami", "clear"].map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => runCommand(c)}
-            className="skeuo-btn skeuo-btn-dark min-h-[30px] px-2.5 py-0.5 text-[10px] cursor-pointer"
+            className="m3-chip min-h-[30px] px-3 py-0.5 text-[11px] cursor-pointer"
           >
             {c}
           </button>

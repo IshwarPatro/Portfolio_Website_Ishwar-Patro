@@ -37,17 +37,17 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
 
   return (
     <div
-      className={`skeuo-panel p-5 sm:p-6 flex flex-col justify-between relative ${
-        isFeatured ? "lg:col-span-2 border-[#ffb000]" : isPersonal ? "border-[#ff1e56]/60" : ""
+      className={`m3-card p-6 sm:p-7 flex flex-col justify-between relative font-ui ${
+        isFeatured ? "lg:col-span-2 border-amber-400/50 bg-gradient-to-br from-[#171429] via-[#111726] to-[#111b2e]" : isPersonal ? "border-rose-500/35" : ""
       }`}
     >
       <div>
-        {/* Pixel Metadata Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15 font-mono-code text-[11px]">
-          <div className="flex items-center gap-2">
+        {/* Material 3 Metadata Header */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10 font-mono-code text-[11px]">
+          <div className="flex items-center gap-2.5">
             <span
-              className={`font-pixel text-[10px] px-2 py-1 ${
-                isPersonal ? "bg-[#ff1e56]/20 text-[#ff3b5c] border border-[#ff1e56]/50" : "bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40"
+              className={`neu-inset rounded-lg font-bold text-xs px-2.5 py-1 ${
+                isPersonal ? "text-rose-400" : "text-cyan-400"
               }`}
             >
               {String(idx + 1).padStart(2, "0")}
@@ -57,44 +57,43 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
             </span>
           </div>
           <div className="flex items-center gap-2 text-slate-400">
-            <span className="uppercase">{proj.badgeHighlight || proj.status}</span>
-            <span>·</span>
-            <span className="text-[#ffb000] font-bold">{proj.year || "2026"}</span>
+            <span className="m3-chip px-2.5 py-0.5 text-[10px] uppercase">{proj.badgeHighlight || proj.status}</span>
+            <span className="text-amber-400 font-bold">{proj.year || "2026"}</span>
           </div>
         </div>
 
         <h3
-          className={`font-pixel leading-snug text-white mb-3 ${
-            isFeatured ? "text-sm sm:text-base text-[#ffb000]" : "text-xs sm:text-sm"
+          className={`font-heading font-bold tracking-tight leading-snug text-white mb-2.5 ${
+            isFeatured ? "text-xl sm:text-2xl text-amber-300" : "text-lg sm:text-xl"
           }`}
         >
           {proj.title}
         </h3>
 
-        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 font-mono-code">
+        <p className="text-slate-300 text-sm leading-relaxed mb-5">
           {proj.description}
         </p>
 
-        {/* Architecture Bullets */}
+        {/* Architecture Bullets inside Neumorphic Recessed Well */}
         <div
-          className={`space-y-1.5 mb-5 text-xs font-mono-code text-slate-200 ${
-            isFeatured ? "grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 bg-black/50 border border-[#ffb000]/35" : ""
+          className={`neu-inset rounded-2xl p-4 space-y-2 mb-5 text-xs sm:text-sm text-slate-200 ${
+            isFeatured ? "grid grid-cols-1 md:grid-cols-2 gap-3 space-y-0" : ""
           }`}
         >
           {proj.architectureDetails.slice(0, isFeatured ? 6 : 3).map((d, i) => (
             <div key={i} className="flex items-start gap-2">
-              <span className={isPersonal ? "text-[#ffb000] font-bold" : "text-[#00f0ff] font-bold"}>▸</span>
+              <span className={isPersonal ? "text-amber-400 font-bold" : "text-cyan-400 font-bold"}>▸</span>
               <span className="leading-snug">{d}</span>
             </div>
           ))}
         </div>
 
-        {/* Tags */}
+        {/* Material 3 Tonal Chips */}
         <div className="flex flex-wrap gap-1.5 mb-5">
           {proj.tags.map((tag) => (
             <span
               key={tag}
-              className="skeuo-chip px-2 py-0.5 text-[10px] font-mono-code text-slate-200"
+              className="m3-chip px-3 py-1 text-[11px] font-medium"
             >
               {tag}
             </span>
@@ -102,9 +101,9 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
         </div>
       </div>
 
-      {/* Action Footer */}
-      <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
-        <span className="text-slate-400 truncate max-w-[55%]">
+      {/* Action Footer with Skeuomorphic 3D Buttons */}
+      <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-slate-400 font-mono-code truncate max-w-[55%]">
           {proj.impactMetrics[0] || "VERIFIED RELEASE"}
         </span>
         <div className="flex flex-wrap items-center gap-2 pb-0.5">
@@ -113,10 +112,10 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
               href={proj.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="skeuo-btn skeuo-btn-dark min-h-[38px] px-3 py-1.5 inline-flex items-center gap-1.5 font-bold"
+              className="skeuo-btn skeuo-btn-dark min-h-[38px] px-3.5 py-1.5 inline-flex items-center gap-1.5 font-heading font-semibold text-xs"
             >
               <Github className="w-3.5 h-3.5" />
-              <span>REPO</span>
+              <span>Repo</span>
             </a>
           )}
           {proj.apkUrl && (
@@ -124,7 +123,7 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
               href={proj.apkUrl}
               target="_blank"
               rel="noreferrer"
-              className="skeuo-btn skeuo-btn-green min-h-[38px] px-3 py-1.5 inline-flex items-center gap-1.5 font-bold"
+              className="skeuo-btn skeuo-btn-green min-h-[38px] px-3.5 py-1.5 inline-flex items-center gap-1.5 font-heading font-semibold text-xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>APK</span>
@@ -135,23 +134,23 @@ function PixelProjectCard({ proj, idx, isPersonal }: { proj: ProjectItem; idx: n
               href={proj.link}
               target="_blank"
               rel="noreferrer"
-              className={`skeuo-btn min-h-[38px] px-3.5 py-1.5 inline-flex items-center gap-1.5 font-bold ${
+              className={`skeuo-btn min-h-[38px] px-4 py-1.5 inline-flex items-center gap-1.5 font-heading font-bold text-xs ${
                 isPersonal ? "skeuo-btn-amber" : "skeuo-btn-cyan"
               }`}
             >
               <span>
                 {proj.link.includes("github.com")
-                  ? "VIEW REPO"
+                  ? "View Repo"
                   : proj.link.includes(".web.app")
-                  ? "LIVE WEB APP"
-                  : "VIEW STORE"}
+                  ? "Live Web App"
+                  : "View Store"}
               </span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           ) : (
-            <span className="skeuo-screen px-2.5 py-1.5 text-slate-400 inline-flex items-center gap-1">
+            <span className="neu-inset rounded-xl px-3 py-1.5 text-slate-400 font-mono-code text-[11px] inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>INTERNAL CORE</span>
+              <span>Internal Core</span>
             </span>
           )}
         </div>
@@ -191,23 +190,23 @@ export default function PlanetaryDeck({
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-50 bg-[#04050a]/95 backdrop-blur-md flex flex-col overflow-hidden"
     >
-      {/* Top Planetary Cockpit Bar */}
+      {/* Top Glassmorphic Cockpit Bar */}
       <div
-        className="skeuo-chassis px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0"
-        style={{ borderBottomColor: body.primaryColor }}
+        className="glass-hud px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 font-ui"
+        style={{ borderBottomColor: `${body.primaryColor}55` }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3.5">
           <button
             type="button"
             onClick={onClose}
-            className="skeuo-btn skeuo-btn-dark min-h-[40px] px-3.5 py-1.5 font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
+            className="skeuo-btn skeuo-btn-dark min-h-[40px] px-4 py-1.5 font-heading font-semibold text-xs inline-flex items-center gap-2 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>RETURN TO ORBIT</span>
+            <ArrowLeft className="w-4 h-4" />
+            <span>Return to Orbit</span>
           </button>
           <div className="hidden sm:flex flex-col">
-            <span className="font-pixel text-[11px]" style={{ color: body.primaryColor }}>
-              {`${body.sectionLabel} // ${body.name}`}
+            <span className="font-heading font-bold text-sm" style={{ color: body.primaryColor }}>
+              {`${body.sectionLabel} · ${body.name}`}
             </span>
             <span className="font-mono-code text-[10px] text-slate-400">
               {body.atmosphere}
@@ -216,62 +215,62 @@ export default function PlanetaryDeck({
         </div>
 
         <div className="flex items-center gap-2 font-mono-code text-[11px] text-slate-300">
-          <span className="px-2.5 py-1 bg-black/60 border border-white/15">
+          <span className="neu-inset rounded-xl px-3 py-1">
             {body.coordinates}
           </span>
-          <span className="hidden md:inline text-slate-400">[ESC TO LAUNCH]</span>
+          <span className="hidden md:inline text-slate-400">[ESC]</span>
         </div>
       </div>
 
       {/* Scrollable Planetary Surface Content */}
-      <div className="flex-1 overflow-y-auto terminal-scroll px-4 sm:px-8 py-6 sm:py-8">
+      <div className="flex-1 overflow-y-auto terminal-scroll px-4 sm:px-8 py-6 sm:py-8 font-ui">
         <div className="max-w-6xl mx-auto space-y-8">
-          {/* Planetary Header Banner */}
+          {/* Glassmorphic Hero Banner */}
           <div
-            className="p-5 sm:p-7 bg-[#080d1a] border-2 relative overflow-hidden"
+            className="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden"
             style={{
-              borderColor: body.primaryColor,
-              boxShadow: `6px 6px 0px ${body.primaryColor}55`,
+              borderColor: `${body.primaryColor}55`,
             }}
           >
-            <div className="font-mono-code text-xs uppercase tracking-widest mb-2" style={{ color: body.primaryColor }}>
-              {`${body.code} // ${body.name}`}
+            <div className="font-mono-code text-xs uppercase tracking-widest mb-2 flex items-center gap-2" style={{ color: body.primaryColor }}>
+              <span className="skeuo-led w-2.5 h-2.5" style={{ backgroundColor: body.primaryColor }} />
+              <span>{`${body.code} · ${body.name}`}</span>
             </div>
-            <h2 className="font-pixel text-lg sm:text-2xl md:text-3xl text-white leading-snug mb-3">
+            <h2 className="font-heading font-extrabold tracking-tight text-2xl sm:text-4xl text-white leading-tight mb-2">
               {body.sectionLabel}
             </h2>
-            <p className="font-mono-code text-xs sm:text-sm text-slate-300 max-w-3xl">
+            <p className="text-sm sm:text-base text-slate-300 max-w-3xl">
               {body.subtitle}
             </p>
           </div>
 
           {/* ==================== 1. DYSON PRIME (IDENTITY, BIO & EXPERIENCE) ==================== */}
           {planetId === "dyson" && (
-            <div className="space-y-8">
+            <div className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 bg-[#080c17] border-2 border-[#ffb000]/50 p-6 space-y-4">
-                  <div className="font-pixel text-xs text-[#ffb000]">COMMANDER DOSSIER</div>
-                  <h3 className="font-pixel text-lg sm:text-xl text-white">{portfolioConfig.name}</h3>
-                  <p className="font-mono-code text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <div className="lg:col-span-7 neu-surface rounded-2xl p-6 sm:p-7 space-y-4">
+                  <div className="font-mono-code text-xs font-bold uppercase tracking-wider text-amber-400">Commander Dossier</div>
+                  <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">{portfolioConfig.name}</h3>
+                  <p className="text-sm text-slate-200 leading-relaxed">
                     {portfolioConfig.about.bio}
                   </p>
-                  <p className="font-mono-code text-xs text-slate-400 leading-relaxed border-l-2 border-[#ffb000] pl-3">
+                  <p className="neu-inset rounded-xl p-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-l-2 border-amber-400">
                     {portfolioConfig.about.engineeringPhilosophy}
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <button
                       type="button"
                       onClick={onResumeDownload}
-                      className="skeuo-btn skeuo-btn-amber min-h-[44px] px-4 py-2 font-pixel text-[10px] inline-flex items-center gap-2 cursor-pointer"
+                      className="skeuo-btn skeuo-btn-amber min-h-[44px] px-5 py-2.5 font-heading font-bold text-xs uppercase tracking-wide inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Download className="w-4 h-4" />
-                      <span>DOWNLOAD RESUME</span>
+                      <span>Download Resume</span>
                     </button>
                     <a
                       href={portfolioConfig.socialLinks.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="skeuo-btn skeuo-btn-dark min-h-[44px] px-4 py-2 font-mono-code text-xs inline-flex items-center gap-2"
+                      className="skeuo-btn skeuo-btn-dark min-h-[44px] px-4 py-2.5 font-heading font-semibold text-xs inline-flex items-center gap-2"
                     >
                       <Github className="w-4 h-4" />
                       <span>GitHub</span>
@@ -280,7 +279,7 @@ export default function PlanetaryDeck({
                       href={portfolioConfig.socialLinks.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="skeuo-btn skeuo-btn-cyan min-h-[44px] px-4 py-2 font-mono-code text-xs font-bold inline-flex items-center gap-2"
+                      className="skeuo-btn skeuo-btn-cyan min-h-[44px] px-4 py-2.5 font-heading font-bold text-xs inline-flex items-center gap-2"
                     >
                       <Linkedin className="w-4 h-4" />
                       <span>LinkedIn</span>
@@ -288,13 +287,13 @@ export default function PlanetaryDeck({
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-[#080c17] border-2 border-[#00f0ff]/40 p-6 space-y-4 font-mono-code">
-                  <div className="font-pixel text-xs text-[#00f0ff]">CORE FOCUS SECTORS</div>
+                <div className="lg:col-span-5 m3-card p-6 space-y-4">
+                  <div className="font-mono-code text-xs font-bold uppercase tracking-wider text-cyan-400">Core Focus Sectors</div>
                   <div className="space-y-3">
                     {portfolioConfig.coreFocusAreas.map((area) => (
-                      <div key={area.title} className="p-3 bg-black/45 border border-white/10">
-                        <div className="text-xs font-bold text-white mb-1">{area.title}</div>
-                        <div className="text-[11px] text-slate-400">{area.desc}</div>
+                      <div key={area.title} className="neu-inset rounded-xl p-3.5">
+                        <div className="text-sm font-heading font-bold text-white mb-1">{area.title}</div>
+                        <div className="text-xs text-slate-400 leading-relaxed">{area.desc}</div>
                       </div>
                     ))}
                   </div>
@@ -304,20 +303,20 @@ export default function PlanetaryDeck({
               {/* Experience & Education */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {portfolioConfig.experience.map((exp) => (
-                  <div key={exp.company} className="bg-[#080c17] border-2 border-white/20 p-6 space-y-3 font-mono-code">
+                  <div key={exp.company} className="m3-card p-6 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#ffb000]">{exp.period}</span>
-                      <span className="text-[10px] px-2 py-0.5 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40">
+                      <span className="font-mono-code text-xs font-bold text-amber-400">{exp.period}</span>
+                      <span className="m3-chip text-[11px] px-3 py-0.5 text-cyan-300 font-medium">
                         {exp.status}
                       </span>
                     </div>
-                    <h4 className="font-pixel text-xs text-white leading-snug">{exp.company}</h4>
-                    <div className="text-xs text-slate-300">{exp.role} · {exp.location}</div>
-                    <ul className="space-y-1.5 text-[11px] text-slate-300 pt-2 border-t border-white/10">
+                    <h4 className="font-heading font-bold text-lg text-white leading-snug">{exp.company}</h4>
+                    <div className="text-xs font-mono-code text-slate-400">{exp.role} · {exp.location}</div>
+                    <ul className="neu-inset rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-200">
                       {exp.highlights.slice(0, 4).map((h, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-[#ffb000]">▸</span>
-                          <span>{h}</span>
+                          <span className="text-amber-400 font-bold">▸</span>
+                          <span className="leading-snug">{h}</span>
                         </li>
                       ))}
                     </ul>
@@ -329,53 +328,53 @@ export default function PlanetaryDeck({
 
           {/* ==================== 2. FORGE-IV (SKILLS & RUNTIME MATRIX) ==================== */}
           {planetId === "stack" && (
-            <div className="space-y-6 font-mono-code">
+            <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="bg-[#080c17] border-2 border-[#00f0ff]/60 p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-[#00f0ff]">
+                <div className="m3-card p-6 space-y-3 border-cyan-500/30">
+                  <div className="flex items-center gap-2.5 text-cyan-400">
                     <Boxes className="w-5 h-5" />
-                    <span className="font-pixel text-[11px]">MOBILE &amp; FULL-STACK</span>
+                    <span className="font-heading font-bold text-base text-white">Mobile &amp; Full-Stack</span>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     Production Flutter mobile apps, Next.js / React frontends, GraphQL APIs, and Microsoft Store WACK-certified Windows MSIX packaging.
                   </p>
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
                     {["Flutter", "Dart", "Next.js", "React", "GraphQL", "MSIX / WACK"].map((t) => (
-                      <span key={t} className="px-2 py-1 text-[10px] bg-[#00f0ff]/10 border border-[#00f0ff]/35 text-[#7dd3fc]">
+                      <span key={t} className="m3-chip px-2.5 py-1 text-[11px] text-cyan-200">
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-[#080c17] border-2 border-[#ff5038]/60 p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-[#ff5038]">
+                <div className="m3-card p-6 space-y-3 border-rose-500/30">
+                  <div className="flex items-center gap-2.5 text-rose-400">
                     <Server className="w-5 h-5" />
-                    <span className="font-pixel text-[11px]">BACKEND &amp; SYSTEMS</span>
+                    <span className="font-heading font-bold text-base text-white">Backend &amp; Systems</span>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     Event-driven microservices, PostgreSQL / Redis / MongoDB topologies, idempotency layers, and zero-drop Shopify HMAC webhooks.
                   </p>
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
                     {["Node.js", "Python", "SQL", "C", "PostgreSQL", "Redis", "Docker"].map((t) => (
-                      <span key={t} className="px-2 py-1 text-[10px] bg-[#ff5038]/10 border border-[#ff5038]/35 text-[#fda4af]">
+                      <span key={t} className="m3-chip px-2.5 py-1 text-[11px] text-rose-200">
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-[#080c17] border-2 border-[#ffb000]/60 p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-[#ffb000]">
+                <div className="m3-card p-6 space-y-3 border-amber-500/30">
+                  <div className="flex items-center gap-2.5 text-amber-400">
                     <Cpu className="w-5 h-5" />
-                    <span className="font-pixel text-[11px]">AI &amp; CLOUD TOPOLOGY</span>
+                    <span className="font-heading font-bold text-base text-white">AI &amp; Cloud Topology</span>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     Hybrid edge+cloud AI (LiteRT-LM Gemma + Gemini), autonomous multi-agent SDLC loops, AST RAG, ChromaDB, GCP, AWS &amp; Firebase.
                   </p>
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
                     {["LiteRT-LM", "Firebase AI", "ChromaDB", "AST RAG", "FastAPI", "GCP / AWS"].map((t) => (
-                      <span key={t} className="px-2 py-1 text-[10px] bg-[#ffb000]/10 border border-[#ffb000]/35 text-[#fde68a]">
+                      <span key={t} className="m3-chip px-2.5 py-1 text-[11px] text-amber-200">
                         {t}
                       </span>
                     ))}
@@ -384,29 +383,29 @@ export default function PlanetaryDeck({
               </div>
 
               {/* Verified Matrix */}
-              <div className="bg-[#080c17] border-2 border-white/20 p-6">
-                <div className="font-pixel text-xs text-white mb-4">VERIFIED PRODUCTION PROFICIENCIES</div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
-                  <div className="p-4 bg-black/50 border border-white/10 space-y-2">
-                    <div className="text-[#ffb000] font-bold">LANGUAGES</div>
+              <div className="neu-surface rounded-2xl p-6">
+                <div className="font-heading font-bold text-base text-white mb-4">Verified Production Proficiencies</div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 font-mono-code text-xs">
+                  <div className="neu-inset rounded-xl p-4 space-y-2">
+                    <div className="text-amber-400 font-bold">LANGUAGES</div>
                     {portfolioConfig.skills.confirmedSkills.languages.map((l) => (
                       <div key={l.name} className="flex justify-between py-1 border-b border-white/5">
                         <span className="text-white">{l.name}</span>
-                        <span className="text-[#39ff14]">VERIFIED</span>
+                        <span className="text-emerald-400">VERIFIED</span>
                       </div>
                     ))}
                   </div>
-                  <div className="p-4 bg-black/50 border border-white/10 space-y-2">
-                    <div className="text-[#00f0ff] font-bold">FRAMEWORKS</div>
+                  <div className="neu-inset rounded-xl p-4 space-y-2">
+                    <div className="text-cyan-400 font-bold">FRAMEWORKS</div>
                     {portfolioConfig.skills.confirmedSkills.frameworks.map((f) => (
                       <div key={f.name} className="flex justify-between py-1 border-b border-white/5">
                         <span className="text-white">{f.name}</span>
-                        <span className="text-[#00f0ff]">PRODUCTION</span>
+                        <span className="text-cyan-400">PRODUCTION</span>
                       </div>
                     ))}
                   </div>
-                  <div className="p-4 bg-black/50 border border-white/10 space-y-2">
-                    <div className="text-[#39ff14] font-bold">CLOUD &amp; DATABASES</div>
+                  <div className="neu-inset rounded-xl p-4 space-y-2">
+                    <div className="text-emerald-400 font-bold">CLOUD &amp; DATABASES</div>
                     {portfolioConfig.skills.confirmedSkills.cloudBackendDatabases.map((c) => (
                       <div key={c.name} className="flex justify-between py-1 border-b border-white/5">
                         <span className="text-white">{c.name}</span>
@@ -463,21 +462,21 @@ export default function PlanetaryDeck({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: Direct Recruiter Channels & Status */}
               <div className="lg:col-span-5 space-y-4 font-mono-code">
-                <div className="skeuo-chassis p-5 space-y-4">
-                  <div className="flex items-center gap-2">
+                <div className="neu-surface rounded-2xl p-6 space-y-4">
+                  <div className="flex items-center gap-2.5">
                     <span className="skeuo-led skeuo-led-green w-2.5 h-2.5" />
-                    <div className="font-pixel text-[11px] text-[#a855f7]">RECRUITER QUICK CONNECT</div>
+                    <div className="font-heading font-bold text-sm text-purple-300 uppercase tracking-wider">Recruiter Quick Connect</div>
                   </div>
-                  <div className="skeuo-screen p-3 space-y-1">
-                    <div className="text-[10px] text-slate-400">AVAILABILITY STATUS</div>
-                    <div className="text-xs text-[#39ff14] font-bold flex items-center gap-2">
+                  <div className="neu-inset rounded-xl p-3.5 space-y-1">
+                    <div className="text-[10px] font-mono-code text-slate-400">AVAILABILITY STATUS</div>
+                    <div className="text-xs text-emerald-400 font-bold flex items-center gap-2">
                       <span className="skeuo-led skeuo-led-green w-2 h-2 beacon-active" />
-                      <span>OPEN TO SDE / FULL-STACK / AI ROLES</span>
+                      <span>Open to SDE / Full-Stack / AI Roles</span>
                     </div>
                   </div>
-                  <div className="skeuo-screen p-3 space-y-1">
-                    <div className="text-[10px] text-slate-400">LOCATION</div>
-                    <div className="text-xs text-white font-semibold">Bangalore, India (Remote / On-Site)</div>
+                  <div className="neu-inset rounded-xl p-3.5 space-y-1">
+                    <div className="text-[10px] font-mono-code text-slate-400">LOCATION</div>
+                    <div className="text-sm text-white font-semibold">Bangalore, India (Remote / On-Site)</div>
                   </div>
 
                   <div className="space-y-3 pt-1">
@@ -487,37 +486,37 @@ export default function PlanetaryDeck({
                         onCopyEmail();
                         window.location.href = `mailto:${portfolioConfig.email}?subject=Portfolio%20Transmission`;
                       }}
-                      className="skeuo-btn skeuo-btn-amber w-full min-h-[44px] px-4 py-2.5 font-pixel text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer"
+                      className="skeuo-btn skeuo-btn-amber w-full min-h-[44px] px-4 py-2.5 font-heading font-bold text-xs uppercase tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>OPEN EMAIL CLIENT</span>
+                      <Send className="w-4 h-4" />
+                      <span>Open Email Client</span>
                     </button>
                     <button
                       type="button"
                       onClick={onCopyEmail}
-                      className="skeuo-btn skeuo-btn-dark w-full min-h-[44px] px-4 py-2.5 text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
+                      className="skeuo-btn skeuo-btn-dark w-full min-h-[44px] px-4 py-2.5 text-xs font-mono-code inline-flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <Copy className="w-4 h-4 text-[#00f0ff]" />
+                      <Copy className="w-4 h-4 text-cyan-400" />
                       <span>{portfolioConfig.email}</span>
                     </button>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-3">
                       <a
                         href={portfolioConfig.socialLinks.linkedin}
                         target="_blank"
                         rel="noreferrer"
-                        className="skeuo-btn skeuo-btn-cyan min-h-[44px] px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                        className="skeuo-btn skeuo-btn-cyan min-h-[44px] px-3 py-2 text-xs font-heading font-bold inline-flex items-center justify-center gap-1.5"
                       >
                         <Linkedin className="w-4 h-4" />
-                        <span>LINKEDIN</span>
+                        <span>LinkedIn</span>
                       </a>
                       <a
                         href={portfolioConfig.socialLinks.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="skeuo-btn skeuo-btn-dark min-h-[44px] px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                        className="skeuo-btn skeuo-btn-dark min-h-[44px] px-3 py-2 text-xs font-heading font-bold inline-flex items-center justify-center gap-1.5"
                       >
                         <Github className="w-4 h-4" />
-                        <span>GITHUB</span>
+                        <span>GitHub</span>
                       </a>
                     </div>
                   </div>
@@ -533,9 +532,9 @@ export default function PlanetaryDeck({
         </div>
       </div>
 
-      {/* Bottom Quick Warp Hardware Switch Bank */}
-      <div className="skeuo-chassis px-4 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0">
-        <span className="font-pixel text-[9px] text-slate-400 shrink-0 mr-1">SECTIONS:</span>
+      {/* Bottom Glassmorphic Quick Warp Bar with Skeuo Switches */}
+      <div className="glass-hud px-4 py-3 flex items-center gap-2 overflow-x-auto shrink-0 font-ui">
+        <span className="font-mono-code text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Sections</span>
         {CELESTIAL_BODIES.map((b) => {
           const active = b.id === planetId;
           return (
@@ -543,8 +542,8 @@ export default function PlanetaryDeck({
               key={b.id}
               type="button"
               onClick={() => onSwitchPlanet(b.id)}
-              className={`skeuo-btn min-h-[36px] px-3 py-1 font-mono-code text-[11px] shrink-0 cursor-pointer ${
-                active ? "skeuo-btn-active font-bold" : "skeuo-btn-dark"
+              className={`skeuo-btn min-h-[36px] px-3.5 py-1 font-heading text-xs shrink-0 cursor-pointer ${
+                active ? "skeuo-btn-active font-bold" : "skeuo-btn-dark font-medium"
               }`}
             >
               {b.shortNavLabel}
